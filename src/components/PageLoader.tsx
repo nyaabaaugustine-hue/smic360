@@ -66,7 +66,7 @@ export default function PageLoader() {
         /* ── Left & Right curtain panels ─────────────────────── */
         .sl-panel {
           flex: 1;
-          background: #040e1d;
+          background: #070303;
           position: relative;
           transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
           will-change: transform;
@@ -84,8 +84,8 @@ export default function PageLoader() {
           position: absolute;
           inset: 0;
           background-image:
-            linear-gradient(rgba(255,193,7,0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,193,7,0.04) 1px, transparent 1px);
+            linear-gradient(rgba(76,224,167,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(76,224,167,0.04) 1px, transparent 1px);
           background-size: 48px 48px;
           animation: sl-grid-drift 6s linear infinite;
         }
@@ -101,7 +101,7 @@ export default function PageLoader() {
           inset: 0;
           background:
             radial-gradient(ellipse 80% 60% at 60% 50%,
-              rgba(0,180,216,0.08) 0%,
+              rgba(76,224,167,0.08) 0%,
               transparent 70%);
           animation: sl-glow 3s ease-in-out infinite alternate;
         }
@@ -146,15 +146,15 @@ export default function PageLoader() {
           inset: -14px;
           border-radius: 50%;
           border: 1.5px solid transparent;
-          border-top-color: #FFC107;
-          border-right-color: rgba(255,193,7,0.3);
+          border-top-color: #4CE0A7;
+          border-right-color: rgba(76,224,167,0.3);
           animation: sl-spin 1.4s linear infinite;
         }
         .sl-orbit-2 {
           inset: -24px;
-          border-top-color: rgba(0,180,216,0.5);
+          border-top-color: rgba(76,224,167,0.5);
           border-right-color: transparent;
-          border-bottom-color: rgba(0,180,216,0.2);
+          border-bottom-color: rgba(76,224,167,0.2);
           animation-duration: 2.2s;
           animation-direction: reverse;
         }
@@ -167,7 +167,7 @@ export default function PageLoader() {
           object-fit: contain;
           display: block;
           box-shadow: 0 12px 40px rgba(0,0,0,0.5),
-                      0 0 0 2px rgba(255,193,7,0.2);
+                      0 0 0 2px rgba(76,224,167,0.2);
         }
 
         /* Gold dot pulse at logo centre */
@@ -178,13 +178,13 @@ export default function PageLoader() {
           width: 16px;
           height: 16px;
           border-radius: 50%;
-          background: #FFC107;
-          border: 2px solid #040e1d;
+          background: #4CE0A7;
+          border: 2px solid #070303;
           animation: sl-dot-pulse 1.6s ease-in-out infinite;
         }
         @keyframes sl-dot-pulse {
-          0%,100% { box-shadow: 0 0 0 0 rgba(255,193,7,0.7); }
-          50%      { box-shadow: 0 0 0 8px rgba(255,193,7,0); }
+          0%,100% { box-shadow: 0 0 0 0 rgba(76,224,167,0.7); }
+          50%      { box-shadow: 0 0 0 8px rgba(76,224,167,0); }
         }
 
         /* ── Brand text ───────────────────────────────────────── */
@@ -206,7 +206,7 @@ export default function PageLoader() {
           left: 0;
           height: 2px;
           width: 0;
-          background: linear-gradient(90deg, #FFC107, #00b4d8);
+          background: linear-gradient(90deg, #4CE0A7, #4ce0a7);
           border-radius: 2px;
           animation: sl-underline 0.7s ease 0.7s forwards;
         }
@@ -257,9 +257,9 @@ export default function PageLoader() {
             background: rgba(255,255,255,0.04);
           }
           40% {
-            border-color: rgba(255,193,7,0.5);
-            color: #FFC107;
-            background: rgba(255,193,7,0.08);
+            border-color: rgba(76,224,167,0.5);
+            color: #4CE0A7;
+            background: rgba(76,224,167,0.08);
           }
         }
 
@@ -279,7 +279,7 @@ export default function PageLoader() {
 
         .sl-progress-bar {
           height: 100%;
-          background: linear-gradient(90deg, #FFC107 0%, #00b4d8 50%, #FFC107 100%);
+          background: linear-gradient(90deg, #4CE0A7 0%, #4ce0a7 50%, #4CE0A7 100%);
           background-size: 200% 100%;
           border-radius: 2px;
           animation:
@@ -307,28 +307,10 @@ export default function PageLoader() {
           transition: opacity 0.35s;
         }
         #smic-loader.done .sl-corner { opacity: 0; }
-        .sl-corner.tl { top: 20px;    left: 20px;    border-top: 2px solid rgba(255,193,7,0.5);  border-left: 2px solid rgba(255,193,7,0.5); }
-        .sl-corner.tr { top: 20px;    right: 20px;   border-top: 2px solid rgba(0,180,216,0.4);  border-right: 2px solid rgba(0,180,216,0.4); }
-        .sl-corner.bl { bottom: 12px; left: 20px;    border-bottom: 2px solid rgba(255,193,7,0.3);border-left: 2px solid rgba(255,193,7,0.3); }
-        .sl-corner.br { bottom: 12px; right: 20px;   border-bottom: 2px solid rgba(0,180,216,0.3);border-right: 2px solid rgba(0,180,216,0.3); }
-
-        /* ── Ghana flag colour strip (subtle) ─────────────────── */
-        .sl-ghana-strip {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 3px;
-          background: linear-gradient(90deg,
-            #006B3F 0%, #006B3F 33.3%,
-            #FCD116 33.3%, #FCD116 66.6%,
-            #CE1126 66.6%, #CE1126 100%
-          );
-          z-index: 3;
-          opacity: 0.55;
-          transition: opacity 0.35s;
-        }
-        #smic-loader.done .sl-ghana-strip { opacity: 0; }
+        .sl-corner.tl { top: 20px;    left: 20px;    border-top: 2px solid rgba(76,224,167,0.5);  border-left: 2px solid rgba(76,224,167,0.5); }
+        .sl-corner.tr { top: 20px;    right: 20px;   border-top: 2px solid rgba(76,224,167,0.4);  border-right: 2px solid rgba(76,224,167,0.4); }
+        .sl-corner.bl { bottom: 12px; left: 20px;    border-bottom: 2px solid rgba(76,224,167,0.3);border-left: 2px solid rgba(76,224,167,0.3); }
+        .sl-corner.br { bottom: 12px; right: 20px;   border-bottom: 2px solid rgba(76,224,167,0.3);border-right: 2px solid rgba(76,224,167,0.3); }
 
         /* ── Responsive ───────────────────────────────────────── */
         @media (max-width: 480px) {
@@ -342,7 +324,7 @@ export default function PageLoader() {
 
       {/* ── Ghana strip ── */}
       <div id="smic-loader" className={phase === 'done' ? 'done' : ''}>
-        <div className="sl-ghana-strip" />
+        
 
         {/* Left curtain */}
         <div className="sl-panel left" />

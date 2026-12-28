@@ -1,69 +1,38 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
 
-const BASE = 'https://www.smic360.com';
+const base = 'https://www.smic360.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/solutions`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    {
-      url: `${BASE}/the-phoenix-enclave`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${BASE}/christies-homestay`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    { url: `${BASE}/sdgs`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE}/portfolio`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
-    { url: `${BASE}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${BASE}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    {
-      url: `${BASE}/solutions/marketing/branding-works`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/solutions/marketing/corporate-branding`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/solutions/marketing/digital-marketing`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/solutions/marketing/media-buying`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/solutions/marketing/print-management`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/solutions/marketing/website-development`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+  const routes = [
+    '',
+    '/about',
+    '/solutions',
+    '/solutions/marketing',
+    '/solutions/marketing/branding-works',
+    '/solutions/marketing/corporate-branding',
+    '/solutions/marketing/digital-marketing',
+    '/solutions/marketing/digital-work',
+    '/solutions/marketing/media-buying',
+    '/solutions/marketing/print-management',
+    '/solutions/marketing/website-development',
+    '/portfolio',
+    '/blog',
+    '/contact',
+    '/faq',
+    '/privacy',
+    '/terms',
+    '/sdgs',
+    '/christies-homestay',
+    '/the-phoenix-enclave',
+    '/coming-soon',
   ];
+
+  return routes.map((path) => ({
+    url: `${base}${path}`,
+    lastModified: new Date(),
+    changeFrequency: path === '' ? 'weekly' : 'monthly',
+    priority: path === '' ? 1 : 0.7,
+  }));
 }

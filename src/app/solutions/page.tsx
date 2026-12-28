@@ -1,285 +1,190 @@
-﻿'use client';
+'use client';
+
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Topbar from '@/components/Topbar';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
 
+const WF = {
+  black: '#070303',
+  dark: '#0e0b0a',
+  cream: '#e2dccf',
+  paper: '#fdfaf8',
+  sand: '#eae5e1',
+  white: '#ffffff',
+  green: '#4ce0a7',
+};
+
 export default function SolutionsPage() {
   const [bookOpen, setBookOpen] = useState(false);
+  const openBook = () => setBookOpen(true);
+
+  const pillars = [
+    {
+      num: 'I',
+      tag: 'Advertising & Marketing',
+      title: 'Advertising & Marketing',
+      sub: 'Laying the Foundation for Brand Power & Market Dominance',
+      desc: 'We provide a comprehensive ecosystem of creative and strategic services designed to build powerful, memorable brands that achieve sustainable growth.',
+      items: [
+        { title: 'Strategy & Advisory', desc: 'We define your path to success through brand positioning, market entry strategies, and data-informed business advisory.' },
+        { title: 'Branding & Creative', desc: 'Our team crafts compelling corporate identities and visual communication designs that resonate across digital and traditional platforms.' },
+        { title: 'Campaign Execution', desc: 'We bring ideas to life through integrated marketing, leveraging social media, search, and high-impact experiential activations.' },
+        { title: 'Media & Production', desc: 'We maximize your reach through expert media buying, out-of-home (OOH) execution, and high-quality print management.' },
+      ],
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif',
+      cta: { label: 'Book A Consultation →', href: null },
+    },
+    {
+      num: 'II',
+      tag: 'Real Estate Development',
+      title: 'Real Estate Development',
+      sub: 'Transforming Potential into Premium Assets',
+      desc: 'Our real estate division focuses on the full lifecycle of property development and asset management, ensuring architectural excellence and maximum investment value.',
+      items: [
+        { title: 'Property Development & Strategic Sales', desc: 'We manage everything from land acquisition and project feasibility to the construction of modern residential and commercial complexes.' },
+        { title: 'Property Leasing & Asset Management', desc: 'We specialize in the curation of premium rental portfolios, including furnished apartments and executive stays.' },
+        { title: 'Operational Excellence', desc: 'Our services include rigorous tenant screening, lease administration, and proactive maintenance to preserve long-term asset value.' },
+        { title: 'Hospitality Services', desc: 'We provide concierge-level support for short-term rentals and guest services.' },
+      ],
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg',
+      cta: { label: '🏡 The Phoenix Enclave →', href: '/christies-homestay' },
+    },
+    {
+      num: 'III',
+      tag: 'Procurement & Supply Solutions',
+      title: 'Procurement & Supply Solutions',
+      sub: 'Streamlining Global Sourcing with Precision and Reliability',
+      desc: 'We act as your dedicated sourcing partner, simplifying complex supply chains to deliver high-quality materials and equipment at competitive prices.',
+      items: [
+        { title: 'Strategic Sourcing & Cost Efficiency', desc: 'Leverage our extensive network to secure the best suppliers and negotiate competitive pricing, reducing your operational costs.' },
+        { title: 'Quality & Reliability', desc: 'We prioritize stringent quality assurance and coordinate complex logistics to ensure every item is delivered on time and to specification.' },
+        { title: 'Diverse Sourcing Capabilities', desc: 'Industrial & Commercial (machinery, tools, PPE); Construction Materials (cement, steel, roofing, electrical); Bulk Commodities (industrial and edible salt); Household & Specialized Items (appliances, custom-order products).' },
+      ],
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
+      cta: { label: 'Request a Quote →', href: null },
+    },
+  ];
 
   return (
     <>
-      <ScrollReveal />
-      <Topbar />
-      <Navbar onBookClick={() => setBookOpen(true)} />
-      <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
+      <style>{`
+        .wf-label { font-family:'Geist',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; }
+        .wf-btn { font-family:'IBM Plex Mono',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.4px; }
+        .wf-section { padding: 6rem 0; }
+        @media (max-width:768px){ .wf-container{padding:0 1.25rem;} .wf-section{padding:4rem 0;} }
+        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:4rem 0 5rem; position:relative; overflow:hidden; }
+        .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
+        .wf-hero p { color:rgba(226,220,207,0.72); font-size:1.125rem; line-height:1.7; max-width:44rem; margin:1.5rem 0 2.5rem; }
+        .wf-btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:${WF.cream}; color:${WF.black}; text-decoration:none; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; }
+        .wf-btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(226,220,207,0.25); }
+        .wf-btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:transparent; color:${WF.cream}; text-decoration:none; border:1px solid rgba(226,220,207,0.3); cursor:pointer; transition:background .2s, border-color .2s; }
+        .wf-btn-secondary:hover { background:rgba(226,220,207,0.08); border-color:${WF.cream}; }
+        .wf-img { width:100%; height:100%; object-fit:cover; border-radius:4px; }
+        .wf-pillar { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; padding:2.5rem 0; border-bottom:1px solid rgba(7,3,3,0.08); }
+        .wf-pillar:last-child { border-bottom:none; }
+        @media (max-width:900px){ .wf-pillar{grid-template-columns:1fr;} }
+        .wf-pillar img { border-radius:4px; aspect-ratio:4/3; object-fit:cover; width:100%; }
+        .wf-pillar h3 { font-size:1.75rem; margin-bottom:.5rem; }
+        .wf-pillar .sub { color:${WF.green}; font-family:'Geist',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:.75rem; }
+        .wf-pillar p { color:#5a5a5a; line-height:1.7; margin-bottom:1rem; font-size:0.95rem; }
+        .wf-pillar ul { list-style:none; padding:0; margin:1rem 0; }
+        .wf-pillar li { margin-bottom:.6rem; font-size:0.9rem; color:#5a5a5a; line-height:1.6; }
+        .wf-pillar li strong { color:${WF.black}; }
+        .wf-cta { background:${WF.black}; color:${WF.cream}; padding:6rem 0; text-align:center; }
+        .wf-cta h2 { font-size:clamp(2rem,4vw,3.25rem); color:${WF.cream}; margin-bottom:1rem; }
+        .wf-cta p { color:rgba(226,220,207,0.65); max-width:36rem; margin:0 auto 2rem; line-height:1.7; }
+      `}</style>
 
-      {/* Page Hero */}
-      <div className="page-hero">
-        <div className="page-hero-inner">
-          <div className="page-hero-tag">Our Expertise</div>
-          <h1>
-            Our Core Solutions: A Fully Integrated 360° <em>Approach</em>
-          </h1>
-          <p>
-            At SMIC360, we drive growth by aligning strategy with execution across three critical
-            business pillars. We eliminate fragmentation by providing seamless, results-driven
-            experiences across the entire value chain.
-          </p>
-          <hr style={{ margin: '20px 0', border: 'none', borderTop: '1px solid var(--border)' }} />
-        </div>
-      </div>
+      <div className="wf-page">
+        <ScrollReveal />
+        <Navbar onBookClick={openBook} />
+        <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'SMIC360 Solutions', provider: { '@type': 'Organization', name: 'SMIC360 Limited' }, areaServed: 'Ghana', serviceType: ['Advertising & Marketing', 'Real Estate Development', 'Procurement & Supply'] }) }} />
 
-      {/* Marketing Section */}
-      <section id="marketing" style={{ padding: '90px 0', background: 'var(--white)' }}>
-        <div className="wrap">
-          <div className="solutions-section-grid reveal">
-            <div>
-              <span className="tag">I. Advertising & Marketing</span>
-              <h2 className="section-title">
-                Advertising &amp; <em>Marketing</em>
-              </h2>
-              <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--navy)', marginTop: '10px', lineHeight: 1.4 }}>
-                Laying the Foundation for Brand Power &amp; Market Dominance
-              </p>
-              <p className="section-sub" style={{ marginTop: '8px' }}>
-                We provide a comprehensive ecosystem of creative and strategic services designed to
-                build powerful, memorable brands that achieve sustainable growth.
-              </p>
-
-              <div style={{ marginTop: '24px' }}>
-                <ul style={{ listStyle: 'none', padding: 0 }}>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Strategy &amp; Advisory:</strong> We define your path to success through brand positioning, market entry strategies, and data-informed business advisory.
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Branding &amp; Creative:</strong> Our team crafts compelling corporate identities and visual communication designs that resonate across digital and traditional platforms.
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Campaign Execution:</strong> We bring ideas to life through integrated marketing, leveraging social media, search, and high-impact experiential activations.
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Media &amp; Production:</strong> We maximize your reach through expert media buying, out-of-home (OOH) execution, and high-quality print management.
-                  </li>
-                </ul>
-                <hr
-                  style={{ margin: '20px 0', border: 'none', borderTop: '1px solid var(--border)' }}
-                />
-              </div>
-              <button
-                onClick={() => setBookOpen(true)}
-                className="btn btn-primary"
-                style={{ marginTop: '28px' }}
-              >
-                Book A Consultation →
+        {/* Hero */}
+        <section className="wf-hero">
+          <div className="wf-container">
+            <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
+              Our Expertise
+            </span>
+            <h1>
+              Our Core Solutions: A Fully Integrated 360°{' '}
+              <em style={{ fontStyle: 'italic', color: WF.cream }}>Approach</em>
+            </h1>
+            <p>
+              At SMIC360, we drive growth by aligning strategy with execution across three critical
+              business pillars. We eliminate fragmentation by providing seamless, results-driven
+              experiences across the entire value chain.
+            </p>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <button onClick={openBook} className="wf-btn wf-btn-primary">
+                Book a free call
               </button>
-            </div>
-            <div
-              style={{ borderRadius: 'var(--r-lg)', overflow: 'hidden', boxShadow: 'var(--sh-md)' }}
-            >
-              <img
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif"
-                alt="Marketing Solutions"
-                style={{ width: '100%', height: '420px', objectFit: 'cover', display: 'block' }}
-              />
+              <Link href="/contact" className="wf-btn wf-btn-secondary">
+                Get in touch
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Real Estate Section */}
-      <section id="realestate" style={{ padding: '90px 0', background: 'var(--off)' }}>
-        <div className="wrap">
-          <div className="solutions-section-grid reveal">
-            <div
-              className="img-order-first"
-              style={{ borderRadius: 'var(--r-lg)', overflow: 'hidden', boxShadow: 'var(--sh-md)' }}
-            >
-              <img
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg"
-                alt="The Phoenix Enclave"
-                style={{ width: '100%', height: '420px', objectFit: 'cover', display: 'block' }}
-              />
-            </div>
-            <div>
-              <span className="tag">II. Real Estate Development</span>
-              <h2 className="section-title">
-                Real Estate <em>Development</em>
-              </h2>
-              <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--navy)', marginTop: '10px', lineHeight: 1.4 }}>
-                Transforming Potential into Premium Assets
-              </p>
-              <p className="section-sub" style={{ marginTop: '8px' }}>
-                Our real estate division focuses on the full lifecycle of property development and
-                asset management, ensuring architectural excellence and maximum investment value.
-              </p>
-              <div style={{ marginTop: '24px' }}>
-                <ul style={{ listStyle: 'none', padding: 0 }}>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                    <span style={{ color: '#16a34a', fontWeight: 700, flexShrink: 0 }}>✔</span>
-                    <span><strong style={{ color: 'var(--navy)' }}>Property Development &amp; Strategic Sales:</strong> We manage everything from land acquisition and project feasibility to the construction of modern residential and commercial complexes.</span>
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                    <span style={{ color: '#16a34a', fontWeight: 700, flexShrink: 0 }}>✔</span>
-                    <span><strong style={{ color: 'var(--navy)' }}>Property Leasing &amp; Asset Management:</strong> We specialize in the curation of premium rental portfolios, including furnished apartments and executive stays.</span>
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                    <span style={{ color: '#16a34a', fontWeight: 700, flexShrink: 0 }}>✔</span>
-                    <span><strong style={{ color: 'var(--navy)' }}>Operational Excellence:</strong> Our services include rigorous tenant screening, lease administration, and proactive maintenance to preserve long-term asset value.</span>
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                    <span style={{ color: '#16a34a', fontWeight: 700, flexShrink: 0 }}>✔</span>
-                    <span><strong style={{ color: 'var(--navy)' }}>Hospitality Services:</strong> We provide concierge-level support for short-term rentals and guest services.</span>
-                  </li>
-                </ul>
-                <hr style={{ margin: '20px 0', border: 'none', borderTop: '1px solid var(--border)' }} />
+        {/* Pillars */}
+        <section className="wf-section" style={{ background: WF.paper }}>
+          <div className="wf-container">
+            {pillars.map((p, i) => (
+              <div key={i} className="wf-pillar">
+                <div style={{ order: i % 2 === 1 ? 2 : 1 }}>
+                  <img loading="lazy" decoding="async" src={p.img} alt={p.title} />
+                </div>
+                <div style={{ order: i % 2 === 1 ? 1 : 2 }}>
+                  <div className="sub">Division {p.num} · {p.tag}</div>
+                  <h3>{p.title}</h3>
+                  <p style={{ fontStyle: 'italic', color: WF.green, fontWeight: 500 }}>{p.sub}</p>
+                  <p>{p.desc}</p>
+                  <ul>
+                    {p.items.map((it, j) => (
+                      <li key={j}>
+                        <strong>{it.title}:</strong> {it.desc}
+                      </li>
+                    ))}
+                  </ul>
+                  {p.cta.href ? (
+                    <Link href={p.cta.href} className="wf-btn" style={{ color: WF.black, textDecoration: 'none', borderBottom: `1px solid ${WF.black}`, paddingBottom: 2 }}>
+                      {p.cta.label}
+                    </Link>
+                  ) : (
+                    <button onClick={openBook} className="wf-btn" style={{ background: 'transparent', border: 'none', color: WF.black, borderBottom: `1px solid ${WF.black}`, paddingBottom: 2, cursor: 'pointer', padding: 0 }}>
+                      {p.cta.label}
+                    </button>
+                  )}
+                </div>
               </div>
-
-              <div style={{ marginTop: '24px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <a href="/christies-homestay" className="btn btn-primary">
-                  🏡 The Phoenix Enclave →
-                </a>
-                <button onClick={() => setBookOpen(true)} className="btn btn-outline">
-                  Inquire About Properties
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Procurement Section */}
-      <section id="procurement" style={{ padding: '90px 0', background: 'var(--white)' }}>
-        <div className="wrap">
-          <div className="solutions-section-grid reveal">
-            <div>
-              <span className="tag">III. Procurement & Supply Solutions</span>
-              <h2 className="section-title">
-                Procurement &amp; <em>Supply Solutions</em>
-              </h2>
-              <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--navy)', marginTop: '10px', lineHeight: 1.4 }}>
-                Streamlining Global Sourcing with Precision and Reliability
-              </p>
-              <p className="section-sub" style={{ marginTop: '8px' }}>
-                We act as your dedicated sourcing partner, simplifying complex supply chains to
-                deliver high-quality materials and equipment at competitive prices.
-              </p>
-              <div style={{ marginTop: '24px' }}>
-                <ul style={{ listStyle: 'none', padding: 0 }}>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Strategic Sourcing &amp; Cost Efficiency:</strong> Leverage our extensive network to secure the best suppliers and negotiate competitive pricing, reducing your operational costs.
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Quality &amp; Reliability:</strong> We prioritize stringent quality assurance and coordinate complex logistics to ensure every item is delivered on time and to specification.
-                  </li>
-                  <li style={{ marginBottom: '12px', fontSize: '14px', fontWeight: 500, color: 'var(--text)' }}>
-                    <strong style={{ color: 'var(--navy)' }}>Diverse Sourcing Capabilities:</strong>
-                    <ul style={{ listStyle: 'none', paddingLeft: '20px', marginTop: '8px' }}>
-                      <li style={{ marginBottom: '6px', fontSize: '13px', color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                        <span style={{ color: 'var(--gold-d)', flexShrink: 0 }}>›</span>
-                        <span><strong style={{ color: 'var(--navy)' }}>Industrial &amp; Commercial:</strong> Machinery, specialized tools, and safety equipment (PPE).</span>
-                      </li>
-                      <li style={{ marginBottom: '6px', fontSize: '13px', color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                        <span style={{ color: 'var(--gold-d)', flexShrink: 0 }}>›</span>
-                        <span><strong style={{ color: 'var(--navy)' }}>Construction Materials:</strong> High-grade cement, steel, roofing, and electrical fittings.</span>
-                      </li>
-                      <li style={{ marginBottom: '6px', fontSize: '13px', color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                        <span style={{ color: 'var(--gold-d)', flexShrink: 0 }}>›</span>
-                        <span><strong style={{ color: 'var(--navy)' }}>Bulk Commodities:</strong> Industrial and edible salt, and diverse raw materials for manufacturing.</span>
-                      </li>
-                      <li style={{ marginBottom: '6px', fontSize: '13px', color: 'var(--text)', display: 'flex', gap: '8px' }}>
-                        <span style={{ color: 'var(--gold-d)', flexShrink: 0 }}>›</span>
-                        <span><strong style={{ color: 'var(--navy)' }}>Household &amp; Specialized Items:</strong> Premium appliances, hard-to-find components, and custom-order products.</span>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-                <p
-                  style={{
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    color: 'var(--navy)',
-                    marginTop: '20px',
-                  }}
-                >
-                  Building Foundations. Branding Futures. Connecting Markets.
-                </p>
-                <hr
-                  style={{ margin: '20px 0', border: 'none', borderTop: '1px solid var(--border)' }}
-                />
-              </div>
-              <button
-                onClick={() => setBookOpen(true)}
-                className="btn btn-primary"
-                style={{ marginTop: '28px' }}
-              >
-                Request a Quote →
+        {/* CTA */}
+        <section className="wf-cta">
+          <div className="wf-container">
+            <h2>Ready to work with SMIC360?</h2>
+            <p>Whether you need a national advertising campaign, real estate investment guidance, or a procurement solution — our team is ready to assess your needs and deliver results.</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button onClick={openBook} className="wf-btn wf-btn-primary">
+                Book a free call
               </button>
-            </div>
-            <div
-              style={{ borderRadius: 'var(--r-lg)', overflow: 'hidden', boxShadow: 'var(--sh-md)' }}
-            >
-              <img
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png"
-                alt="Procurement Solutions"
-                style={{ width: '100%', height: '420px', objectFit: 'cover', display: 'block' }}
-              />
+              <Link href="/contact" className="wf-btn wf-btn-secondary">
+                Get in touch
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <div
-        style={{
-          background: 'linear-gradient(135deg,#071628 0%,#0b2d56 60%,#1361c4 100%)',
-          padding: '80px 0',
-        }}
-      >
-        <div
-          style={{ maxWidth: '800px', margin: '0 auto', padding: '0 28px', textAlign: 'center' }}
-        >
-          <h2
-            style={{
-              fontFamily: 'Oswald,sans-serif',
-              fontSize: 'clamp(28px,4vw,48px)',
-              fontWeight: 700,
-              color: '#fff',
-              lineHeight: 1.08,
-              marginBottom: '16px',
-            }}
-          >
-            Ready to Work With{' '}
-            <em style={{ fontStyle: 'normal', color: 'var(--cyan)' }}>SMIC360?</em>
-          </h2>
-          <p
-            style={{
-              color: 'rgba(255,255,255,.62)',
-              fontSize: '16px',
-              marginBottom: '32px',
-              lineHeight: 1.7,
-            }}
-          >
-            Whether you need a national advertising campaign, real estate investment guidance, or a
-            procurement solution — our team is ready to assess your needs and deliver results.
-          </p>
-          <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button onClick={() => setBookOpen(true)} className="btn btn-primary">
-              Book A Free Consultation
-            </button>
-            <Link href="/contact" className="btn btn-outline-white">
-              Contact Us
-            </Link>
-          </div>
-        </div>
+        <ChatPanel />
+        <Footer onBookClick={openBook} />
       </div>
-
-      <Footer onBookClick={() => setBookOpen(true)} />
-      <ChatPanel />
     </>
   );
 }

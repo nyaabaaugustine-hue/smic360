@@ -10,6 +10,8 @@ interface Translations {
 const translations: Record<Language, Translations> = {
   en: {
     welcome: 'Welcome',
+    home: 'Home',
+    clientLogin: 'Client Login',
     services: 'Services',
     about: 'About',
     contact: 'Contact',
@@ -46,6 +48,8 @@ const translations: Record<Language, Translations> = {
   },
   fr: {
     welcome: 'Bienvenue',
+    home: 'Accueil',
+    clientLogin: 'Espace Client',
     services: 'Services',
     about: 'À propos',
     contact: 'Contact',
@@ -82,6 +86,8 @@ const translations: Record<Language, Translations> = {
   },
   es: {
     welcome: 'Bienvenido',
+    home: 'Inicio',
+    clientLogin: 'Acceso Clientes',
     services: 'Servicios',
     about: 'Acerca de',
     contact: 'Contacto',
@@ -118,6 +124,8 @@ const translations: Record<Language, Translations> = {
   },
   de: {
     welcome: 'Willkommen',
+    home: 'Startseite',
+    clientLogin: 'Kundenlogin',
     services: 'Dienstleistungen',
     about: 'Über uns',
     contact: 'Kontakt',

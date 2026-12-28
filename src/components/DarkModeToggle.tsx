@@ -11,6 +11,9 @@ export default function DarkModeToggle() {
     }
   }, []);
 
+  // Sync with document theme for styling
+  const dark = isDark;
+
   const toggleTheme = () => {
     const newTheme = !isDark;
     setIsDark(newTheme);
@@ -24,7 +27,7 @@ export default function DarkModeToggle() {
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       style={{
         background: 'transparent',
-        border: '1px solid rgba(255,255,255,0.3)',
+        border: isDark ? '1px solid rgba(226,220,207,0.3)' : '1px solid rgba(7,3,3,0.3)',
         borderRadius: '50%',
         width: '36px',
         height: '36px',
@@ -33,7 +36,7 @@ export default function DarkModeToggle() {
         justifyContent: 'center',
         cursor: 'pointer',
         transition: 'all 0.3s',
-        color: '#FFC107',
+        color: isDark ? '#4ce0a7' : '#070303',
       }}
     >
       {isDark ? (

@@ -388,7 +388,7 @@ export default function BrandingGallery() {
           <div className="bg-grid reveal">
             {/* Featured (large) */}
             <div className="bg-cell bg-featured" onClick={() => setLightbox(0)}>
-              <img src={featured.src} alt={featured.alt} loading="lazy" />
+              <img loading="lazy" decoding="async" src={featured.src} alt={featured.alt} />
               <div className="bg-overlay">
                 <div className="bg-zoom-icon">⤢</div>
               </div>
@@ -404,7 +404,7 @@ export default function BrandingGallery() {
                 onMouseEnter={() => setHovered(i + 1)}
                 onMouseLeave={() => setHovered(null)}
               >
-                <img src={item.src} alt={item.alt} loading="lazy" />
+                <img loading="lazy" decoding="async" src={item.src} alt={item.alt} />
                 <div className="bg-overlay">
                   <div className="bg-zoom-icon">⤢</div>
                 </div>
@@ -458,7 +458,7 @@ export default function BrandingGallery() {
                 onClick={() => setLightbox(i + 6)}
                 title={item.alt}
               >
-                <img src={item.src} alt={item.alt} loading="lazy" />
+                <img loading="lazy" decoding="async" src={item.src} alt={item.alt} />
               </div>
             ))}
             {/* "View All" tile */}

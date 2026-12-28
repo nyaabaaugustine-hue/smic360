@@ -1,217 +1,33 @@
-﻿'use client';
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import Topbar from '@/components/Topbar';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
-import HeroSlider from '@/components/HeroSlider';
-import ProjectSpotlight from '@/components/ProjectSpotlight';
+import { testimonials } from '@/content/testimonials';
 import { clImg } from '@/components/ui/cloudinary';
 
-const clientLogos = [
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112814/a2_az567s.jpg', 200),
-    alt: 'GCB Bank',
-  },
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112816/a3_y1xfq2.jpg', 200),
-    alt: 'MTN Ghana',
-  },
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112818/a5_kpnhnw.jpg', 200),
-    alt: 'Cocobod',
-  },
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112820/a6_gelulp.jpg', 200),
-    alt: 'GNPC',
-  },
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112823/a7_bta0e1.jpg', 200),
-    alt: 'Stanbic',
-  },
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112830/a8_uhzxz6.jpg', 200),
-    alt: 'ECG',
-  },
-  {
-    src: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112843/a17_l3mpki.jpg', 200),
-    alt: 'Ashfoam',
-  },
-];
-
-const projects = [
-  {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064099/impex_iq2pho.jpg',
-    alt: 'Sigma Air Conditioners Brand Launch',
-    badge: 'Marketing',
-    title: 'Sigma Air Conditioners — Brand Launch & Market Expansion',
-    desc: 'Multi-channel brand awareness campaign that introduced Sigma Air Conditioners to the Ghanaian market, extending an established gas cylinder brand into the competitive HVAC category.',
-    meta: [
-      { label: 'Client', val: 'Platinum Impex' },
-      { label: 'Industry', val: 'Consumer Goods' },
-      { label: 'Channels', val: 'OOH · BTL · Events' },
-    ],
-    sections: [
-      {
-        heading: 'Background',
-        body: 'Platinum Impex is widely known in Ghana for its Sigma gas cylinders. When the company expanded into air conditioning under the same Sigma brand, the new product line had little to no market awareness. The challenge was not introducing a new company, but extending an existing brand into a new category — and ensuring Sigma Air Conditioners gained independent recognition in a competitive HVAC market dominated by established foreign brands.',
-      },
-      {
-        heading: 'Objective',
-        body: 'SMIC360 was engaged to introduce Sigma Air Conditioners to the Ghanaian market, build strong household and commercial awareness, position Sigma as a reliable and affordable air conditioning solution, and support market penetration through integrated marketing communications.',
-      },
-      {
-        heading: 'Strategy & Execution',
-        body: 'SMIC360 developed a multi-channel brand awareness campaign focused on visibility, familiarity, and trust-building. Strategic messaging transferred existing brand equity from Sigma cylinders to the new AC range. High-impact billboard placements in key commercial and residential zones reinforced brand recall with a consistent visual identity. Below-the-line activity covered flyer distribution, dealer support materials, and targeted outreach to electrical shops and HVAC installers. Product activation events provided live demonstrations to distributors, retailers, and end customers.',
-      },
-      {
-        heading: 'Outcome',
-        body: 'The campaign successfully positioned Sigma Air Conditioners as a recognisable and trusted brand extension within the Ghanaian market — increasing awareness across retail and commercial segments, improving distributor confidence and retail adoption, and establishing Sigma as a competitive player in the HVAC space.',
-      },
-    ],
-    extraImages: [
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064214/bvbh_uvjd3u.jpg',
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064277/lyy_nplxba.jpg',
-    ],
-  },
-  {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777872542/thisone-logo_x1cl2c.png',
-    alt: 'Phoenix Enclave',
-    badge: 'Real Estate',
-    title: 'The Phoenix Enclave — Phase 1',
-    desc: 'Delivery of Phase 1 of our flagship gated community — 24 residential units.',
-    meta: [
-      { label: 'Units', val: '24 Homes' },
-      { label: 'Location', val: 'Greater Accra' },
-      { label: 'Status', val: 'Completed' },
-    ],
-  },
-  {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778066996/ukku_ysry0p.jpg',
-    alt: 'Haiflow SAL Luxury Sanitary Brand Launch',
-    badge: 'Marketing',
-    title: 'Haiflow S.A.L — Launching a Luxury Sanitary Brand in Ghana',
-    desc: 'Full 360° market entry strategy positioning Haiflow S.A.L as Ghana’s premium sanitary ware provider, representing globally recognised brands like Grohe and Villeroy & Boch.',
-    meta: [
-      { label: 'Client', val: 'Haiflow S.A.L' },
-      { label: 'Sector', val: 'Luxury Sanitary Ware' },
-      { label: 'Outcome', val: 'Premium Positioning' },
-    ],
-    sections: [
-      {
-        heading: 'The Challenge',
-        body: 'Haiflow entered a Ghanaian market that was largely price-sensitive, saturated with lower-cost alternatives, and driven by familiarity rather than product quality. The core challenge: how do you introduce a new entrant and justify premium pricing in a market dominated by cheaper options?',
-      },
-      {
-        heading: 'Strategy',
-        body: 'SMIC360 developed a 360° brand positioning and market penetration strategy focused on visibility, experience, and authority. Traditional media — newspaper and outdoor advertising — built credibility and reinforced brand presence. Experiential BTL activity centred on a curated showroom launch and exclusive brand events targeting architects, developers, and high-end clients, giving audiences direct access to the quality of the products.',
-      },
-      {
-        heading: 'Industry & Thought Leadership',
-        body: 'SMIC360 facilitated Haiflow’s participation in key industry events and exhibitions, embedding the brand within the professional ecosystem. The CEO was strategically positioned as an industry voice, elevating Haiflow from a product seller to a recognised authority in quality sanitary solutions.',
-      },
-      {
-        heading: 'Results',
-        body: 'Haiflow successfully established itself as a premium brand in the Ghanaian market — achieving strong positioning as a luxury sanitary ware provider, increased brand recognition among high-end audiences, and clear differentiation from lower-cost competitors. Haiflow S.A.L has grown into a recognised and respected name in Ghana’s premium sanitary ware space.',
-      },
-    ],
-    extraImages: [
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778067001/fgfg_aqodp9.jpg',
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778067000/8kkl_qm326y.jpg',
-    ],
-  },
-  {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778067563/download_1_du3rfn.jpg',
-    alt: 'Cummins Ghana Market Entry',
-    badge: 'Marketing',
-    title: 'Cummins Ghana — Market Entry & Brand Establishment',
-    desc: '360° brand visibility and activation strategy that transitioned Cummins from a low-visibility entrant to a recognised and credible power solutions brand in Ghana.',
-    meta: [
-      { label: 'Client', val: 'Cummins Ghana' },
-      { label: 'Sector', val: 'Power Solutions' },
-      { label: 'Scope', val: 'Full Brand Rollout' },
-    ],
-    sections: [
-      {
-        heading: 'Background',
-        body: 'Cummins, a globally recognised power solutions brand specialising in generators and energy systems, entered the Ghanaian market with relatively low brand visibility compared to established competitors. Despite its global reputation, the challenge was not product credibility — it was market introduction and brand positioning, ensuring Cummins became a recognised and trusted name in the local energy sector.',
-      },
-      {
-        heading: 'Strategy & Brand Rollout',
-        body: 'SMIC360 implemented a 360° brand visibility and activation strategy focused on corporate identity and public presence. This covered development of consistent branding across all customer-facing touchpoints, design and production of corporate apparel and staff uniforms to reflect global Cummins brand standards, and standardisation of visual identity across all Ghanaian operations.',
-      },
-      {
-        heading: 'Showroom Launch & Visibility',
-        body: 'SMIC360 curated the end-to-end Cummins showroom launch event, coordinating international stakeholders including board members from the United States, and delivering a premium brand experience aligned with Cummins’ global positioning. Physical visibility was reinforced through strategic showroom branding, signage installation, and billboard placements in key high-traffic areas.',
-      },
-      {
-        heading: 'Results',
-        body: 'Through a structured and consistent brand rollout, SMIC360 successfully transitioned Cummins from a relatively low-visibility entrant to a recognised and credible power solutions brand in Ghana — with stronger brand recall in the energy sector, established corporate and industry presence, increased visibility across B2B and institutional markets, and a professional brand footprint aligned with global standards.',
-      },
-    ],
-    extraImages: [
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778067563/download_2_ffhkzk.jpg',
-    ],
-  },
-  {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
-    alt: 'Office Supply',
-    badge: 'Procurement',
-    title: 'Office Furniture & IT Equipment Supply',
-    desc: 'Managed complete procurement and installation of office furniture and IT infrastructure.',
-    meta: [
-      { label: 'Type', val: 'Office Fit-out' },
-      { label: 'Items', val: 'Furniture & IT' },
-      { label: 'Cost', val: 'Optimised by 12%' },
-    ],
-  },
-  {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064863/ju6_p08ldl.jpg',
-    alt: 'Fox Cooling MEP Repositioning',
-    badge: 'Marketing',
-    title: 'Fox Cooling — Repositioning from HVAC to Full MEP Solutions',
-    desc: 'Comprehensive multi-channel rebrand campaign helping Fox Cooling shift public perception from an HVAC specialist to a recognised full MEP (Mechanical, Electrical & Plumbing) solutions provider.',
-    meta: [
-      { label: 'Client', val: 'Fox Cooling' },
-      { label: 'Channels', val: 'Press · OOH · Radio · Digital' },
-      { label: 'Outcome', val: 'Full MEP Recognition' },
-    ],
-    sections: [
-      {
-        heading: 'The Challenge',
-        body: 'Fox Cooling was well-known in the market — but only within a narrow HVAC scope. After strategic restructuring to expand into full MEP services, the company needed to shift public perception without losing its existing brand equity. The core problem: how do you reposition a specialist into a full-scale solutions provider?',
-      },
-      {
-        heading: 'Strategy',
-        body: 'SMIC360 deployed a multi-channel awareness and reinforcement strategy across traditional, on-ground, and digital platforms. The campaign covered press and print media (full and half-page newspaper ads over two months), outdoor billboards on Spintex Road and Liberation Road, radio LPMs on Joy FM, Citi FM, and Atlantic FM, plus flyers and updated staff contact cards for front-line reinforcement.',
-      },
-      {
-        heading: 'Digital & Industry Presence',
-        body: "On the digital side, SMIC360 managed website updates, SEO, Google Ads, and social media across Instagram, Facebook, Twitter, LinkedIn, and YouTube Ads. The campaign was further amplified through sponsorships of industry events, exhibitions, and TV and online programmes — ensuring every touchpoint consistently reinforced Fox Cooling's new MEP identity.",
-      },
-      {
-        heading: 'Results',
-        body: "The campaign delivered increased awareness of Fox Cooling's expanded MEP services, stronger brand perception beyond HVAC, and better alignment between brand identity and actual service offerings. Fox Cooling evolved from being seen as an HVAC specialist to a recognised MEP solutions provider across its target markets.",
-      },
-    ],
-    extraImages: [
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064863/iu6_sfym1g.jpg',
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064863/jyj_ktbrta.jpg',
-    ],
-  },
-];
+// Wayforth design tokens (scoped to this page)
+const WF = {
+  black: '#070303',
+  dark: '#0e0b0a',
+  cream: '#e2dccf',
+  paper: '#fdfaf8',
+  sand: '#eae5e1',
+  white: '#ffffff',
+  red: '#db3019',
+  green: '#4ce0a7',
+  brown: '#755347',
+};
 
 const teamMembers = [
   {
     id: 'christiana',
-    img: clImg(
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112403/CHRISTIANA_pmwgsx.jpg',
-      400
-    ),
+    img: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112403/CHRISTIANA_pmwgsx.jpg', 400),
     name: 'Christiana',
     role: 'Founder & CEO',
     bio: 'Over 20 years of industry experience excelling in Advertising, Marketing, and Business Management.',
@@ -220,22 +36,16 @@ const teamMembers = [
   },
   {
     id: 'alberta',
-    img: clImg(
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112403/ALBERTA_jbrc1f.jpg',
-      400
-    ),
+    img: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112403/ALBERTA_jbrc1f.jpg', 400),
     name: 'Alberta',
     role: 'Finance Manager',
     bio: 'Strategic insight and financial acumen with an MBA in Finance from UGBS and 9+ years of experience.',
     fullBio:
-      "Alberta holds a background in Sociology & Linguistics and an MBA in Finance from UGBS. She brings a unique blend of strategic insight and financial acumen to SMIC360. With over nine years of experience in administration and finance, she ensures the seamless execution of all projects and manages budgeting to guarantee the company's financial health.",
+      'Alberta holds a background in Sociology & Linguistics and an MBA in Finance from UGBS. She brings a unique blend of strategic insight and financial acumen to SMIC360. With over nine years of experience in administration and finance, she ensures the seamless execution of all projects and manages budgeting to guarantee the company\u2019s financial health.',
   },
   {
     id: 'samuel',
-    img: clImg(
-      'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112169/NII-BOYE_mixzve.jpg',
-      400
-    ),
+    img: clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777112169/NII-BOYE_mixzve.jpg', 400),
     name: 'Samuel',
     role: 'Creative & Production Manager',
     bio: 'Creative lead with 15+ years of experience crafting visually captivating and impactful marketing campaigns.',
@@ -244,32 +54,6 @@ const teamMembers = [
   },
 ];
 
-const testimonials = [
-  {
-    text: '"Despite our tight deadlines, we could still count on their creativity and delivery; which met our demands and the evolving market of our organization."',
-    avatar: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Suleiman_Habuba_abxq5e.avif',
-    name: 'Suleiman Habuba',
-    company: 'Media Director, Confederation of African Football (CAF)',
-  },
-  {
-    text: '"Thanks for excellent work done and for the swift delivery."',
-    avatar: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Mr._Oppong_Ampnsah_nsjftn.avif',
-    name: 'Mr. Oppong Ampnsah',
-    company: 'MD, Adwinsa Publications Limited',
-  },
-  {
-    text: '"If anyone knows BRANDING then MESHAN-AD CONSULT is the place to go for a good image and awesome communicative artworks. Thanks so much for my design."',
-    avatar: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Katherine_s8yhms.avif',
-    name: 'Katherine',
-    company: 'Montessori Training Center',
-  },
-  {
-    text: '"When I finally found Meshan-Ad Consult it was simply awesome. It is as if the company knew my needs even before I could tell them! They have the ability to work within your budget to produce any quantity of items you need with topmost quality. I am forever grateful."',
-    avatar: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Clara_Pinkrah-Sam_pvjf5v.avif',
-    name: 'Clara Pinkrah-Sam',
-    company: 'CEO, Claturally Natural Hair',
-  },
-];
 
 function AnimCounter({ target, suffix = '' }: { target: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -301,9 +85,7 @@ function TeamModal({
   onClose: () => void;
 }) {
   const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (!mounted) return;
     if (member) {
@@ -319,18 +101,28 @@ function TeamModal({
       document.documentElement.style.paddingRight = '';
     };
   }, [member, mounted]);
+  useEffect(() => {
+    if (!member) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [member, onClose]);
   if (!mounted || !member) return null;
   return createPortal(
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tm-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(4,14,29,0.92)',
+        background: 'rgba(7,3,3,0.92)',
         backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -339,24 +131,21 @@ function TeamModal({
         overflowY: 'auto',
       }}
     >
-      <style>{`@keyframes tmIn{from{opacity:0;transform:translateY(28px) scale(0.95)}to{opacity:1;transform:none}}`}</style>
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: '#fff',
+          background: WF.paper,
           width: '100%',
           maxWidth: 620,
-          borderRadius: 20,
+          borderRadius: 8,
           overflow: 'hidden',
-          boxShadow: '0 40px 100px rgba(4,14,29,0.55)',
-          borderTop: '4px solid #FFC107',
-          animation: 'tmIn 0.38s cubic-bezier(0.16,1,0.3,1) both',
-          flexShrink: 0,
+          boxShadow: '0 40px 100px rgba(0,0,0,0.55)',
+          borderTop: `3px solid ${WF.cream}`,
         }}
       >
         <div
           style={{
-            background: 'linear-gradient(135deg,#040e1d 0%,#0b2d56 55%,#1261c0 100%)',
+            background: WF.dark,
             padding: '32px 28px',
             display: 'flex',
             gap: 22,
@@ -365,53 +154,26 @@ function TeamModal({
             overflow: 'hidden',
           }}
         >
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage:
-                'linear-gradient(rgba(0,180,216,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,216,0.06) 1px,transparent 1px)',
-              backgroundSize: '24px 24px',
-              pointerEvents: 'none',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: 2,
-              background: 'linear-gradient(90deg,#FFC107,#00b4d8,#FFC107)',
-            }}
-          />
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close"
             style={{
               position: 'absolute',
               top: 14,
               right: 14,
-              background: 'rgba(255,255,255,0.12)',
-              border: '1px solid rgba(255,255,255,0.22)',
+              background: 'rgba(255,255,255,0.08)',
+              border: '1px solid rgba(255,255,255,0.15)',
               color: '#fff',
               width: 36,
               height: 36,
-              borderRadius: '50%',
+              borderRadius: 4,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 16,
               zIndex: 10,
-              transition: 'background 0.2s',
-              fontFamily: 'inherit',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = 'rgba(220,38,38,0.75)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.12)';
             }}
           >
             ✕
@@ -422,22 +184,20 @@ function TeamModal({
             style={{
               width: 110,
               height: 110,
-              borderRadius: 14,
+              borderRadius: 4,
               objectFit: 'cover',
-              border: '3px solid rgba(255,255,255,0.25)',
+              border: `2px solid ${WF.cream}`,
               flexShrink: 0,
-              boxShadow: '0 8px 28px rgba(0,0,0,0.35)',
-              position: 'relative',
-              zIndex: 1,
             }}
           />
-          <div style={{ position: 'relative', zIndex: 1 }}>
+          <div>
             <h3
+              id="tm-title"
               style={{
-                fontFamily: "'Oswald',sans-serif",
+                fontFamily: "'Lora', serif",
                 fontSize: 26,
-                fontWeight: 700,
-                color: '#FFC107',
+                fontWeight: 600,
+                color: WF.cream,
                 margin: 0,
                 lineHeight: 1.1,
               }}
@@ -446,42 +206,27 @@ function TeamModal({
             </h3>
             <div
               style={{
-                color: '#00b4d8',
-                fontWeight: 700,
-                fontSize: 12.5,
+                color: WF.green,
+                fontWeight: 500,
+                fontSize: 12,
                 letterSpacing: '1.2px',
                 textTransform: 'uppercase',
                 marginTop: 6,
+                fontFamily: "'Geist', sans-serif",
               }}
             >
               {member.role}
             </div>
-            <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-              {['in', 'ig', 'tw'].map((s) => (
-                <span
-                  key={s}
-                  style={{
-                    width: 30,
-                    height: 30,
-                    background: 'rgba(255,255,255,0.15)',
-                    border: '1px solid rgba(255,255,255,0.22)',
-                    borderRadius: 7,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                    fontSize: 11,
-                    fontWeight: 700,
-                  }}
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
         <div
-          style={{ padding: '28px 32px 36px', color: '#5a7186', lineHeight: 1.85, fontSize: 15.5 }}
+          style={{
+            padding: '28px 32px 36px',
+            color: '#5a7186',
+            lineHeight: 1.85,
+            fontSize: 15.5,
+            fontFamily: "'Inter', sans-serif",
+          }}
         >
           {member.fullBio}
         </div>
@@ -491,186 +236,89 @@ function TeamModal({
   );
 }
 
-function CtaBanner({ onBook }: { onBook: () => void }) {
-  const [dlState, setDlState] = useState<'idle' | 'loading' | 'done'>('idle');
-  const handleDownload = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    setDlState('loading');
-    setTimeout(() => {
-      setDlState('done');
-      window.open(
-        'https://drive.google.com/file/d/1wrGYrHFkH5t9H4DT0B_rnDYkdFifEqvn/view?usp=sharing',
-        '_blank'
-      );
-      setTimeout(() => setDlState('idle'), 3000);
-    }, 1400);
-  };
+function ImageSlider() {
+  const images = [
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777106950/Foxcooling-website-cover_p5grjz.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777106950/ec234641a21a9e03c50b708351c53603_vl5piv.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777110562/A-Guide-to-Media-Buying-Definition-Importance-Impact-and-Benefits-scaled-copy_uidwzc.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777196963/1_j6fe4u.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777199309/VCC_dl6ehf.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777223498/medb_kngcnc.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777716251/coporatebranding_zj6toc.avif',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777716368/digiatmarket_nvyszh.avif',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777716529/mbuying_j3xzsw.avif',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777717817/PRINT_hvqppt.avif',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740050/IMG_9269_dwamrt.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740050/IMG_9282_wurlft.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740051/IMG_9274_ycespr.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740054/IMG_9272_mq8wja.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740059/IMG_9276_yv0mxx.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740085/IMG_9270_gd8psk.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740094/IMG_9280_idqvkd.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740095/IMG_9283_pzuadx.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740100/IMG_9286_c23rad.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740108/IMG_9277_xtj3z6.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740116/IMG_9287_wfqkka.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740121/IMG_9296_fudrfg.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740127/IMG_9290_sukybv.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740131/IMG_9292_wfk4t7.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740132/IMG_9291_rmaxrk.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740133/IMG_9289_ppuvp4.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740134/IMG_9278_xnlknf.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740134/IMG_9300_usbzke.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777740139/IMG_9304_orvwtw.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742699/1_1_csmex3.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742700/1_2_nciwfs.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742700/1_3_joxw7a.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742700/1_4_qkl1ss.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742700/1_6_wrnqmu.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742701/1_5_ckfuae.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742701/1_8_snv3sb.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742702/1_10_a6l5s3.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742702/1_7_bncntq.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742702/1_9_dipy6a.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064099/impex_iq2pho.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865846/WhatsApp_Image_2026-05-03_at_7.41.12_PM_3_udwvxo.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865846/WhatsApp_Image_2026-05-03_at_7.46.17_PM_1_hqdwyn.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865846/WhatsApp_Image_2026-05-03_at_7.46.17_PM_2_sdh2bk.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865846/WhatsApp_Image_2026-05-03_at_7.46.17_PM_kaqdd8.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865846/WhatsApp_Image_2026-05-03_at_7.46.18_PM_iyx0a0.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865847/WhatsApp_Image_2026-05-03_at_7.41.12_PM_1_fztiyx.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865847/WhatsApp_Image_2026-05-03_at_7.41.12_PM_2_pvcfxj.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865848/WhatsApp_Image_2026-05-03_at_7.34.08_PM_1_rkkyk2.jpg',
+    'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865848/WhatsApp_Image_2026-05-03_at_7.34.42_PM_wmgzu5.jpg',
+  ];
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setIdx((i) => (i + 1) % images.length), 4000);
+    return () => clearInterval(t);
+  }, [images.length]);
   return (
-    <div
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        backgroundImage: [
-          'linear-gradient(135deg, rgba(4,14,50,0.93) 0%, rgba(10,40,110,0.88) 50%, rgba(18,97,192,0.82) 100%)',
-          `url('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg')`,
-        ].join(', '),
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundBlendMode: 'luminosity',
-      }}
-    >
-      <style>{`@keyframes cta-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes cta-pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}.cta-dl-btn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#071628;font-family:'Outfit',sans-serif;font-weight:700;font-size:14.5px;padding:13px 26px;border-radius:12px;border:none;cursor:pointer;text-decoration:none;transition:all 0.25s;box-shadow:0 4px 18px rgba(255,255,255,0.15);white-space:nowrap}.cta-dl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,255,255,0.2)}.cta-dl-btn.loading{background:rgba(255,255,255,0.85);cursor:wait}.cta-dl-btn.done{background:#16a34a;color:#fff;animation:cta-pop 0.4s ease}.cta-spinner{width:18px;height:18px;border:2.5px solid rgba(7,22,40,0.2);border-top-color:#071628;border-radius:50%;animation:cta-spin 0.7s linear infinite;flex-shrink:0}`}</style>
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px)',
-          backgroundSize: '32px 32px',
-          pointerEvents: 'none',
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 3,
-          background: 'linear-gradient(90deg,#FFC107,#00b4d8,#FFC107)',
-        }}
-      />
-      <div
-        style={{
-          maxWidth: 1200,
-          margin: '0 auto',
-          padding: '72px 28px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 40,
-          flexWrap: 'wrap',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        <div style={{ flex: '1 1 400px' }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: '1.8px',
-              textTransform: 'uppercase',
-              color: '#00b4d8',
-              marginBottom: 14,
-            }}
-          >
-            <span
-              style={{
-                display: 'block',
-                width: 20,
-                height: 2,
-                background: '#00b4d8',
-                borderRadius: 2,
-              }}
-            />
-            2025 Service Catalogue
-          </span>
-          <h2
-            style={{
-              fontFamily: "'Oswald',sans-serif",
-              fontSize: 'clamp(26px,3.5vw,40px)',
-              fontWeight: 700,
-              color: '#fff',
-              lineHeight: 1.15,
-              marginBottom: 14,
-            }}
-          >
-            Scale Your Business
-            <br />
-            with Our <em style={{ fontStyle: 'normal', color: '#FFC107' }}>2025 Catalogue</em>
-          </h2>
-          <p
-            style={{
-              color: 'rgba(255,255,255,0.6)',
-              fontSize: 15,
-              lineHeight: 1.75,
-              maxWidth: 480,
-            }}
-          >
-            Download the full SMIC360 solutions catalogue — complete service listings, pricing
-            tiers, real estate specs, and procurement frameworks all in one place.
-          </p>
-        </div>
-        <div
+    <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', overflow: 'hidden', borderRadius: 4, background: WF.dark }}>
+      {images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt="SMIC360 project"
           style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12,
-            alignItems: 'flex-start',
-            flexShrink: 0,
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: i === idx ? 1 : 0,
+            transform: i === idx ? 'scale(1)' : 'scale(1.06)',
+            transition: 'opacity 0.9s ease, transform 1.2s ease',
           }}
-        >
-          <a
-            href="https://drive.google.com/file/d/1wrGYrHFkH5t9H4DT0B_rnDYkdFifEqvn/view?usp=sharing"
-            onClick={handleDownload}
-            className={`cta-dl-btn${dlState === 'loading' ? ' loading' : dlState === 'done' ? ' done' : ''}`}
-          >
-            {dlState === 'idle' && (
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 16l-4-4h3V4h2v8h3l-4 4z" />
-                <path d="M4 20h16" />
-              </svg>
-            )}
-            {dlState === 'loading' && <span className="cta-spinner" />}
-            {dlState === 'done' && <span>✓</span>}
-            {dlState === 'idle' && 'Download Catalogue'}
-            {dlState === 'loading' && 'Opening...'}
-            {dlState === 'done' && 'Opened! Check new tab'}
-          </a>
-          <button
-            onClick={onBook}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              background: 'transparent',
-              color: 'rgba(255,255,255,0.8)',
-              fontFamily: "'Outfit',sans-serif",
-              fontWeight: 700,
-              fontSize: 14,
-              padding: '12px 24px',
-              borderRadius: 12,
-              border: '1.5px solid rgba(255,255,255,0.25)',
-              cursor: 'pointer',
-              transition: 'all 0.25s',
-              whiteSpace: 'nowrap',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.08)';
-              (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.5)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
-              (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.25)';
-            }}
-          >
-            Book A Call
-          </button>
-        </div>
-      </div>
+        />
+      ))}
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,3,3,0.55) 0%, transparent 60%)', pointerEvents: 'none' }} />
+      <button onClick={() => setIdx((i) => (i - 1 + images.length) % images.length)} aria-label="Previous" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, borderRadius: '50%', background: 'rgba(7,3,3,0.5)', color: WF.cream, border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
+      <button onClick={() => setIdx((i) => (i + 1) % images.length)} aria-label="Next" style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, borderRadius: '50%', background: 'rgba(7,3,3,0.5)', color: WF.cream, border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
+      <div style={{ position: 'absolute', bottom: 16, left: '50%', transform: 'translateX(-50%)', background: 'rgba(7,3,3,0.5)', color: WF.cream, padding: '4px 12px', borderRadius: 20, fontSize: 12, fontWeight: 600, fontFamily: "'IBM Plex Mono', sans-serif" }}>{idx + 1} / {images.length}</div>
     </div>
   );
 }
@@ -682,6 +330,7 @@ export default function HomePage() {
   const [consultDone, setConsultDone] = useState(false);
   const [consultLoading, setConsultLoading] = useState(false);
   const [activeProcess, setActiveProcess] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const openBook = () => setBookOpen(true);
 
@@ -706,1041 +355,474 @@ export default function HomePage() {
 
   const processSteps = [
     {
-      icon: '📚',
       title: 'Consultancy',
       subtitle: 'Stage 1 — When Applicable',
-      desc: 'Agency meets with client to assess needs and agree on budget and implementation schedule. Initial research is carried out after which ideas, findings and recommendations are presented with an implementation plan. Agency implements and monitors all activities regarding the recommendation, then presents a performance report to client for evaluation.',
+      desc: 'Agency meets with client to assess needs and agree on budget and implementation schedule. Initial research is carried out, after which ideas, findings and recommendations are presented with an implementation plan. Agency implements and monitors all activities, then presents a performance report for evaluation.',
     },
     {
-      icon: '🎨',
       title: 'Concept & Layout',
       subtitle: 'Stage 2 — Creative & Media',
       desc: 'Following stage one, a media campaign is mounted. Agency comes up with concepts and layouts, PR interventions or media placement tailored specifically to client goals and budget.',
     },
     {
-      icon: '📦',
       title: 'Service Package',
       subtitle: 'Pay Per Project or Retainer',
-      desc: 'Clients choose between Pay Per Project (each project individually, e.g. concepts, PR services, advisory) or one of our Retainer packages — Creative, Marketing, Media/PR, or General — paid as a flat fee for an agreed period with no extra charges.',
+      desc: 'Clients choose between Pay Per Project (each project individually — concepts, PR services, advisory) or one of our Retainer packages — Creative, Marketing, Media/PR, or General — paid as a flat fee for an agreed period with no extra charges.',
     },
     {
-      icon: '🤝',
       title: 'Delivery & Report',
       subtitle: 'Evaluation & Ongoing Support',
       desc: 'Agency implements and monitors all activities, then presents a full performance report to client. We work together as family — management staff, clients, and suppliers all working together to ensure maximum satisfaction and value.',
     },
   ];
 
-  const properties = [
+  const services = [
     {
-      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777870096/2bed-logo_argqxq.png',
-      title: 'Phoenix Enclave — 2 Bedroom',
-      type: 'Residential',
-      beds: 3,
-      baths: 2,
-      area: '180 m²',
-      price: 'From GH₵ 850,000',
-      status: 'Available',
-      location: 'Spintex, Accra',
+      title: 'Advertising & Marketing',
+      desc: 'Laying the foundation for brand power and market dominance. A comprehensive ecosystem of creative and strategic services that build powerful, memorable brands.',
+      href: '/solutions',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064099/impex_iq2pho.jpg',
     },
     {
-      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777870096/2bed-logo_1_somx5l.png',
-      title: 'Phoenix Enclave — 3 Bedroom',
-      type: 'Luxury Villa',
-      beds: 5,
-      baths: 4,
-      area: '380 m²',
-      price: 'From GH₵ 2,200,000',
-      status: 'Limited',
-      location: 'Cantonments, Accra',
+      title: 'Real Estate Development',
+      desc: 'Transforming potential into premium assets. Full lifecycle property development and asset management, ensuring architectural excellence.',
+      href: '/the-phoenix-enclave',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777872542/thisone-logo_x1cl2c.png',
     },
     {
-      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777870093/2bed-logo_2_crh9xp.png',
-      title: 'Phoenix Enclave — 4 Bedroom',
-      type: 'Commercial',
-      beds: 0,
-      baths: 2,
-      area: '260 m²',
-      price: 'From GH₵ 1,100,000',
-      status: 'New',
-      location: 'East Legon, Accra',
+      title: 'Procurement & Supply',
+      desc: 'Streamlining global sourcing with precision and reliability. We act as your dedicated sourcing partner for high-quality materials.',
+      href: '/solutions',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
+    },
+  ];
+
+  const sectors = [
+    'Marketing',
+    'Real Estate',
+    'Procurement',
+    'Hospitality',
+    'Construction',
+    'Consumer Goods',
+    'Power Solutions',
+    'Financial Services',
+    'Technology',
+    'Public Sector',
+  ];
+
+  const faqs = [
+    {
+      q: 'What is SMIC360 Limited?',
+      a: 'SMIC360 Limited is a full service advertising and integrated marketing company which offers comprehensive marketing communication support. Founded in 2006 and incorporated as a Limited Liability Company in 2011, we operate across three core divisions: Advertising & Marketing, Real Estate Development, and Procurement & Supply Services.',
+    },
+    {
+      q: 'Where is SMIC360 based?',
+      a: 'Our head office is at 1st Floor, Verostina House, Opposite DSTV Office, Community 18, Off Spintex Road, Accra, Ghana. We serve clients across Greater Accra and beyond.',
+    },
+    {
+      q: 'What is The Phoenix Enclave?',
+      a: "The Phoenix Enclave is SMIC360's flagship real estate development — a modern, gated mini-community offering premium residential units in a serene, secured locality in Greater Accra. Phase 1 delivered 24 homes and further phases are underway.",
+    },
+    {
+      q: 'What types of procurement does SMIC360 handle?',
+      a: 'We handle a broad range of procurement needs including industrial equipment, technical consumables, office furniture & IT infrastructure, construction materials, and specialised corporate supplies. We manage the entire sourcing-to-delivery chain.',
+    },
+    {
+      q: 'How do I start working with SMIC360?',
+      a: 'The easiest way is to book a free consultation. Fill in the booking form on our website, call 024 478 3099, or email info@smic360.com. A member of our team will reach out within 2 business hours to schedule a discovery call.',
+    },
+    {
+      q: 'Do you offer free consultations?',
+      a: 'Yes — we offer a complimentary initial consultation where we learn about your business challenges and outline how SMIC360 can help. There is no obligation and no cost.',
     },
   ];
 
   return (
     <>
       <style>{`
-        .stats-ribbon{background:#1a1a1a;padding:60px 0;position:relative;overflow:hidden}
-        .stats-ribbon-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:1}
-        .stats-item{text-align:center;padding:24px 16px;border-radius:16px;border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);transition:all 0.3s}
-        .stats-item:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,193,7,0.3);transform:translateY(-3px)}
-        .stats-num{font-family:'Oswald',sans-serif;font-size:clamp(36px,4vw,52px);font-weight:700;color:#FFFFFF;line-height:1}
-        .stats-label{font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);margin-top:8px;text-transform:uppercase;letter-spacing:1px}
-        .stats-desc{font-size:11.5px;color:rgba(255,255,255,0.35);margin-top:4px;line-height:1.4}
-        .process-section{padding:100px 0;background:var(--navy);position:relative;overflow:hidden}
-        .process-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
-        .process-steps{display:flex;flex-direction:column;gap:4px}
-        .process-step{padding:20px 24px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:all 0.3s;display:flex;gap:18px;align-items:center}
-        .process-step.active{background:rgba(255,193,7,0.08);border-color:rgba(255,193,7,0.25)}
-        .process-step:hover{background:rgba(255,255,255,0.04)}
-        .process-step-num{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s}
-        .process-step.active .process-step-num{background:var(--gold);color:var(--navy)}
-        .process-step-text h4{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:rgba(255,255,255,0.6);transition:color 0.3s}
-        .process-step.active .process-step-text h4{color:#fff}
-        .process-step-text p{font-size:12.5px;color:rgba(255,255,255,0.35);margin-top:2px}
-        .process-detail{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:44px;position:relative;overflow:hidden}
-        .process-detail::before{content:'';position:absolute;top:-1px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
-        .process-detail-icon{font-size:52px;margin-bottom:20px;display:block;line-height:1}
-        .process-detail h3{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:#fff;margin-bottom:8px}
-        .process-detail-sub{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
-        .process-detail p{color:rgba(255,255,255,0.6);font-size:15.5px;line-height:1.8}
-        .properties-section{padding:100px 0;background:var(--off)}
-        .prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
-        .prop-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);transition:all 0.32s cubic-bezier(0.16,1,0.3,1);border:1px solid var(--border)}
-        .prop-card:hover{transform:translateY(-8px);box-shadow:var(--sh-lg);border-color:var(--gold)}
-        .prop-img{position:relative;height:220px;overflow:hidden}
-        .prop-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
-        .prop-card:hover .prop-img img{transform:scale(1.07)}
-        .prop-status{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:20px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
-        .prop-status.available{background:rgba(22,163,74,0.9);color:#fff}
-        .prop-status.limited{background:rgba(234,88,12,0.9);color:#fff}
-        .prop-status.new{background:rgba(7,22,40,0.9);color:var(--gold);border:1px solid rgba(255,193,7,0.3)}
-        .prop-type{position:absolute;top:14px;right:14px;background:rgba(7,22,40,0.85);backdrop-filter:blur(8px);color:rgba(255,255,255,0.85);padding:4px 10px;border-radius:8px;font-size:10.5px;font-weight:600}
-        .prop-body{padding:22px}
-        .prop-location{font-size:11.5px;color:var(--muted);margin-bottom:8px}
-        .prop-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:12px}
-        .prop-specs{display:flex;gap:16px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-        .prop-spec{font-size:12.5px;color:var(--muted)}
-        .prop-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--gold-d)}
-        .prop-cta{display:flex;gap:8px;margin-top:14px}
-        .ghana-strip{background:linear-gradient(135deg,#006B3F 0%,#007a47 40%,#FCD116 70%,#CE1126 100%);padding:32px 0;position:relative;overflow:hidden}
-        .ghana-strip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.55),rgba(0,0,0,0.25))}
-        .ghana-strip-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;z-index:1}
-        .ghana-strip-text h3{font-family:'Oswald',sans-serif;font-size:clamp(20px,3vw,30px);font-weight:700;color:#fff}
-        .ghana-strip-text p{color:rgba(255,255,255,0.75);font-size:14px;margin-top:4px}
-        @media(max-width:768px){
-          .stats-ribbon-inner{grid-template-columns:repeat(2,1fr)}
-          .process-grid{grid-template-columns:1fr}
-          .prop-grid{grid-template-columns:1fr}
-          .ghana-strip-inner{flex-direction:column;text-align:center}
-        }
+        .wf-label { font-family:'Geist',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; }
+        .wf-btn { font-family:'IBM Plex Mono',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.4px; }
+        .wf-section { padding: 6rem 0; }
+        @media (max-width:768px){ .wf-container{padding:0 1.25rem;} .wf-section{padding:4rem 0;} }
+        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:4rem 0 5rem; position:relative; overflow:hidden; }
+        .wf-hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem; align-items:center; }
+        @media (max-width:900px){ .wf-hero-grid{grid-template-columns:1fr;} }
+        .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
+        .wf-hero p { color:rgba(226,220,207,0.72); font-size:1.125rem; line-height:1.7; max-width:34rem; margin:1.5rem 0 2.5rem; }
+        .wf-btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:${WF.cream}; color:${WF.black}; text-decoration:none; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; }
+        .wf-btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(226,220,207,0.25); }
+        .wf-btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:transparent; color:${WF.cream}; text-decoration:none; border:1px solid rgba(226,220,207,0.3); cursor:pointer; transition:background .2s, border-color .2s; }
+        .wf-btn-secondary:hover { background:rgba(226,220,207,0.08); border-color:${WF.cream}; }
+        .wf-img { width:100%; height:100%; object-fit:cover; border-radius:4px; }
+        .wf-stats { background:${WF.dark}; color:${WF.cream}; padding:5rem 0; }
+        .wf-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+        @media (max-width:768px){ .wf-stats-grid{grid-template-columns:repeat(2,1fr);} }
+        .wf-stat { text-align:center; padding:1.5rem 1rem; border:1px solid rgba(226,220,207,0.12); border-radius:4px; background:rgba(226,220,207,0.04); }
+        .wf-stat-num { font-family:'Lora',serif; font-size:clamp(2.25rem,4vw,3.25rem); font-weight:600; color:${WF.cream}; line-height:1; }
+        .wf-stat-num span { color:${WF.green}; }
+        .wf-stat-label { font-family:'Geist',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; color:rgba(226,220,207,0.55); margin-top:0.6rem; }
+        .wf-stat-desc { font-size:0.8rem; color:rgba(226,220,207,0.35); margin-top:0.3rem; }
+        .wf-problem { background:${WF.paper}; }
+        .wf-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+        @media (max-width:900px){ .wf-cards{grid-template-columns:1fr;} }
+        .wf-card { background:${WF.white}; border:1px solid rgba(7,3,3,0.08); border-radius:4px; padding:2rem; transition:transform .25s, box-shadow .25s; }
+        .wf-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(7,3,3,0.08); }
+        .wf-card h3 { font-size:1.35rem; margin-bottom:.75rem; }
+        .wf-card p { color:#5a5a5a; line-height:1.7; font-size:0.95rem; }
+        .wf-services { background:${WF.sand}; }
+        .wf-service { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; padding:2.5rem 0; border-bottom:1px solid rgba(7,3,3,0.08); }
+        .wf-service:last-child { border-bottom:none; }
+        @media (max-width:900px){ .wf-service{grid-template-columns:1fr;} }
+        .wf-service img { border-radius:4px; aspect-ratio:4/3; object-fit:cover; width:100%; }
+        .wf-service h3 { font-size:1.75rem; margin-bottom:.75rem; }
+        .wf-service p { color:#5a5a5a; line-height:1.7; margin-bottom:1.25rem; }
+        .wf-service a { color:${WF.black}; font-family:'IBM Plex Mono',sans-serif; font-size:13px; font-weight:600; text-decoration:none; border-bottom:1px solid ${WF.black}; padding-bottom:2px; }
+        .wf-sectors { background:${WF.black}; color:${WF.cream}; padding:4rem 0; overflow:hidden; }
+        .wf-marquee { display:flex; gap:3rem; white-space:nowrap; animation:wfScroll 30s linear infinite; }
+        @keyframes wfScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+        .wf-sector { font-family:'Lora',serif; font-size:clamp(1.5rem,3vw,2.25rem); font-weight:500; color:rgba(226,220,207,0.7); }
+        .wf-cases { background:${WF.paper}; }
+        .wf-case { display:grid; grid-template-columns:0.6fr 1.4fr; gap:2rem; padding:2.5rem 0; border-bottom:1px solid rgba(7,3,3,0.08); align-items:center; }
+        .wf-case:last-child { border-bottom:none; }
+        @media (max-width:900px){ .wf-case{grid-template-columns:1fr;} }
+        .wf-case-avatar { width:80px; height:80px; border-radius:4px; object-fit:cover; }
+        .wf-case-quote { font-family:'Lora',serif; font-size:1.25rem; line-height:1.5; color:${WF.black}; margin-bottom:1rem; }
+        .wf-case-meta { font-family:'Geist',sans-serif; font-size:12px; color:#7a7a7a; }
+        .wf-case-metric { font-family:'Lora',serif; font-size:2.5rem; font-weight:600; color:${WF.green}; }
+        .wf-process { background:${WF.dark}; color:${WF.cream}; }
+        .wf-step { display:grid; grid-template-columns:80px 1fr; gap:1.5rem; padding:2rem 0; border-bottom:1px solid rgba(226,220,207,0.1); cursor:pointer; }
+        .wf-step:last-child { border-bottom:none; }
+        .wf-step-num { font-family:'IBM Plex Mono',sans-serif; font-size:12px; color:${WF.green}; letter-spacing:1px; padding-top:.5rem; }
+        .wf-step h3 { font-size:1.5rem; color:${WF.cream}; margin-bottom:.5rem; }
+        .wf-step p { color:rgba(226,220,207,0.65); line-height:1.7; }
+        .wf-about { background:${WF.paper}; }
+        .wf-about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+        @media (max-width:900px){ .wf-about-grid{grid-template-columns:1fr;} }
+        .wf-faq { background:${WF.sand}; }
+        .wf-faq-item { border-bottom:1px solid rgba(7,3,3,0.1); padding:1.25rem 0; cursor:pointer; }
+        .wf-faq-q { display:flex; justify-content:space-between; align-items:center; font-family:'Lora',serif; font-size:1.1rem; font-weight:600; }
+        .wf-faq-a { color:#5a5a5a; line-height:1.7; margin-top:.75rem; font-size:0.95rem; }
+        .wf-cta { background:${WF.black}; color:${WF.cream}; padding:6rem 0; text-align:center; }
+        .wf-cta h2 { font-size:clamp(2rem,4vw,3.25rem); color:${WF.cream}; margin-bottom:1rem; }
+        .wf-cta p { color:rgba(226,220,207,0.65); max-width:36rem; margin:0 auto 2rem; line-height:1.7; }
       `}</style>
 
-      <ScrollReveal />
-      <Topbar />
-      <Navbar onBookClick={openBook} />
-      <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
-      <TeamModal member={teamModal} onClose={() => setTeamModal(null)} />
+      <div className="wf-page">
+        <ScrollReveal />
+        <Navbar onBookClick={openBook} />
+        <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
+        <TeamModal member={teamModal} onClose={() => setTeamModal(null)} />
 
-      <HeroSlider onBookClick={openBook} />
-
-      {/* Stats Ribbon */}
-      <div className="stats-ribbon">
-        <div className="stats-ribbon-inner stagger">
-          {[
-            {
-              num: 150,
-              suffix: '+',
-              label: 'Projects Delivered',
-              desc: 'Across all three divisions',
-            },
-            { num: 80, suffix: '+', label: 'Happy Clients', desc: 'Across Ghana & West Africa' },
-            {
-              num: 20,
-              suffix: '+',
-              label: 'Years of Excellence',
-              desc: 'Established since 2006, Accra',
-            },
-            {
-              num: 3,
-              suffix: '',
-              label: 'Core Services',
-              desc: 'Marketing · Real Estate & Hospitality · Procurement',
-            },
-          ].map((s, i) => (
-            <div key={i} className="stats-item">
-              <div className="stats-num" style={{ color: '#fff' }}>
-                <AnimCounter target={s.num} suffix="" />
-                <span style={{ color: '#FFC107' }}>{s.suffix}</span>
-              </div>
-              <div className="stats-label">{s.label}</div>
-              <div className="stats-desc">{s.desc}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Service Ribbon */}
-      <div className="ribbon">
-        <div className="wrap">
-          <div className="ribbon-head">
-            <span className="ribbon-head-label">Our Three Main Services</span>
-            <Link
-              href="/solutions"
-              className="btn btn-outline"
-              style={{ fontSize: '12px', padding: '8px 16px' }}
-            >
-              View All Solutions →
-            </Link>
-          </div>
-          <div className="ribbon-grid stagger">
-            {[
-              {
-                icon: '📣',
-                title: 'Advertising & Marketing',
-                desc: 'Laying the Foundation for Brand Power & Market Dominance We provide a comprehensive ecosystem of creative and strategic services designed to build powerful, memorable brands that achieve sustainable growth. .',
-              },
-              {
-                icon: '🏗️',
-                title: 'Real Estate Development',
-                desc: 'Transforming Potential into Premium Assets Our real estate division focuses on the full lifecycle of property development and asset management, ensuring architectural excellence and maximum investment value. ',
-              },
-              {
-                icon: '📦',
-                title: 'Procurement & Supply Solutions',
-                desc: 'Streamlining Global Sourcing with Precision and Reliability We act as your dedicated sourcing partner, simplifying complex supply chains to deliver high-quality materials and equipment at competitive prices. ',
-              },
-            ].map((s, i) => (
-              <Link key={i} href="/solutions" className="ribbon-card">
-                <div className="ribbon-card-icon">{s.icon}</div>
-                <div className="ribbon-card-text">
-                  <h4>{s.title}</h4>
-                  <p>{s.desc}</p>
-                  <span className="ribbon-card-link">Learn More →</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* About */}
-      <section className="about">
-        <div className="wrap">
-          <div className="about-grid">
-            <div className="about-img-wrap reveal-left">
-              <img
-                className="about-img-main"
-                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80"
-                alt="SMIC360 team meeting"
-              />
-              <div className="about-badge">
-                <span className="about-badge-sub">Akwaaba</span>
-              </div>
-            </div>
-            <div className="about-text reveal-right">
-              <span className="tag">Who We Are</span>
-              <h2 className="section-title">
-                Our Core Solutions — <em>A Fully Integrated 360° Approach</em>
-              </h2>
-              <p className="section-sub">
-                At SMIC360, we drive growth by aligning strategy with execution across three
-                critical business pillars. We eliminate fragmentation by providing seamless,
-                results-driven experiences across the entire value chain.{' '}
-              </p>
-              <div className="about-points">
-                {[
-                  {
-                    icon: '',
-                    title: 'Our Vision',
-                    desc: 'To be a globally recognized multi-sector powerhouse, delivering the excellence that empowers sustainable growth.',
-                  },
-                  {
-                    icon: '',
-                    title: 'Our Mission',
-                    desc: 'To engineer growth and deliver measurable results through strategic excellence, data-informed decision-making, and operational precision; all under one roof.  ',
-                  },
-                 
-           
-                ].map((pt, i) => (
-                  <div key={i} className="apoint">
-                    <div className="apoint-icon">{pt.icon}</div>
-                    <div>
-                      <h4>{pt.title}</h4>
-                      <p>{pt.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div style={{ marginTop: '28px', display: 'flex', gap: '12px' }}>
-                <Link href="/about" className="btn btn-primary">
-                  Our Story
-                </Link>
-                <Link href="/about" className="btn btn-outline">
-                  Meet The Team
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Ghana Pride Strip */}
-      <div className="ghana-strip">
-        <div className="ghana-strip-inner">
-          <div className="ghana-strip-text">
-            <h3>
-              From strategy to execution, SMIC360 drives visibility, consistency, and real business
-              growth.
-            </h3>
-            <p>
-              SMIC360 is headquartered in Accra
-            </p>
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              gap: '12px',
-              flexWrap: 'wrap',
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            <Link href="/about" className="btn btn-white">
-              Our Story →
-            </Link>
-            <button onClick={openBook} className="btn btn-outline-white">
-              Partner With Us
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Video Tour — Premium Cinematic ── */}
-      <section
-        style={{
-          padding: '100px 0',
-          background: '#0a0f1e',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <style>{`
-          /* ambient blobs */
-          .vt-blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:0.55}
-          /* animated gradient border */
-          @keyframes vtBorder{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-          .vt-frame-outer{
-            position:relative;border-radius:28px;padding:3px;
-            background:linear-gradient(135deg,#FFC107 0%,#00b4d8 50%,#FFC107 100%);
-            background-size:200% 200%;
-            animation:vtBorder 6s linear infinite;
-            box-shadow:0 0 0 1px rgba(255,193,7,0.1),0 40px 100px rgba(0,0,0,0.65),0 0 140px rgba(255,193,7,0.06);
-            max-width:980px;margin:0 auto;
-          }
-          .vt-frame-inner{background:#060e1c;border-radius:26px;overflow:hidden}
-          /* macOS-style chrome bar */
-          .vt-chrome{background:#0c1828;padding:11px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.06)}
-          .vt-dots{display:flex;gap:7px}
-          .vt-dot{width:11px;height:11px;border-radius:50%}
-          .vt-url{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:5px 13px;font-size:11.5px;color:rgba(255,255,255,0.3);font-family:monospace;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-          .vt-live-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.25);color:#FFC107;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:20px;flex-shrink:0}
-          .vt-live-dot{width:7px;height:7px;background:#FFC107;border-radius:50%;animation:vtBlink 1.8s ease-in-out infinite}
-          @keyframes vtBlink{0%,100%{opacity:1}50%{opacity:.2}}
-          /* 16:9 embed */
-          .vt-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
-          .vt-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}
-          /* caption bar */
-          .vt-caption{background:linear-gradient(135deg,#040e1d,#0b2240);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,193,7,0.1)}
-          .vt-caption-l{display:flex;align-items:center;gap:12px}
-          .vt-cap-icon{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#FFC107,#D4A017);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-          .vt-cap-title{display:block;font-family:'Oswald',sans-serif;font-size:13.5px;font-weight:700;color:#fff}
-          .vt-cap-sub{font-size:11px;color:rgba(255,255,255,0.38)}
-          .vt-stats{display:flex;gap:22px}
-          .vt-stat strong{display:block;font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:#FFC107;line-height:1}
-          .vt-stat span{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.8px}
-          /* feature tags */
-          .vt-tags{display:flex;gap:9px;justify-content:center;margin-top:28px;flex-wrap:wrap;position:relative;z-index:1}
-          .vt-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:rgba(255,255,255,0.52);font-size:12px;font-weight:600;padding:7px 16px;border-radius:30px;letter-spacing:.3px;transition:all .22s;cursor:default}
-          .vt-tag:hover{border-color:rgba(255,193,7,0.4);color:#FFC107;background:rgba(255,193,7,0.07)}
-          @media(max-width:768px){
-            .vt-stats{display:none}
-            .vt-chrome .vt-url{display:none}
-          }
-        `}</style>
-
-        {/* Ambient glow blobs */}
-        <div
-          className="vt-blob"
-          style={{
-            width: 500,
-            height: 500,
-            background: 'rgba(255,193,7,0.08)',
-            top: '50%',
-            left: '-120px',
-            transform: 'translateY(-50%)',
-          }}
-        />
-        <div
-          className="vt-blob"
-          style={{
-            width: 500,
-            height: 500,
-            background: 'rgba(0,180,216,0.08)',
-            top: '50%',
-            right: '-120px',
-            transform: 'translateY(-50%)',
-          }}
-        />
-        {/* Grid overlay */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(rgba(0,180,216,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,216,0.03) 1px,transparent 1px)',
-            backgroundSize: '60px 60px',
-            pointerEvents: 'none',
-          }}
-        />
-
-        <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
-          {/* Header */}
-          <div
-            className="reveal"
-            style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              gap: 20,
-              flexWrap: 'wrap',
-              marginBottom: 52,
-            }}
-          >
-            <div>
-              <span className="tag" style={{ color: 'var(--cyan)' }}>
-                Property Tour
-              </span>
-              <h2 className="section-title" style={{ color: '#fff' }}>
-                The <em>Phoenix Enclave</em>
-              </h2>
-              <p
-                style={{
-                  color: 'rgba(255,255,255,0.48)',
-                  fontSize: 15,
-                  lineHeight: 1.7,
-                  marginTop: 8,
-                  maxWidth: 460,
-                }}
-              >
-                Walk through Ghana&apos;s most anticipated gated community — filmed on-site.
-              </p>
-            </div>
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-end',
-                gap: 12,
-                flexShrink: 0,
-              }}
-            >
-              <div className="vt-live-pill">
-                <span className="vt-live-dot" />
-                Now Playing
-              </div>
-              <a
-                href="https://www.youtube.com/watch?v=56ZbiZGh0SM"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-white"
-                style={{ fontSize: '12px', padding: '9px 18px' }}
-              >
-                Watch on YouTube →
-              </a>
-            </div>
-          </div>
-
-          {/* Premium video frame */}
-          <div className="vt-frame-outer reveal">
-            <div className="vt-frame-inner">
-              {/* macOS chrome */}
-              <div className="vt-chrome">
-                <div className="vt-dots">
-                  <div className="vt-dot" style={{ background: '#ff5f57' }} />
-                  <div className="vt-dot" style={{ background: '#ffbd2e' }} />
-                  <div className="vt-dot" style={{ background: '#28c840' }} />
-                </div>
-                <div className="vt-url">
-                  youtube.com — The Phoenix Enclave Virtual Tour · SMIC360 Real Estate
-                </div>
-                <div className="vt-live-pill" style={{ padding: '4px 10px', fontSize: '9.5px' }}>
-                  <span className="vt-live-dot" style={{ width: 6, height: 6 }} />
-                  LIVE TOUR
-                </div>
-              </div>
-              {/* Embed */}
-              <div className="vt-embed">
-                <iframe
-                  src="https://www.youtube.com/embed/56ZbiZGh0SM?si=EjwaDtu3YTE4AUGU&autoplay=1&mute=1"
-                  title="The Phoenix Enclave Tour"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
-              {/* Caption */}
-              <div className="vt-caption">
-                <div className="vt-caption-l">
-                  <div className="vt-cap-icon">🏡</div>
-                  <div>
-                    <strong className="vt-cap-title">The Phoenix Enclave — Phase II</strong>
-                    <span className="vt-cap-sub">
-                      Spintex Road, Accra, Ghana · SMIC360 Real Estate Division
-                    </span>
-                  </div>
-                </div>
-                <div className="vt-stats">
-                  <div className="vt-stat">
-                    <strong>24</strong>
-                    <span>Phase I Units</span>
-                  </div>
-                  <div className="vt-stat">
-                    <strong>GH₵850k</strong>
-                    <span>From</span>
-                  </div>
-                  <div className="vt-stat">
-                    <strong>Open</strong>
-                    <span>Phase II</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Feature tags */}
-          <div className="vt-tags">
-            {[
-              { icon: '🔒', label: 'Gated & Secured' },
-              { icon: '🌿', label: 'Landscaped Gardens' },
-              { icon: '⚡', label: '24/7 Power' },
-              { icon: '💧', label: 'Water Supply' },
-              { icon: '📍', label: 'Spintex Road' },
-              { icon: '🏊', label: 'Pool Access' },
-            ].map((t) => (
-              <div key={t.label} className="vt-tag">
-                {t.icon} {t.label}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Clients */}
-      <div className="clients">
-        <div className="wrap">
-          <div className="clients-label">Trusted By Leading Organisations Across Ghana</div>
-          <div className="clients-marquee">
-            <div className="clients-track">
-              {[...clientLogos, ...clientLogos].map((logo, i) => (
-                <div key={i} className="client-logo">
-                  <img src={logo.src} alt={logo.alt} loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Capabilities */}
-      <section className="capabilities">
-        <div className="wrap">
-          <div style={{ textAlign: 'center' }} className="reveal">
-            <span className="tag" style={{ justifyContent: 'center' }}>
-              What We Do Best
-            </span>
-            <h2 className="section-title">
-              Our Three Core <em>Services</em>
-            </h2>
-          </div>
-          <div className="cap-grid stagger">
-            {[
-              {
-                img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif',
-                alt: 'Brand Strategy',
-                title: 'Advertising & Marketing',
-                desc: 'We provide a comprehensive ecosystem of creative and strategic services designed to build powerful,... ',
-                href: '/solutions',
-              },
-              {
-                img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg',
-                alt: 'Real Estate',
-                title: 'Real Estate Development',
-                desc: 'Our real estate division focuses on the full lifecycle of property development and asset management, ensuring ...',
-                href: '/solutions',
-              },
-              {
-                img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
-                alt: 'Procurement',
-                title: 'Procurement & Supply Solutions',
-                desc: 'We act as your dedicated sourcing partner, simplifying complex supply chains to deliver high-quality ...',
-                href: '/solutions',
-              },
-            ].map((cap, i) => (
-              <div key={i} className="cap-card">
-                <div className="cap-img">
-                  <img src={cap.img} alt={cap.alt} />
-                </div>
-                <div className="cap-body">
-                  <h3>{cap.title}</h3>
-                  <p>{cap.desc}</p>
-                  <Link
-                    href={cap.href}
-                    className="btn btn-outline"
-                    style={{ marginTop: '20px', width: '100%', justifyContent: 'center' }}
-                  >
-                    Learn More
+        {/* Hero */}
+        <section className="wf-hero">
+          <div className="wf-container">
+            <div className="wf-hero-grid">
+              <div>
+                <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
+                  SMIC360 Limited — Accra, Ghana
+                </span>
+                                <h1>
+                  Building Foundations.
+                  <br />
+                  Branding Futures.
+                  <br />
+                  <em style={{ fontStyle: 'italic', color: WF.cream }}>Connecting Markets.</em>
+                </h1>
+                <p>
+                  At SMIC360, we drive growth by aligning strategy with execution across three critical business pillars —
+                  Advertising &amp; Marketing, Real Estate Development, and Procurement &amp; Supply — eliminating
+                  fragmentation with seamless, results-driven experiences across the entire value chain.
+                </p>
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                  <button onClick={openBook} className="wf-btn wf-btn-primary">
+                    Book a free call
+                  </button>
+                  <Link href="/portfolio" className="wf-btn wf-btn-secondary">
+                    See case studies
                   </Link>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process — Our Approach */}
-      <section
-        className="process-section"
-        style={{
-          position: 'relative',
-          padding: '100px 0',
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1776533938/e21881a3_vb8pcu.jpg')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
-        <div className="wrap">
-          <div style={{ textAlign: 'center', marginBottom: '52px' }} className="reveal">
-            <span className="tag" style={{ justifyContent: 'center', color: 'var(--cyan)' }}>
-              How We Work
-            </span>
-            <h2 className="section-title" style={{ color: '#fff' }}>
-              Our <em>Approach</em>
-            </h2>
-            <p
-              className="section-sub"
-              style={{
-                margin: '12px auto 0',
-                textAlign: 'center',
-                color: 'rgba(255,255,255,0.52)',
-              }}
-            >
-              From consultancy to concept, package to delivery — a structured approach that ensures
-              every client gets maximum value.
-            </p>
-          </div>
-          <div className="process-grid reveal">
-            <div className="process-steps">
-              {processSteps.map((step, i) => (
-                <div
-                  key={i}
-                  className={`process-step${activeProcess === i ? ' active' : ''}`}
-                  onClick={() => setActiveProcess(i)}
-                >
-                  <div className="process-step-num">{String(i + 1).padStart(2, '0')}</div>
-                  <div className="process-step-text">
-                    <h4>
-                      {step.icon} {step.title}
-                    </h4>
-                    <p>{step.subtitle}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="process-detail">
-              <span className="process-detail-icon">{processSteps[activeProcess].icon}</span>
-              <div className="process-detail-sub">Step {activeProcess + 1} of 4</div>
-              <h3>{processSteps[activeProcess].title}</h3>
-              <p>{processSteps[activeProcess].desc}</p>
-              <div style={{ marginTop: '28px' }}>
-                <button onClick={openBook} className="btn btn-primary">
-                  Start Your Journey →
-                </button>
+              <div style={{ aspectRatio: '4/5', overflow: 'hidden', borderRadius: 4 }}>
+                <ImageSlider />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Property Listings */}
-      <section className="properties-section">
-        <div className="wrap">
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '16px',
-            }}
-            className="reveal"
-          >
-            <div>
-              <span className="tag">Real Estate</span>
-              <h2 className="section-title">
-                Featured <em>Properties</em>
-              </h2>
-              <p className="section-sub">
-                Explore our current residential and commercial listings in prime Accra locations.
-              </p>
-            </div>
-            <Link href="/solutions" className="btn btn-outline" style={{ alignSelf: 'flex-end' }}>
-              View All Properties →
-            </Link>
-          </div>
-          <div className="prop-grid stagger">
-            {properties.map((prop, i) => (
-              <div key={i} className="prop-card">
-                <div className="prop-img">
-                  <img src={prop.img} alt={prop.title} />
-                  <span className={`prop-status ${prop.status.toLowerCase()}`}>{prop.status}</span>
-                  <span className="prop-type">{prop.type}</span>
-                </div>
-                <div className="prop-body">
-                  <div className="prop-location">📍 {prop.location}</div>
-                  <h3>{prop.title}</h3>
-                  <div className="prop-specs">
-                    {prop.beds > 0 && <span className="prop-spec">🛏 {prop.beds} Beds</span>}
-                    <span className="prop-spec">🚿 {prop.baths} Baths</span>
-                    <span className="prop-spec">📐 {prop.area}</span>
-                  </div>
-                  <div className="prop-price">{prop.price}</div>
-                  <div className="prop-cta">
-                    <button
-                      onClick={openBook}
-                      className="btn btn-primary"
-                      style={{
-                        flex: 1,
-                        justifyContent: 'center',
-                        fontSize: '13px',
-                        padding: '10px',
-                      }}
-                    >
-                      Enquire Now
-                    </button>
-                    <Link
-                      href="/solutions"
-                      className="btn btn-outline"
-                      style={{
-                        flex: 1,
-                        justifyContent: 'center',
-                        fontSize: '13px',
-                        padding: '10px',
-                      }}
-                    >
-                      Details
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Phoenix Enclave */}
-      <section className="featured">
-        <div className="wrap">
-          <div className="feat-grid">
-            <div className="feat-img reveal-left">
-              <img
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg"
-                alt="Phoenix Enclave"
-              />
-              <div className="feat-img-caption">
-                <h3>The Phoenix Enclave</h3>
-                <p>A modern mini gated community — serene, secured, and strategically located.</p>
-              </div>
-            </div>
-            <div className="reveal-right">
-              <span className="tag">Flagship Development</span>
-              <h2 className="section-title">
-                Built for <em>Ghana</em>
-              </h2>
-              <p className="section-sub">
-                The Phoenix Enclave is SMIC360&apos;s premier real estate offering — thoughtfully
-                designed residential and commercial spaces built with modern architecture and
-                premium finishes.
-              </p>
-              <div className="feat-items">
-                {[
-                  {
-                    icon: '🏡',
-                    title: 'Gated & Secured Community',
-                    desc: '24/7 security, controlled access, and a peaceful neighbourhood environment.',
-                  },
-                  {
-                    icon: '🏛️',
-                    title: 'Modern Architecture',
-                    desc: 'Contemporary designs that blend aesthetics with functionality — built to last.',
-                  },
-                  {
-                    icon: '📍',
-                    title: 'Strategic Location',
-                    desc: "Positioned in a serene locality with convenient access to Accra's key commercial hubs.",
-                  },
-                  {
-                    icon: '💼',
-                    title: 'Investment Opportunity',
-                    desc: "High ROI potential in one of Ghana's fastest-growing real estate corridors.",
-                  },
-                ].map((item, i) => (
-                  <div key={i} className="feat-item">
-                    <div className="feat-item-icon">{item.icon}</div>
-                    <div>
-                      <h4>{item.title}</h4>
-                      <p>{item.desc}</p>
-                    </div>
+        {/* Trusted by */}
+        <section style={{ background: WF.paper, padding: '3rem 0', borderBottom: '1px solid rgba(7,3,3,0.08)' }}>
+          <div className="wf-container">
+            <p style={{ textAlign: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(7,3,3,0.45)', marginBottom: '1.5rem' }}>Trusted by leading organisations</p>
+            <style>{`
+              .partner-track { display: flex; align-items: center; gap: 4rem; width: max-content; animation: partnerScroll 40s linear infinite; }
+              .partner-track:hover { animation-play-state: paused; }
+              @keyframes partnerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+              .partner-item { height: 36px; display: flex; align-items: center; flex-shrink: 0; }
+              .partner-item img { height: 36px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(100%) opacity(0.7); transition: filter 0.2s; }
+              .partner-item img:hover { filter: grayscale(0%) opacity(1); }
+              .partner-item img.mtn-logo { filter: none !important; opacity: 0.95 !important; }
+              .partner-item img.mtn-logo:hover { filter: none !important; opacity: 1 !important; }
+              .partner-item span { font-family: 'Lora', serif; font-size: 15px; font-weight: 600; color: rgba(7,3,3,0.55); white-space: nowrap; }
+            `}</style>
+            <div style={{ overflow: 'hidden', width: '100%', position: 'relative' }}>
+              <div className="partner-track">
+                {Array.from({ length: 2 }).map((_, dup) => (
+                  <div key={dup} style={{ display: 'flex', alignItems: 'center', gap: '4rem', flexShrink: 0 }}>
+                    {[
+                      { name: 'GCB Bank', src: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/GCB_Bank.jpg' },
+                      { name: 'MTN Ghana', src: 'https://upload.wikimedia.org/wikipedia/commons/4/40/MTN_Logo.png' },
+                      { name: 'Cocobod', src: 'https://upload.wikimedia.org/wikipedia/en/6/6d/Ghana_Cocoa_Board_%28Cocobod%29_logo.jpg' },
+                      { name: 'GNPC', src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Ghana_National_Petroleum_Corporation_%28GNPC%29_logo.JPG' },
+                      { name: 'Stanbic Bank', src: 'https://images-v2.aventure.vc/logos/1h3/1h3hFEiaT8c9e7aef3ou8.png' },
+                      { name: 'ECG', src: 'https://www.ecg.com.gh/images/ECG_Logo_Official.jpg' },
+                      { name: 'Ashfoam', src: 'https://ashfoam.com/wp-content/uploads/2021/10/cropped-3Artboard-1@0.75x-8.png' },
+                      { name: 'CAF', src: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Caf_llogo.svg' },
+                      { name: 'Adwinsa Publications', src: 'https://adwinsa.net/wp-content/uploads/2022/02/logo.jpg' },
+                      { name: 'Claturally Natural Hair', src: 'https://wearclatural.com/cdn/shop/files/Clatural__Logo._Ghana.png' },
+                      { name: 'Montessori Training Center', src: null },
+                    ].map((p) => (
+                      <div key={p.name + dup} className="partner-item" title={p.name}>
+                        {p.src ? (
+                          <img src={p.src} alt={p.name} loading="lazy" decoding="async" className={p.name === 'MTN Ghana' ? 'mtn-logo' : undefined} style={p.name === 'MTN Ghana' ? { filter: 'none', opacity: 0.9 } : undefined} />
+                        ) : (
+                          <span>{p.name}</span>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
-              <div style={{ marginTop: '28px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <Link href="/the-phoenix-enclave" className="btn btn-primary">
-                  Explore The Enclave
-                </Link>
-                <button onClick={openBook} className="btn btn-outline">
-                  Book a Site Visit
-                </button>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <CtaBanner onBook={openBook} />
-      <ProjectSpotlight projects={projects} onBook={openBook} />
-
-      {/* Team */}
-      <section className="team">
-        <div className="wrap">
-          <div style={{ textAlign: 'center' }} className="reveal">
-            <span className="tag" style={{ justifyContent: 'center' }}>
-              The People
-            </span>
-            <h2 className="section-title">
-              Meet <em>The Experts</em>
-            </h2>
-            <p className="section-sub" style={{ margin: '12px auto 0', textAlign: 'center' }}>
-              A dedicated team of strategists, creatives, engineers, and specialists — united by one
-              goal: your success.
-            </p>
+        {/* Results */}
+        <section className="wf-stats">
+                      <div className="wf-container">
+            <div className="wf-stats-grid">
+              {[
+                { num: 150, suffix: '+', label: 'Projects delivered', desc: 'Across all three divisions' },
+                { num: 80, suffix: '+', label: 'Happy clients', desc: 'Across Ghana & West Africa' },
+                { num: 20, suffix: '+', label: 'Years of excellence', desc: 'Established since 2006' },
+                { num: 3, suffix: '', label: 'Core services', desc: 'Marketing · Real Estate · Procurement' },
+              ].map((s, i) => (
+                <div key={i} className="wf-stat">
+                  <div className="wf-stat-num">
+                    <AnimCounter target={s.num} suffix="" />
+                    <span>{s.suffix}</span>
+                  </div>
+                  <div className="wf-stat-label">{s.label}</div>
+                  <div className="wf-stat-desc">{s.desc}</div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="team-grid stagger">
-            {teamMembers.map((member, i) => (
+        </section>
+
+        {/* Problem */}
+        <section className="wf-section wf-problem">
+          <div className="wf-container">
+            <span className="wf-label" style={{ color: WF.green }}>Who we are</span>
+            <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', maxWidth: '40rem' }}>
+              Our core solutions — a fully integrated 360° approach
+            </h2>
+            <div className="wf-cards">
+              {[
+                {
+                  title: 'Our Vision',
+                  desc: 'To be a globally recognized multi-sector powerhouse, delivering the excellence that empowers sustainable growth.',
+                },
+                {
+                  title: 'Our Mission',
+                  desc: 'To engineer growth and deliver measurable results through strategic excellence, data-informed decision-making, and operational precision — all under one roof.',
+                },
+                {
+                  title: 'Our Approach',
+                  desc: 'We eliminate fragmentation by providing seamless, results-driven experiences across the entire value chain — marketing, real estate and procurement.',
+                },
+              ].map((c, i) => (
+                <div key={i} className="wf-card">
+                  <h3>{c.title}</h3>
+                  <p>{c.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section className="wf-section wf-services">
+          <div className="wf-container">
+            <span className="wf-label" style={{ color: WF.green }}>Our services</span>
+            <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '1rem' }}>
+              What our clients hire us to change
+            </h2>
+            <Link href="/solutions" className="wf-btn" style={{ color: WF.black, textDecoration: 'none', borderBottom: `1px solid ${WF.black}`, paddingBottom: 2 }}>
+              Explore solutions →
+            </Link>
+            {services.map((s, i) => (
+              <div key={i} className="wf-service">
+                <div>
+                  <img src={s.img} alt={s.title} />
+                </div>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <Link href={s.href}>Learn more →</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Sectors */}
+        <section className="wf-sectors">
+          <div className="wf-container" style={{ marginBottom: '2rem' }}>
+            <span className="wf-label" style={{ color: WF.green }}>Sector focus</span>
+            <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', color: WF.cream }}>
+              Industries we know well
+            </h2>
+          </div>
+          <div style={{ overflow: 'hidden' }}>
+            <div className="wf-marquee">
+              {[...sectors, ...sectors].map((s, i) => (
+                <span key={i} className="wf-sector">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Case studies */}
+        <section className="wf-section wf-cases">
+          <div className="wf-container">
+            <span className="wf-label" style={{ color: WF.green }}>Client stories</span>
+            <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '1rem' }}>
+              Trusted by leaders who can&apos;t afford to guess
+            </h2>
+            <Link href="/portfolio" className="wf-btn" style={{ color: WF.black, textDecoration: 'none', borderBottom: `1px solid ${WF.black}`, paddingBottom: 2 }}>
+              All case studies →
+            </Link>
+            {testimonials.map((t, i) => (
+              <div key={i} className="wf-case">
+                <div>
+                  <div className="wf-case-metric">{t.metric}</div>
+                  <img src={t.avatar} alt={t.name} className="wf-case-avatar" style={{ marginTop: '1rem' }} />
+                </div>
+                <div>
+                  <p className="wf-case-quote">{t.text}</p>
+                  <div className="wf-case-meta">
+                    {t.name} — {t.company}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Process */}
+        <section className="wf-section wf-process">
+          <div className="wf-container">
+            <span className="wf-label" style={{ color: WF.green }}>How we work</span>
+            <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '2rem', color: WF.cream }}>
+              A simple, proven process
+            </h2>
+            {processSteps.map((s, i) => (
               <div
                 key={i}
-                className="team-card"
-                onClick={() => setTeamModal(member)}
-                style={{ cursor: 'pointer', transitionDelay: `${i * 0.15}s` }}
+                className="wf-step"
+                onClick={() => setActiveProcess(i)}
+                style={{ opacity: activeProcess === i ? 1 : 0.6 }}
               >
-                <div className="team-card-socials">
-                  {['in', 'ig', 'tw'].map((s) => (
-                    <a
-                      key={s}
-                      href="#"
-                      className="team-social-icon"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {s}
-                    </a>
-                  ))}
-                </div>
-                <div className="team-img">
-                  <img src={member.img} alt={`${member.name} — ${member.role}`} />
-                </div>
-                <div className="team-body">
-                  <h3>{member.name}</h3>
-                  <div className="team-role">{member.role}</div>
-                  <p>{member.bio}</p>
+                <div className="wf-step-num">{s.subtitle}</div>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Testimonials */}
-      <section className="testimonials">
-        <div className="wrap">
-          <div className="testi-head reveal">
-            <div>
-              <span className="tag">Client Feedback</span>
-              <h2 className="section-title">
-                Trusted <em>Across Ghana</em>
-              </h2>
-            </div>
-            <div style={{ textAlign: 'right' }}>
-              <p
-                style={{
-                  fontSize: '14px',
-                  color: 'var(--muted)',
-                  maxWidth: '280px',
-                  lineHeight: '1.6',
-                  marginBottom: '12px',
-                }}
-              >
-                Real results. Real clients. Real growth stories.
-              </p>
-              <a
-                href="https://www.google.com/search?q=SMIC360+LIMITED#lrd=0xfdf8402e54ac0bd:0x37c47d7434f4203c,3"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline"
-                style={{ fontSize: '12px', padding: '8px 16px' }}
-              >
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
-                  style={{ width: '14px', display: 'inline-block', verticalAlign: 'middle' }}
-                  alt="Google"
-                />
-                &nbsp;Write a Review
-              </a>
-            </div>
-          </div>
-          <div className="testi-marquee">
-            <div className="testi-track">
-              {[...testimonials, ...testimonials].map((t, i) => (
-                <div key={i} className="testi-card">
-                  <div className="testi-stars">
-                    <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
-                      className="google-icon"
-                      alt="Google"
-                    />
-                    ★★★★★
-                  </div>
-                  <p className="testi-text">{t.text}</p>
-                  <div className="testi-author">
-                    <img className="testi-avatar" src={t.avatar} alt={t.name} />
-                    <div>
-                      <div className="testi-author-name">{t.name}</div>
-                      <div className="testi-author-co">{t.company}</div>
-                    </div>
-                  </div>
+        {/* About */}
+        <section className="wf-section wf-about">
+          <div className="wf-container">
+            <div className="wf-about-grid">
+              <div>
+                <span className="wf-label" style={{ color: WF.green }}>About us</span>
+                <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '1rem' }}>
+                  SMIC360 was built by leaders who turn strategy into real results
+                </h2>
+                <p style={{ color: '#5a5a5a', lineHeight: 1.7, marginBottom: '1.5rem' }}>
+                  Our Vision: to be a globally recognized multi-sector powerhouse, delivering the excellence that
+                  empowers sustainable growth. Our Mission: to engineer growth and deliver measurable results through
+                  strategic excellence, data-informed decision-making, and operational precision — all under one roof.
+                </p>
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                  <Link href="/about" className="wf-btn wf-btn-primary" style={{ background: WF.black, color: WF.cream }}>
+                    Our story
+                  </Link>
+                  <button
+                    onClick={() => setTeamModal(teamMembers[0])}
+                    className="wf-btn wf-btn-secondary"
+                    style={{ color: WF.black, borderColor: 'rgba(7,3,3,0.3)' }}
+                  >
+                    Meet the team
+                  </button>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* HQ Map */}
-      <section className="hq">
-        <div className="wrap">
-          <div className="hq-grid">
-            <div className="reveal-left">
-              <span className="tag">Where To Find Us</span>
-              <h2 className="section-title">
-                Our <em>Headquarters</em>
-              </h2>
-              <p className="section-sub">
-                We are based in the heart of Accra and always available to serve you.
-              </p>
-              <div className="hq-details">
-                {[
-                  {
-                    icon: '📍',
-                    title: 'Office Address',
-                    desc: '1st Floor, Verostina House, Opp. DSTV Office, Community 18, Off Spintex Road, Accra',
-                  },
-                  {
-                    icon: '📞',
-                    title: 'Phone',
-                    desc: '+233 20 336 1155 | +233 30 292 5478 — We are always available to serve you',
-                  },
-                  {
-                    icon: '✉️',
-                    title: 'Email',
-                    desc: 'christie@smic360.com — Expect a reply within 2 business hours',
-                  },
-                  {
-                    icon: '🕐',
-                    title: 'Office Hours',
-                    desc: 'Monday – Friday: 8:00 AM – 5:00 PM |',
-                  },
-                ].map((item, i) => (
-                  <div key={i} className="hq-detail-item">
-                    <div className="hq-detail-icon">{item.icon}</div>
-                    <div className="hq-detail-text">
-                      <h4>{item.title}</h4>
-                      <p>{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
               </div>
-              <a
-                href="https://maps.google.com/?q=SMIC360+LIMITED"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-                style={{ marginTop: '24px' }}
-              >
-                Get Directions →
-              </a>
-            </div>
-            <div className="reveal-right">
-              <div className="hq-map">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d63528.36050131504!2d-0.076514!3d5.637253!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf8402e54ac0bd%3A0x37c47d7434f4203c!2sSMIC360%20LIMITED!5e0!3m2!1sen!2sus!4v1777199771968!5m2!1sen!2sus"
-                  width="600"
-                  height="450"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="SMIC360 Location"
+              <div style={{ aspectRatio: '4/3', overflow: 'hidden', borderRadius: 4 }}>
+                <img
+                  src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80"
+                  alt="SMIC360 team"
+                  className="wf-img"
+                  style={{ height: '100%' }}
                 />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Consultation CTA */}
-      <section className="consult">
-        <div className="consult-inner reveal">
-          <span className="tag">Free Consultation</span>
-          <h2 className="consult-title">
-            Start With A <em>Free Advertising Consultation</em>
-          </h2>
-          <p className="consult-sub">
-            Tell us about your business and marketing needs. We will assess your requirements and
-            present recommendations with an implementation plan — at no obligation.
-          </p>
-          {!consultDone ? (
-            <form className="consult-form" onSubmit={handleConsult}>
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter your email address"
-                value={consultEmail}
-                onChange={(e) => setConsultEmail(e.target.value)}
-                required
-              />
-              <button type="submit" className="btn btn-primary" disabled={consultLoading}>
-                {consultLoading ? 'Sending...' : 'Get Started →'}
+        {/* FAQ */}
+        <section className="wf-section wf-faq">
+          <div className="wf-container" style={{ maxWidth: '56rem' }}>
+            <span className="wf-label" style={{ color: WF.green }}>FAQ</span>
+            <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '2rem' }}>
+              The questions we are asked first
+            </h2>
+            {faqs.map((f, i) => (
+              <div key={i} className="wf-faq-item" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                <div className="wf-faq-q">
+                  <span>{f.q}</span>
+                  <span style={{ color: WF.green }}>{openFaq === i ? '−' : '+'}</span>
+                </div>
+                {openFaq === i && <div className="wf-faq-a">{f.a}</div>}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="wf-cta" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 0 }} />
+          <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
+            <h2>Ready to get started?</h2>
+            <p>Talk it through with the partner who would lead the work. You get a straight answer on what to fix first.</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button onClick={openBook} className="wf-btn wf-btn-primary">
+                Book a free call
               </button>
-            </form>
-          ) : (
-            <p
-              style={{ color: 'var(--cyan)', fontWeight: 700, fontSize: '16px', marginTop: '8px' }}
-            >
-              ✔ Thank you! We&apos;ll be in touch within 2 business hours.
-            </p>
-          )}
-          <p style={{ marginTop: '14px', fontSize: '12px', color: 'rgba(255,255,255,.32)' }}>
-            Or call us:{' '}
-            <a href="tel:+233203361155" style={{ color: 'var(--cyan)', fontWeight: 700 }}>
-              +233 20 336 1155 | +233 30 292 5478
-            </a>{' '}
-            — No obligation.
-          </p>
-        </div>
-      </section>
+              <Link href="/contact" className="wf-btn wf-btn-secondary">
+                Get in touch
+              </Link>
+            </div>
+          </div>
+        </section>
 
-      <Footer onBookClick={openBook} />
-      <ChatPanel />
+        <ChatPanel />
+        <Footer onBookClick={openBook} />
+      </div>
     </>
   );
 }

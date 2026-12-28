@@ -25,6 +25,16 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
     }
   }, [isOpen]);
 
+  // ESC to close
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
+
   // Scroll lock — lock html overflow (same technique as TeamModal)
   useEffect(() => {
     if (!mounted) return;
@@ -79,7 +89,10 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
   ];
 
   const modalContent = (
-    <div
+          <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bm-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
@@ -241,10 +254,10 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
         {!submitted ? (
           <>
             <div className="bm-header">
-              <button className="bm-close" onClick={handleClose} type="button">
+              <button className="bm-close" onClick={handleClose} type="button" aria-label="Close">
                 ✕
               </button>
-              <div className="bm-title">Book A Consultation</div>
+              <div className="bm-title" id="bm-title">Book A Consultation</div>
               <div className="bm-sub">
                 Our team responds within 2 business hours — no obligation.
               </div>
@@ -252,6 +265,8 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
             <div className="bm-body">
               <form onSubmit={handleSubmit}>
                 <input type="hidden" name="service" value={selectedService} />
+                <input type="hidden" name="_subject" value="New enquiry from SMIC360 website" />
+                <input type="hidden" name="_replyto" value="christie@smic360.com" />
                 <div style={{ marginBottom: '6px' }}>
                   <label
                     style={{
@@ -287,21 +302,21 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 <div className="bm-row">
                   <div className="bm-group">
                     <label>Full Name *</label>
-                    <input type="text" name="name" placeholder="Your full name" required />
+                    <input type="text" name="name" placeholder="Your full name" required autoComplete="name" />
                   </div>
                   <div className="bm-group">
                     <label>Email Address *</label>
-                    <input type="email" name="email" placeholder="your@email.com" required />
+                    <input type="email" name="email" placeholder="your@email.com" required autoComplete="email" inputMode="email" />
                   </div>
                 </div>
                 <div className="bm-row">
                   <div className="bm-group">
                     <label>Phone Number</label>
-                    <input type="tel" name="phone" placeholder="024 XXX XXXX" />
+                    <input type="tel" name="phone" placeholder="024 XXX XXXX" autoComplete="tel" inputMode="tel" />
                   </div>
                   <div className="bm-group">
                     <label>Company / Organisation</label>
-                    <input type="text" name="company" placeholder="Your company name" />
+                    <input type="text" name="company" placeholder="Your company name" autoComplete="organization" />
                   </div>
                 </div>
                 <div className="bm-group">
@@ -340,8 +355,8 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
             <div className="bm-success-icon">✓</div>
             <h3>Request Received!</h3>
             <p>
-              Thank you for reaching out to SMIC360. A member of our team will contact you within 2
-              business hours.
+              Thank you for reaching out to SMIC360. A confirmation email has been sent and a member of
+              our team will contact you within 2 business hours.
             </p>
             <div className="bm-success-btns">
               <button
@@ -360,6 +375,24 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 Close
               </button>
               <a
+                href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20just%20submitted%20an%20enquiry%20via%20your%20website."
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  padding: '11px 24px',
+                  border: '1.5px solid #D4A017',
+                  color: '#D4A017',
+                  fontWeight: 700,
+                  borderRadius: 10,
+                  fontFamily: 'Outfit,sans-serif',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  textDecoration: 'none',
+                }}
+              >
+                WhatsApp Us
+              </a>
+              <a
                 href="tel:0244783099"
                 style={{
                   padding: '11px 24px',
@@ -370,6 +403,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   fontFamily: 'Outfit,sans-serif',
                   display: 'inline-flex',
                   alignItems: 'center',
+                  textDecoration: 'none',
                 }}
               >
                 Call Us Now

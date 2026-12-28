@@ -1,7 +1,6 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Topbar from '@/components/Topbar';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -296,7 +295,6 @@ export default function WebsiteDevelopmentPage() {
       `}</style>
 
       <ScrollReveal />
-      <Topbar />
       <Navbar onBookClick={() => setBookOpen(true)} />
       <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
 

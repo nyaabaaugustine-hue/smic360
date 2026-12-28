@@ -6,6 +6,8 @@ interface FooterProps {
   onBookClick?: () => void;
 }
 
+const WF = { black: '#070303', dark: '#0e0b0a', cream: '#e2dccf', paper: '#fdfaf8', green: '#4ce0a7' };
+
 export default function Footer({ onBookClick }: FooterProps) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -31,296 +33,183 @@ export default function Footer({ onBookClick }: FooterProps) {
   };
 
   return (
-    <footer>
+    <footer style={{ background: WF.black, color: WF.cream, fontFamily: "'Inter', sans-serif" }}>
       <style>{`
-        .footer-award-strip {
-          background: linear-gradient(90deg, rgba(255,193,7,0.08), rgba(0,180,216,0.05), rgba(255,193,7,0.08));
-          border-top: 1px solid rgba(255,193,7,0.12);
-          border-bottom: 1px solid rgba(255,193,7,0.12);
-          padding: 18px 28px;
-          display: flex; align-items: center; justify-content: center;
-          gap: 40px; flex-wrap: wrap; margin-bottom: 0;
-        }
-        @media (max-width: 768px) { .footer-award-strip { display: none !important; } }
-        .footer-award-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.5); white-space: nowrap; }
-        .footer-award-item strong { color: var(--gold); }
-        .footer-award-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,193,7,0.3); }
-        .footer-cta-strip { background: linear-gradient(135deg, #040e1d 0%, #0b2d56 100%); padding: 44px 28px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-        .footer-cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-        .footer-cta-text h3 { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; color: #fff; }
-        .footer-cta-text p { color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 4px; }
-        .footer-cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-        .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,193,7,0.2), rgba(0,180,216,0.15), rgba(255,193,7,0.2), transparent); margin: 0; border: none; }
+        .wf-footer a { color: rgba(226,220,207,0.6); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+        .wf-footer a:hover { color: ${WF.cream}; }
+        .wf-footer h4 { font-family: 'Geist', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: ${WF.green}; margin-bottom: 1rem; }
+        .wf-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+        .wf-footer .social-btn { width: 34px; height: 34px; border-radius: 4px; background: rgba(226,220,207,0.06); border: 1px solid rgba(226,220,207,0.12); color: ${WF.cream}; display: flex; align-items: center; justify-content: center; font-family: 'Geist', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; transition: background .2s, border-color .2s; }
+        .wf-footer .social-btn:hover { background: ${WF.green}; color: ${WF.black}; border-color: ${WF.green}; }
+        .wf-footer input { background: rgba(226,220,207,0.06); border: 1px solid rgba(226,220,207,0.15); color: ${WF.cream}; padding: 0.6rem 0.9rem; border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 0.9rem; width: 100%; }
+        .wf-footer input::placeholder { color: rgba(226,220,207,0.35); }
+        .wf-footer input:focus { outline: none; box-shadow: 0 0 0 3px rgba(76,224,167,0.35); }
+        .wf-footer .newsletter-form { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .wf-footer .wf-btn { font-family: 'IBM Plex Mono', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; padding: 0.6rem 1.1rem; border-radius: 4px; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+        .wf-footer .wf-btn-primary { background: ${WF.cream}; color: ${WF.black}; }
+        .wf-footer .wf-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(226,220,207,0.2); }
+        .wf-footer .wf-btn-secondary { background: transparent; color: ${WF.cream}; border: 1px solid rgba(226,220,207,0.3); }
+        .wf-footer .wf-btn-secondary:hover { background: rgba(226,220,207,0.08); border-color: ${WF.cream}; }
+        .wf-footer-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(76,224,167,0.25), transparent); margin: 0; border: none; }
+        @media (max-width: 900px) { .wf-footer-grid { grid-template-columns: 1fr 1fr !important; } }
+        @media (max-width: 600px) { .wf-footer-grid { grid-template-columns: 1fr !important; } .wf-footer-bottom { flex-direction: column !important; text-align: center !important; } .wf-footer-cta { flex-direction: column !important; align-items: flex-start !important; } }
+        @media (max-width: 600px) { .wf-footer { padding: 0 !important; } }
       `}</style>
 
-      {/* Pre-footer CTA strip */}
-      <div className="footer-cta-strip">
-        <div className="footer-cta-inner">
-          <div className="footer-cta-text">
-            <h3>Ready to grow your business?</h3>
-            <p>Partner with Ghana&apos;s most complete business solutions company.</p>
-          </div>
-          <div className="footer-cta-btns">
-            {onBookClick && (
-              <button onClick={onBookClick} className="btn btn-outline-white">
-                Book A Consultation
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <hr className="footer-divider" />
-
-      {/* Main footer body */}
-      <div className="footer-top">
-        {/* Brand col */}
-        <div className="footer-brand">
-          <Link href="/" className="logo">
-            <img
-              src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
-              alt="SMIC360"
-            />
-          </Link>
-          <p style={{ marginTop: '14px' }}>
-            Building Foundations. Branding Futures. Connecting Markets.
-            <br />
-            <br />
-            Ghana&apos;s most complete business solutions partner — Marketing, Real Estate &amp;
-            Procurement under one roof.
-          </p>
-          <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-            {[
-              { href: 'https://web.facebook.com/smic360limited', label: 'Facebook', icon: 'fb' },
-              {
-                href: 'https://www.instagram.com/explore/locations/1015916517/smic360-limited/',
-                label: 'Instagram',
-                icon: 'ig',
-              },
-              { href: 'https://web.facebook.com/smic360limited', label: 'LinkedIn', icon: 'in' },
-              { href: 'https://wa.me/233203361155', label: 'WhatsApp', icon: 'wa' },
-            ].map((s) => (
-              <a
-                key={s.icon}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="social-btn"
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
-          <div style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <a
-              href="tel:+233203361155"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                color: 'rgba(255,255,255,0.55)',
-                fontSize: '13px',
-                transition: 'color 0.2s',
-              }}
-            >
-              <span style={{ color: 'var(--gold)', fontSize: '12px' }}>📞</span> +233 20 336 1155 | +233 30 292 5478
-            </a>
-            <a
-              href="mailto:christie@smic360.com"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                color: 'rgba(255,255,255,0.55)',
-                fontSize: '13px',
-                transition: 'color 0.2s',
-              }}
-            >
-              <span style={{ color: 'var(--gold)', fontSize: '12px' }}>✉️</span>{' '}
-              christie@smic360.com
-            </a>
-          </div>
-        </div>
-
-        {/* Pages */}
-        <div className="footer-col">
-          <h4>Other Pages</h4>
-          <ul>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/about">About Us</Link>
-            </li>
-            <li>
-              <Link href="/sdgs">Our SDGs</Link>
-            </li>
-            <li>
-              <Link href="/solutions">Solutions</Link>
-            </li>
-            <li>
-              <Link href="/blog">Blog &amp; News</Link>
-            </li>
-            <li>
-              <Link href="/contact">Contact Us</Link>
-            </li>
-            <li>
-              <Link href="/portfolio">Portfolio</Link>
-            </li>
-            <li>
-              <Link href="/faq">FAQ</Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Quick links */}
-        <div className="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li>
-              <Link href="/privacy">Privacy Policy</Link>
-            </li>
-            <li>
-              <Link href="/terms">Terms of Service</Link>
-            </li>
-            <li>
-              <Link href="/faq">FAQ</Link>
-            </li>
-            <li>
-              <Link href="/the-phoenix-enclave">The Phoenix Enclave</Link>
-            </li>
-            <li>
-              <Link href="/christies-homestay">Christie&apos;s Homestay</Link>
-            </li>
-            {onBookClick && (
-              <li>
-                <button
-                  onClick={onBookClick}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'rgba(255,255,255,0.55)',
-                    cursor: 'pointer',
-                    fontSize: '13.5px',
-                    padding: 0,
-                    textAlign: 'left',
-                    transition: 'color 0.2s',
-                  }}
-                >
-                  Book Us
-                </button>
-              </li>
-            )}
-          </ul>
-        </div>
-
-        {/* Services */}
-        <div className="footer-col">
-          <h4>Our Services</h4>
-          <ul>
-            <li>
-              <Link href="/solutions">All Services</Link>
-            </li>
-            <li>
-              <Link href="/solutions/marketing/branding-works">Branding Works</Link>
-            </li>
-            <li>
-              <Link href="/solutions/marketing/corporate-branding">Corporate Branding</Link>
-            </li>
-            <li>
-              <Link href="/solutions/marketing/digital-marketing">Digital Marketing</Link>
-            </li>
-            <li>
-              <Link href="/solutions/marketing/media-buying">Media Buying</Link>
-            </li>
-            <li>
-              <Link href="/solutions/marketing/print-management">Print Management</Link>
-            </li>
-            <li>
-              <Link href="/solutions/marketing/website-development">Web Development</Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Newsletter */}
-        <div className="footer-col">
-          <h4>Newsletter</h4>
-          <p>
-            Stay ahead with SMIC360 insights, property launches, and business tips delivered to your
-            inbox.
-          </p>
-          {!done ? (
-            <form
-              className="newsletter-form"
-              onSubmit={handleNewsletter}
-              style={{ marginTop: '16px' }}
-            >
-              <input
-                type="email"
-                name="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{ padding: '11px 16px', fontSize: '12px', flexShrink: 0 }}
-                disabled={loading}
-              >
-                {loading ? '…' : 'Join →'}
-              </button>
-            </form>
-          ) : (
-            <p
-              style={{ color: 'var(--cyan)', fontSize: '13px', marginTop: '14px', fontWeight: 700 }}
-            >
-              ✔ You&apos;re subscribed!
-            </p>
-          )}
-          <div
-            style={{
-              marginTop: '22px',
-              fontSize: '12.5px',
-              color: 'rgba(255,255,255,0.4)',
-              lineHeight: '1.72',
-            }}
-          >
-            <div
-              style={{
-                fontWeight: 700,
-                color: 'rgba(255,255,255,0.6)',
-                marginBottom: '4px',
-                fontSize: '11px',
-                letterSpacing: '1.5px',
-                textTransform: 'uppercase',
-              }}
-            >
-              Office
+      <div className="wf-footer">
+        {/* Pre-footer CTA */}
+        <div style={{ background: WF.dark, padding: '3rem 0', borderBottom: '1px solid rgba(226,220,207,0.08)' }}>
+          <div className="wf-footer-cta" style={{ maxWidth: '82rem', margin: '0 auto', padding: '0 2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem', flexWrap: 'wrap' }}>
+            <div>
+              <h3 style={{ fontFamily: "'Lora', serif", fontSize: '1.75rem', fontWeight: 600, color: WF.cream, marginBottom: '0.4rem' }}>
+                Ready to grow your business?
+              </h3>
+              <p style={{ color: 'rgba(226,220,207,0.55)', fontSize: '0.95rem' }}>
+                Partner with Ghana&apos;s most complete business solutions company.
+              </p>
             </div>
-            1st Floor, Verostina House, Opp. DSTV Office,
-            <br />
-            Community 18, Off Spintex Road, Accra, Ghana
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              {onBookClick && (
+                <button onClick={onBookClick} className="wf-btn wf-btn-primary">
+                  Book a consultation
+                </button>
+              )}
+              <Link href="/contact" className="wf-btn wf-btn-secondary">
+                Get in touch
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Footer bottom */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
-        <div className="footer-bottom">
-          <span>
-            <span style={{ color: 'var(--gold)' }}>© 2026 SMIC360 Limited</span>
-            <span style={{ color: 'rgba(255,255,255,0.2)', margin: '0 10px' }}>|</span>
+        <hr className="wf-footer-divider" />
+
+        {/* Main footer */}
+        <div style={{ maxWidth: '82rem', margin: '0 auto', padding: '4rem 2.5rem 2rem' }}>
+          <div className="wf-footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr 1.2fr', gap: '2.5rem' }}>
+            {/* Brand col */}
+            <div>
+              <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}>
+                <img
+                  src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
+                  alt="SMIC360"
+                  style={{ height: 40, width: 'auto', borderRadius: 4 }}
+                />
+              </Link>
+              <p style={{ marginTop: '1rem', color: 'rgba(226,220,207,0.6)', fontSize: '0.9rem', lineHeight: 1.7 }}>
+                Building Foundations. Branding Futures. Connecting Markets.
+                <br /><br />
+                Ghana&apos;s most complete business solutions partner — Marketing, Real Estate &amp; Procurement under one roof.
+              </p>
+              <div style={{ display: 'flex', gap: '0.6rem', marginTop: '1.25rem' }}>
+                {[
+                  { href: 'https://web.facebook.com/smic360limited', label: 'Facebook', icon: 'fb' },
+                  { href: 'https://www.instagram.com/explore/locations/1015916517/smic360-limited/', label: 'Instagram', icon: 'ig' },
+                  { href: 'https://web.facebook.com/smic360limited', label: 'LinkedIn', icon: 'in' },
+                  { href: 'https://wa.me/233203361155', label: 'WhatsApp', icon: 'wa' },
+                ].map((s) => (
+                  <a key={s.icon} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="social-btn">
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
+              <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                <a href="tel:+233203361155" style={{ color: 'rgba(226,220,207,0.55)', fontSize: '0.85rem' }}>
+                  📞 +233 20 336 1155 | +233 30 292 5478
+                </a>
+                <a href="mailto:christie@smic360.com" style={{ color: 'rgba(226,220,207,0.55)', fontSize: '0.85rem' }}>
+                  ✉️ christie@smic360.com
+                </a>
+              </div>
+            </div>
+
+            {/* Pages */}
+            <div>
+              <h4>Other Pages</h4>
+              <ul>
+                <li><Link href="/">Home</Link></li>
+                <li><Link href="/about">About Us</Link></li>
+                <li><Link href="/sdgs">Our SDGs</Link></li>
+                <li><Link href="/solutions">Solutions</Link></li>
+                <li><Link href="/blog">Blog &amp; News</Link></li>
+                <li><Link href="/contact">Contact Us</Link></li>
+                <li><Link href="/portfolio">Portfolio</Link></li>
+                <li><Link href="/faq">FAQ</Link></li>
+              </ul>
+            </div>
+
+            {/* Quick links */}
+            <div>
+              <h4>Quick Links</h4>
+              <ul>
+                <li><Link href="/privacy">Privacy Policy</Link></li>
+                <li><Link href="/terms">Terms of Service</Link></li>
+                <li><Link href="/faq">FAQ</Link></li>
+                <li><Link href="/the-phoenix-enclave">The Phoenix Enclave</Link></li>
+                <li><Link href="/christies-homestay">Christie&apos;s Homestay</Link></li>
+                {onBookClick && (
+                  <li>
+                    <button onClick={onBookClick} style={{ background: 'none', border: 'none', color: 'rgba(226,220,207,0.6)', cursor: 'pointer', fontSize: '0.9rem', padding: 0, textAlign: 'left', transition: 'color .2s' }}>
+                      Book Us
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <h4>Our Services</h4>
+              <ul>
+                <li><Link href="/solutions">All Services</Link></li>
+                <li><Link href="/solutions/marketing/branding-works">Branding Works</Link></li>
+                <li><Link href="/solutions/marketing/corporate-branding">Corporate Branding</Link></li>
+                <li><Link href="/solutions/marketing/digital-marketing">Digital Marketing</Link></li>
+                <li><Link href="/solutions/marketing/media-buying">Media Buying</Link></li>
+                <li><Link href="/solutions/marketing/print-management">Print Management</Link></li>
+                <li><Link href="/solutions/marketing/website-development">Web Development</Link></li>
+              </ul>
+            </div>
+
+            {/* Newsletter */}
+            <div>
+              <h4>Newsletter</h4>
+              <p style={{ color: 'rgba(226,220,207,0.6)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '0.5rem' }}>
+                Stay ahead with SMIC360 insights, property launches, and business tips delivered to your inbox.
+              </p>
+              {!done ? (
+                <form className="newsletter-form" onSubmit={handleNewsletter}>
+                  <input type="email" name="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  <button type="submit" className="wf-btn wf-btn-primary" disabled={loading}>
+                    {loading ? '…' : 'Join →'}
+                  </button>
+                </form>
+              ) : (
+                <p style={{ color: WF.green, fontSize: '0.9rem', marginTop: '0.75rem', fontWeight: 600 }}>✔ You&apos;re subscribed!</p>
+              )}
+              <div style={{ marginTop: '1.25rem', fontSize: '0.8rem', color: 'rgba(226,220,207,0.4)', lineHeight: 1.7 }}>
+                <div style={{ fontWeight: 600, color: 'rgba(226,220,207,0.6)', marginBottom: '0.25rem', fontSize: '0.7rem', letterSpacing: '1.5px', textTransform: 'uppercase' }}>Office</div>
+                1st Floor, Verostina House, Opp. DSTV Office,<br />
+                Community 18, Off Spintex Road, Accra, Ghana
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr className="wf-footer-divider" />
+
+        {/* Footer bottom */}
+        <div className="wf-footer-bottom" style={{ maxWidth: '82rem', margin: '0 auto', padding: '1.5rem 2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <span style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>
+            <span style={{ color: WF.green }}>© 2026 SMIC360 Limited</span>
+            <span style={{ color: 'rgba(226,220,207,0.2)', margin: '0 0.6rem' }}>|</span>
             All Rights Reserved
           </span>
-          <div className="footer-bottom-links">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/faq">FAQ</Link>
-            <Link href="/blog">Blog</Link>
-            <Link href="/sitemap.xml">Sitemap</Link>
+          <div style={{ display: 'flex', gap: '1.25rem' }}>
+            <Link href="/privacy" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Privacy</Link>
+            <Link href="/terms" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Terms</Link>
+            <Link href="/faq" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>FAQ</Link>
+            <Link href="/blog" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Blog</Link>
+            <Link href="/sitemap.xml" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Sitemap</Link>
           </div>
         </div>
       </div>

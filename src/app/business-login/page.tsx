@@ -104,7 +104,9 @@ export default function BusinessLoginPage() {
   };
 
   return (
-    <>
+    <div className="wf-page">
+      <style>{`
+      `}</style>
       <style>{`
         /* ── Full-viewport, no-scroll layout ── */
         /* overflow:hidden applied via useEffect to avoid global bleed */
@@ -113,10 +115,10 @@ export default function BusinessLoginPage() {
           height: 100dvh;
           display: flex;
           flex-direction: column;
-          background: linear-gradient(135deg, #040e1d 0%, #0b2d56 55%, #071628 100%);
+          background: linear-gradient(135deg, #070303 0%, #0e0b0a 55%, #070303 100%);
           overflow: hidden;
           position: relative;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Inter', sans-serif;
         }
         .blp-grid {
           position: absolute; inset: 0;
@@ -140,7 +142,7 @@ export default function BusinessLoginPage() {
         }
         .blp-logo {
           display: flex; align-items: center; gap: 10px;
-          font-family: 'Oswald', sans-serif;
+          font-family: 'Lora', sans-serif;
           font-size: 18px; font-weight: 700; color: #fff;
           text-decoration: none;
         }
@@ -149,7 +151,7 @@ export default function BusinessLoginPage() {
           font-size: 12.5px; color: rgba(255,255,255,0.5);
           text-decoration: none; transition: color 0.2s;
         }
-        .blp-back:hover { color: #FFC107; }
+        .blp-back:hover { color: #4ce0a7; }
 
         /* ── Center stage ── */
         .blp-stage {
@@ -171,7 +173,7 @@ export default function BusinessLoginPage() {
           max-width: 440px;
           overflow: hidden;
           box-shadow: 0 28px 70px rgba(0,0,0,0.45);
-          border-top: 3px solid #FFC107;
+          border-top: 3px solid #4ce0a7;
           display: flex;
           flex-direction: column;
           max-height: calc(100dvh - 100px);
@@ -180,7 +182,7 @@ export default function BusinessLoginPage() {
         /* ── Card header ── */
         .blp-ch {
           flex-shrink: 0;
-          background: linear-gradient(135deg, #071628 0%, #0b2d56 60%, #1261c0 100%);
+          background: linear-gradient(135deg, #070303 0%, #0e0b0a 60%, #4ce0a7 100%);
           padding: 18px 28px 16px;
           position: relative;
           overflow: hidden;
@@ -197,7 +199,7 @@ export default function BusinessLoginPage() {
           content: '';
           position: absolute; bottom: 0; left: 0; right: 0;
           height: 2px;
-          background: linear-gradient(90deg, #FFC107, #00b4d8, #FFC107);
+          background: linear-gradient(90deg, #4ce0a7, #4ce0a7, #4ce0a7);
         }
         .blp-ch-row {
           display: flex; align-items: center; gap: 12px;
@@ -212,7 +214,7 @@ export default function BusinessLoginPage() {
           font-size: 20px; flex-shrink: 0;
         }
         .blp-ch-title {
-          font-family: 'Oswald', sans-serif;
+          font-family: 'Lora', sans-serif;
           font-size: 20px; font-weight: 700; color: #fff;
           line-height: 1.1;
         }
@@ -227,29 +229,29 @@ export default function BusinessLoginPage() {
           overflow-y: auto;
           padding: 18px 28px 20px;
           scrollbar-width: thin;
-          scrollbar-color: rgba(212,160,23,0.3) transparent;
+          scrollbar-color: rgba(76,224,167,0.3) transparent;
         }
         .blp-cb::-webkit-scrollbar { width: 4px; }
-        .blp-cb::-webkit-scrollbar-thumb { background: rgba(212,160,23,0.3); border-radius: 2px; }
+        .blp-cb::-webkit-scrollbar-thumb { background: rgba(76,224,167,0.3); border-radius: 2px; }
 
         /* ── Tabs ── */
         .blp-tabs {
           display: flex; gap: 3px;
-          background: #f0f4fa;
+          background: #fdfaf8;
           border-radius: 9px; padding: 3px;
           margin-bottom: 16px;
         }
         .blp-tab {
           flex: 1; padding: 7px 10px;
           border-radius: 7px; border: none;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Inter', sans-serif;
           font-size: 12.5px; font-weight: 600;
           cursor: pointer; transition: all 0.22s;
-          color: #5a7186; background: transparent;
+          color: rgba(7,3,3,0.55); background: transparent;
         }
         .blp-tab.active {
-          background: #fff; color: #071628;
-          box-shadow: 0 2px 8px rgba(7,22,40,0.1);
+          background: #fff; color: #070303;
+          box-shadow: 0 2px 8px rgba(7,3,3,0.1);
         }
 
         /* ── Form elements ── */
@@ -259,26 +261,26 @@ export default function BusinessLoginPage() {
         }
         .blp-fg label {
           font-size: 11px; font-weight: 700;
-          color: #071628; letter-spacing: 0.3px;
+          color: #070303; letter-spacing: 0.3px;
           text-transform: uppercase;
         }
         .blp-fg input,
         .blp-fg select {
           padding: 9px 13px;
           border-radius: 9px;
-          border: 1.5px solid #dce8f7;
-          font-family: 'Outfit', sans-serif;
+          border: 1.5px solid rgba(226,220,207,0.15);
+          font-family: 'Inter', sans-serif;
           font-size: 13.5px;
           outline: none; transition: all 0.22s;
-          background: #fcfdff; color: #0f1e30;
+          background: #fdfaf8; color: #070303;
           width: 100%;
           box-sizing: border-box;
         }
         .blp-fg input:focus,
         .blp-fg select:focus {
-          border-color: #FFC107;
+          border-color: #4ce0a7;
           background: #fff;
-          box-shadow: 0 0 0 3px rgba(212,160,23,0.12);
+          box-shadow: 0 0 0 3px rgba(76,224,167,0.12);
         }
         .blp-pw { position: relative; }
         .blp-pw input { padding-right: 42px; }
@@ -286,7 +288,7 @@ export default function BusinessLoginPage() {
           position: absolute; right: 12px; top: 50%;
           transform: translateY(-50%);
           background: none; border: none;
-          cursor: pointer; color: #5a7186;
+          cursor: pointer; color: rgba(7,3,3,0.55);
           font-size: 14px; padding: 0; line-height: 1;
         }
         .blp-row {
@@ -296,7 +298,7 @@ export default function BusinessLoginPage() {
         }
         .blp-remember {
           display: flex; align-items: center; gap: 7px;
-          font-size: 12.5px; color: #5a7186;
+          font-size: 12.5px; color: rgba(7,3,3,0.55);
           cursor: pointer; margin-bottom: 14px;
         }
         .blp-remember input { width: auto; margin: 0; }
@@ -305,21 +307,21 @@ export default function BusinessLoginPage() {
         .blp-btn {
           width: 100%; padding: 11px;
           border-radius: 10px;
-          background: linear-gradient(135deg, #FFC107, #D4A017);
-          color: #071628;
-          font-family: 'Outfit', sans-serif;
+          background: linear-gradient(135deg, #4ce0a7, #4ce0a7);
+          color: #070303;
+          font-family: 'Inter', sans-serif;
           font-size: 14px; font-weight: 700;
           border: none; cursor: pointer;
           transition: all 0.24s;
           display: flex; align-items: center; justify-content: center; gap: 7px;
-          box-shadow: 0 4px 16px rgba(212,160,23,0.32);
+          box-shadow: 0 4px 16px rgba(76,224,167,0.32);
         }
-        .blp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,160,23,0.48); }
+        .blp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(76,224,167,0.48); }
         .blp-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
         .blp-spin {
           width: 14px; height: 14px;
-          border: 2px solid rgba(7,22,40,0.22);
-          border-top-color: #071628;
+          border: 2px solid rgba(7,3,3,0.22);
+          border-top-color: #070303;
           border-radius: 50%;
           animation: blp-spin 0.7s linear infinite;
         }
@@ -351,14 +353,14 @@ export default function BusinessLoginPage() {
           position: relative; z-index: 10;
         }
         .blp-foot a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
-        .blp-foot a:hover { color: #FFC107; }
+        .blp-foot a:hover { color: #4ce0a7; }
 
         /* ── Forgot / alt links ── */
         .blp-link-btn {
           background: none; border: none;
-          color: #D4A017; font-weight: 700;
+          color: #4ce0a7; font-weight: 700;
           cursor: pointer; font-size: 12.5px;
-          font-family: 'Outfit', sans-serif;
+          font-family: 'Inter', sans-serif;
           padding: 0;
         }
         .blp-divider {
@@ -366,7 +368,7 @@ export default function BusinessLoginPage() {
           margin: 12px 0; color: #a0b0c0; font-size: 11px;
         }
         .blp-divider::before, .blp-divider::after {
-          content: ''; flex: 1; height: 1px; background: #dce8f7;
+          content: ''; flex: 1; height: 1px; background: rgba(226,220,207,0.15);
         }
 
         /* ── Mobile tweaks ── */
@@ -510,7 +512,7 @@ export default function BusinessLoginPage() {
                   </button>
                   <div className="blp-divider">or</div>
                   <p
-                    style={{ textAlign: 'center', fontSize: '12.5px', color: '#5a7186', margin: 0 }}
+                    style={{ textAlign: 'center', fontSize: '12.5px', color: 'rgba(7,3,3,0.55)', margin: 0 }}
                   >
                     Need access?{' '}
                     <button
@@ -662,7 +664,7 @@ export default function BusinessLoginPage() {
                       textAlign: 'center',
                       marginTop: '12px',
                       fontSize: '12.5px',
-                      color: '#5a7186',
+                      color: 'rgba(7,3,3,0.55)',
                     }}
                   >
                     <button
@@ -714,7 +716,7 @@ export default function BusinessLoginPage() {
                         cursor: 'pointer',
                         fontWeight: 700,
                         fontSize: '12.5px',
-                        fontFamily: 'Outfit, sans-serif',
+                        fontFamily: 'Inter, sans-serif',
                       }}
                     >
                       Back to Sign In
@@ -733,6 +735,6 @@ export default function BusinessLoginPage() {
           <a href="tel:0244783099">024 478 3099</a>
         </div>
       </div>
-    </>
+    </div>
   );
 }

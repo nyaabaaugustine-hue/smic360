@@ -1,23 +1,24 @@
 import type { Metadata } from 'next';
+
 export const metadata: Metadata = {
-  title: 'Portfolio — Proven Results Across Marketing, Real Estate & Procurement | SMIC360',
-  description:
-    'Explore 150+ completed projects by SMIC360 Limited — national brand relaunches, real estate developments, industrial procurement, and integrated campaigns delivering measurable results.',
+  title: 'Portfolio',
+  description: 'Explore SMIC360 portfolio of completed projects across marketing, real estate development, and procurement in Ghana.',
   openGraph: {
-    title: 'SMIC360 Portfolio — 150+ Projects Delivered',
-    description:
-      'Case studies across Marketing, Real Estate, and Procurement — real results for real clients.',
-    url: 'https://www.smic360.com/portfolio',
+    title: 'Portfolio | SMIC360 Limited',
+    description: 'Explore SMIC360 portfolio of completed projects across marketing, real estate development, and procurement in Ghana.',
     images: [
       {
-        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777199309/VCC_dl6ehf.jpg',
+        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
         width: 1200,
         height: 630,
-        alt: 'SMIC360 Portfolio',
+        alt: 'SMIC360 Limited',
       },
     ],
+    siteName: 'SMIC360 Limited',
+    type: 'website',
   },
 };
-export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

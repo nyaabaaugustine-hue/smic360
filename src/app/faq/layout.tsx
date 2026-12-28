@@ -1,15 +1,24 @@
 import type { Metadata } from 'next';
+
 export const metadata: Metadata = {
-  title: 'FAQ — Answers About Our Services | SMIC360 Limited',
-  description:
-    'Answers to your questions about SMIC360 — our Marketing, Real Estate, and Procurement services, how to work with us, payment terms, and more.',
+  title: 'FAQ',
+  description: 'Frequently asked questions about SMIC360 services in marketing, real estate, and procurement.',
   openGraph: {
-    title: 'SMIC360 FAQ — Everything You Need to Know',
-    description:
-      'Get answers about SMIC360 services, our process, payment terms, and how to get started.',
-    url: 'https://www.smic360.com/faq',
+    title: 'FAQ | SMIC360 Limited',
+    description: 'Frequently asked questions about SMIC360 services in marketing, real estate, and procurement.',
+    images: [
+      {
+        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'SMIC360 Limited',
+      },
+    ],
+    siteName: 'SMIC360 Limited',
+    type: 'website',
   },
 };
-export default function FAQLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

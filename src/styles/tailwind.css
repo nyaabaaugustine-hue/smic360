@@ -26,7 +26,7 @@
 
   /* Typography */
   --text: #0f1e30;
-  --muted: #5a7186;
+  --muted: #4a6075;
   --light: rgba(255, 255, 255, 0.65);
 
   /* Borders & Effects */
@@ -42,8 +42,8 @@
   --sh-lg: 0 24px 80px rgba(7, 22, 40, 0.18);
   --sh-gold: 0 8px 32px rgba(212, 160, 23, 0.28);
 
-  /* Animation durations */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --focus-ring: 0 0 0 3px rgba(255, 193, 7, 0.45);
 }
 
 [data-theme='midnight'] {
@@ -52,7 +52,7 @@
   --surface: #0d1f38;
   --text: #e8f0f8;
   --navy: #f0f6ff;
-  --muted: #7a99b8;
+  --muted: #8aaac8;
   --border: #162540;
   --card: #0b1d35;
   --sh: 0 10px 40px rgba(0, 0, 0, 0.55);
@@ -73,6 +73,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   scroll-padding-top: 80px;
+  color-scheme: light dark;
 }
 
 body {
@@ -120,6 +121,41 @@ ul {
 }
 button {
   font-family: inherit;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 8px 16px;
+  z-index: 1000;
+  font-weight: 700;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Global focus ring (a11y) */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .oswald {
@@ -3910,5 +3946,59 @@ html.mobile-menu-open {
 @media (max-width: 640px) {
   .blog-grid {
     grid-template-columns: 1fr !important;
+  }
+}
+
+/* Global mobile safety */
+img, video { max-width: 100%; height: auto; }
+body { overflow-x: hidden; }
+.wf-page { overflow-x: hidden; }
+@media (max-width: 768px) {
+  .wf-container { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+}
+
+/* Wayforth design tokens (global) */
+:root.wf-page {
+  --wf-black: #070303;
+  --wf-dark: #0e0b0a;
+  --wf-cream: #e2dccf;
+  --wf-paper: #fdfaf8;
+  --wf-sand: #eae5e1;
+  --wf-white: #ffffff;
+  --wf-green: #4ce0a7;
+}
+.wf-page {
+  font-family: 'Inter', sans-serif;
+  background: #fdfaf8;
+  color: #070303;
+}
+.wf-page h1, .wf-page h2, .wf-page h3, .wf-page h4 {
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Premium smooth scroll + themed scrollbar */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+* { scrollbar-width: thin; scrollbar-color: rgba(76,224,167,0.45) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(76,224,167,0.4); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(76,224,167,0.65); background-clip: padding-box; }
+
+/* Global container utility — keeps backgrounds full-width, content contained */
+.wf-container {
+  max-width: 80rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+@media (max-width: 768px) {
+  .wf-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }

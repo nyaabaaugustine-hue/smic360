@@ -1,34 +1,24 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Christie's Homestay — Luxury Short-Stay Rentals in Accra | SMIC360",
-  description:
-    "Christie's Homestay: Fully furnished luxury apartments on Spintex Road, Accra. Perfect for business travellers, families & holiday stays. Book direct — from $120/night.",
-  keywords: [
-    "Christie's Homestay",
-    'Airbnb Accra',
-    'short stay rental Accra',
-    'furnished apartment Ghana',
-    'holiday rental Accra',
-    'Spintex Road accommodation',
-    'SMIC360',
-  ],
+  title: "Christie's Homestay",
+  description: 'Luxury furnished apartments on Spintex Road, Accra. 3 bedrooms, up to 6 guests, from $120 per night.',
   openGraph: {
-    title: "Christie's Homestay — Premium Furnished Apartments, Accra",
-    description:
-      'Luxury short-stay rentals in Accra. 3 bedrooms, pool, Wi-Fi, AC, airport transfers. From $120/night. Book direct with SMIC360.',
-    url: 'https://www.smic360.com/christies-homestay',
+    title: "Christie's Homestay | SMIC360 Limited",
+    description: 'Luxury furnished apartments on Spintex Road, Accra. 3 bedrooms, up to 6 guests, from $120 per night.',
     images: [
       {
-        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777742699/1_1_csmex3.jpg',
+        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
         width: 1200,
         height: 630,
-        alt: "Christie's Homestay Accra",
+        alt: 'SMIC360 Limited',
       },
     ],
+    siteName: 'SMIC360 Limited',
+    type: 'website',
   },
 };
 
-export default function ChristiesLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

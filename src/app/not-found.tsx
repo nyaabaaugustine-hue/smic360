@@ -1,131 +1,159 @@
 'use client';
-import React from 'react';
+
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
+import ScrollReveal from '@/components/ScrollReveal';
+import { useState } from 'react';
+
+const WF = {
+  black: '#070303',
+  dark: '#0e0b0a',
+  cream: '#e2dccf',
+  paper: '#fdfaf8',
+  sand: '#eae5e1',
+  white: '#ffffff',
+  green: '#4ce0a7',
+};
 
 export default function NotFound() {
+  const [bookOpen, setBookOpen] = useState(false);
+
   return (
-    <>
-      <style>{`
-        .nf-page { min-height:100vh; display:flex; flex-direction:column; background:var(--white,#fff); }
-        .nf-body {
-          flex:1; display:flex; align-items:center; justify-content:center;
-          padding:80px 28px;
-          background:
-            radial-gradient(ellipse 70% 60% at 50% -10%, rgba(255,193,7,0.07) 0%, transparent 70%),
-            radial-gradient(ellipse 50% 40% at 80% 110%, rgba(0,180,216,0.05) 0%, transparent 70%);
-        }
-        .nf-inner { text-align:center; max-width:580px; }
-        .nf-code {
-          font-family:'Oswald',sans-serif;
-          font-size:clamp(90px,18vw,160px);
-          font-weight:700;
-          line-height:1;
-          background:linear-gradient(135deg,#FFC107 0%,#D4A017 40%,#00b4d8 100%);
-          -webkit-background-clip:text;
-          -webkit-text-fill-color:transparent;
-          background-clip:text;
-          margin-bottom:8px;
-          letter-spacing:-4px;
-        }
-        .nf-icon { font-size:48px; margin-bottom:16px; }
-        .nf-title {
-          font-family:'Oswald',sans-serif;
-          font-size:clamp(22px,4vw,32px);
-          font-weight:700;
-          color:#071628;
-          margin-bottom:12px;
-        }
-        .nf-sub {
-          font-size:15.5px;
-          color:#5a7186;
-          line-height:1.75;
-          max-width:420px;
-          margin:0 auto 36px;
-        }
-        .nf-links {
-          display:flex; gap:12px; justify-content:center;
-          flex-wrap:wrap; margin-bottom:48px;
-        }
-        .nf-divider {
-          border:none; border-top:1px solid #dce8f7;
-          margin:0 auto 28px; max-width:300px;
-        }
-        .nf-pages-label {
-          font-size:11px; font-weight:700; letter-spacing:2px;
-          text-transform:uppercase; color:#9bb4cc;
-          margin-bottom:16px;
-        }
-        .nf-pages {
-          display:flex; gap:10px; justify-content:center;
-          flex-wrap:wrap;
-        }
-        .nf-page-link {
-          font-size:13px; font-weight:600;
-          color:#5a7186;
-          padding:6px 14px;
-          border-radius:8px;
-          border:1px solid #dce8f7;
-          transition:all 0.2s;
-          background:#f9fbff;
-        }
-        .nf-page-link:hover {
-          color:#071628;
-          border-color:#FFC107;
-          background:#fffbe6;
-        }
-      `}</style>
+    <div className="wf-page">
+      <ScrollReveal />
+      <Navbar onBookClick={() => setBookOpen(true)} />
+      <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
 
-      <div className="nf-page">
-        <Navbar onBookClick={() => {}} />
-
-        <div className="nf-body">
-          <div className="nf-inner">
-            <div className="nf-icon">🗂️</div>
-            <div className="nf-code">404</div>
-            <h1 className="nf-title">Page Not Found</h1>
-            <p className="nf-sub">
-              The page you&apos;re looking for doesn&apos;t exist or may have moved. Let&apos;s get
-              you back on track.
-            </p>
-
-            <div className="nf-links">
-              <Link href="/" className="btn btn-primary" style={{ textDecoration: 'none' }}>
-                ← Back to Home
+      <section
+        style={{
+          minHeight: '70vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: WF.paper,
+          padding: '80px 0',
+        }}
+      >
+        <div className="wf-container" style={{ maxWidth: '40rem', textAlign: 'center' }}>
+          <span
+            className="wf-label"
+            style={{ color: WF.green, display: 'block', marginBottom: 12 }}
+          >
+            404 — Page Not Found
+          </span>
+          <h1
+            style={{
+              fontFamily: "'Lora', serif",
+              fontSize: 'clamp(4rem, 12vw, 8rem)',
+              fontWeight: 600,
+              color: WF.black,
+              lineHeight: 1,
+              marginBottom: 16,
+            }}
+          >
+            404
+          </h1>
+          <h2
+            style={{
+              fontFamily: "'Lora', serif",
+              fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+              fontWeight: 600,
+              color: WF.black,
+              marginBottom: 16,
+            }}
+          >
+            This page wandered off
+          </h2>
+          <p
+            style={{
+              fontSize: 15.5,
+              color: 'rgba(7,3,3,0.55)',
+              lineHeight: 1.8,
+              marginBottom: 32,
+            }}
+          >
+            The page you are looking for does not exist or has moved. Use the links below to get back on track, or book a call with our team.
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              gap: 14,
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+            }}
+          >
+            <Link
+              href="/"
+              style={{
+                fontFamily: "'IBM Plex Mono', sans-serif",
+                fontSize: 13,
+                fontWeight: 600,
+                letterSpacing: '0.4px',
+                padding: '13px 30px',
+                background: WF.black,
+                color: WF.cream,
+                borderRadius: 4,
+                textDecoration: 'none',
+              }}
+            >
+              Back to Home
+            </Link>
+            <button
+              onClick={() => setBookOpen(true)}
+              style={{
+                fontFamily: "'IBM Plex Mono', sans-serif",
+                fontSize: 13,
+                fontWeight: 600,
+                letterSpacing: '0.4px',
+                padding: '13px 30px',
+                background: 'transparent',
+                color: WF.black,
+                border: `1px solid ${WF.black}`,
+                borderRadius: 4,
+                cursor: 'pointer',
+              }}
+            >
+              Book a Call
+            </button>
+          </div>
+          <div
+            style={{
+              marginTop: 40,
+              display: 'flex',
+              gap: 16,
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+              fontSize: 13,
+            }}
+          >
+            {[
+              { href: '/solutions', label: 'Solutions' },
+              { href: '/about', label: 'About' },
+              { href: '/portfolio', label: 'Portfolio' },
+              { href: '/blog', label: 'Blog' },
+              { href: '/contact', label: 'Contact' },
+            ].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                style={{
+                  color: WF.green,
+                  textDecoration: 'none',
+                  fontWeight: 600,
+                }}
+              >
+                {l.label}
               </Link>
-              <Link href="/contact" className="btn btn-outline" style={{ textDecoration: 'none' }}>
-                Contact Us
-              </Link>
-            </div>
-
-            <hr className="nf-divider" />
-            <p className="nf-pages-label">Or visit a page</p>
-            <div className="nf-pages">
-              {[
-                { href: '/', label: 'Home' },
-                { href: '/about', label: 'About Us' },
-                { href: '/solutions', label: 'Solutions' },
-                { href: '/the-phoenix-enclave', label: 'Phoenix Enclave' },
-                { href: '/christies-homestay', label: "Christie's Homestay" },
-                { href: '/portfolio', label: 'Portfolio' },
-                { href: '/blog', label: 'Blog' },
-                { href: '/contact', label: 'Contact' },
-                { href: '/faq', label: 'FAQ' },
-                { href: '/sdgs', label: 'Our SDGs' },
-              ].map(({ href, label }) => (
-                <Link key={href} href={href} className="nf-page-link">
-                  {label}
-                </Link>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        <Footer onBookClick={() => {}} />
-        <ChatPanel />
-      </div>
-    </>
+      <Footer onBookClick={() => setBookOpen(true)} />
+      <ChatPanel />
+    </div>
   );
 }
