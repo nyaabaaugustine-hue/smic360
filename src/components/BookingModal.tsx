@@ -1,27 +1,82 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { trackLead } from '@/lib/analytics';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const TIME_SLOTS = [
+  { value: '08:00', label: '8:00 AM' },
+  { value: '09:00', label: '9:00 AM' },
+  { value: '10:00', label: '10:00 AM' },
+  { value: '11:00', label: '11:00 AM' },
+  { value: '12:00', label: '12:00 PM' },
+  { value: '13:00', label: '1:00 PM' },
+  { value: '14:00', label: '2:00 PM' },
+  { value: '15:00', label: '3:00 PM' },
+  { value: '16:00', label: '4:00 PM' },
+];
+const STORAGE_KEY = 'smic-booking-requests';
+
+type Slot = { date: string; time: string };
+
+function slotLabel(time: string) {
+  return TIME_SLOTS.find((s) => s.value === time)?.label || time;
+}
+
+function loadSlots(): Slot[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) return [];
+    return list.filter(
+      (r): r is Slot => typeof r?.date === 'string' && typeof r?.time === 'string'
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveSlot(slot: Slot) {
+  try {
+    const list = loadSlots();
+    if (!list.some((r) => r.date === slot.date && r.time === slot.time)) {
+      list.push(slot);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+  const [preferredDate, setPreferredDate] = useState('');
+  const [preferredTime, setPreferredTime] = useState('');
+  const [requestedSlots, setRequestedSlots] = useState<Slot[]>([]);
+  const [requestedSlotLabel, setRequestedSlotLabel] = useState('');
+  const [error, setError] = useState('');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Reset form on open
+  // Reset form on open and load slots already requested from this browser
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
       setSelectedService('');
+      setPreferredDate('');
+      setPreferredTime('');
+      setError('');
+      setRequestedSlotLabel('');
+      setRequestedSlots(loadSlots());
     }
   }, [isOpen]);
 
@@ -52,35 +107,86 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
     };
   }, [isOpen, mounted]);
 
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  const isSlotTaken = (date: string, time: string) =>
+    !!date && !!time && requestedSlots.some((r) => r.date === date && r.time === time);
+
+  const dateTakenSlots = preferredDate
+    ? requestedSlots.filter((r) => r.date === preferredDate)
+    : [];
+
+  const holidayError = preferredDate
+    ? new Date(`${preferredDate}T00:00:00`).getDay() === 0
+      ? 'We are closed on Sundays. Pick a date from Monday to Saturday.'
+      : ''
+    : '';
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
+    setError('');
     const formData = new FormData(e.currentTarget);
+
+    if (!selectedService) {
+      setError('Select the service you need.');
+      return;
+    }
+    if (!preferredDate || !preferredTime) {
+      setError('Pick a date and a time slot for your request.');
+      return;
+    }
+    if (holidayError) {
+      setError(holidayError);
+      return;
+    }
+    if (preferredDate < todayStr) {
+      setError('Pick a date from today or later.');
+      return;
+    }
+    if (loadSlots().some((r) => r.date === preferredDate && r.time === preferredTime)) {
+      setError('You already requested this slot from this browser. Pick another slot.');
+      return;
+    }
+
+    setLoading(true);
+    if (String(formData.get('_gotcha') || '').trim()) {
+      setSubmitted(true);
+      setLoading(false);
+      return;
+    }
     try {
-      const response = await fetch('https://formspree.io/f/xdayrral', {
+      const response = await fetch('/forms.php', {
         method: 'POST',
         body: formData,
         headers: { Accept: 'application/json' },
       });
       if (response.ok) {
+        saveSlot({ date: preferredDate, time: preferredTime });
+        setRequestedSlots(loadSlots());
+        setRequestedSlotLabel(
+          `${new Date(`${preferredDate}T00:00:00`).toLocaleDateString('en-GB', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          })} at ${slotLabel(preferredTime)}`
+        );
         setSubmitted(true);
+        trackLead('booking_modal', { service: selectedService, date: preferredDate, time: preferredTime });
         setTimeout(() => {
           onClose();
         }, 5000);
+      } else {
+        setError('Could not send your request. Please try again or call 024 478 3099.');
       }
     } catch (error) {
-      console.error('Formspree error:', error);
+      console.error('Form submit error:', error);
+      setError('Could not send your request. Check your connection and try again.');
     }
     setLoading(false);
   };
 
-  const handleClose = () => {
-    onClose();
-    setTimeout(() => {
-      setSubmitted(false);
-      setSelectedService('');
-    }, 300);
-  };
+  const handleClose = () => onClose();
 
   const services = [
     { icon: '📣', label: 'Marketing', value: 'Advertising & Marketing' },
@@ -257,16 +363,23 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
               <button className="bm-close" onClick={handleClose} type="button" aria-label="Close">
                 ✕
               </button>
-              <div className="bm-title" id="bm-title">Book A Consultation</div>
+              <div className="bm-title" id="bm-title">Request A Consultation</div>
               <div className="bm-sub">
-                Our team responds within 2 business hours — no obligation.
+                This is a request, not a confirmed booking. We check availability and reply within 2 business hours.
               </div>
             </div>
             <div className="bm-body">
               <form onSubmit={handleSubmit}>
+                <input type="hidden" name="_form" value="booking" />
                 <input type="hidden" name="service" value={selectedService} />
-                <input type="hidden" name="_subject" value="New enquiry from SMIC360 website" />
-                <input type="hidden" name="_replyto" value="christie@smic360.com" />
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+                />
                 <div style={{ marginBottom: '6px' }}>
                   <label
                     style={{
@@ -320,13 +433,97 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   </div>
                 </div>
                 <div className="bm-group">
+                  <label>Requested Date *</label>
+                  <input
+                    type="date"
+                    name="requested_date"
+                    min={todayStr}
+                    value={preferredDate}
+                    onChange={(e) => {
+                      setPreferredDate(e.target.value);
+                      setPreferredTime('');
+                    }}
+                    required
+                  />
+                  {holidayError && (
+                    <p style={{ fontSize: '11px', color: '#b91c1c', marginTop: '4px' }}>{holidayError}</p>
+                  )}
+                </div>
+                <div className="bm-group">
+                  <label>Requested Time Slot (Monday to Saturday, 8:00 AM – 4:00 PM) *</label>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {TIME_SLOTS.map((slot) => {
+                      const taken = isSlotTaken(preferredDate, slot.value);
+                      const active = preferredTime === slot.value;
+                      return (
+                        <button
+                          key={slot.value}
+                          type="button"
+                          disabled={taken}
+                          onClick={() => setPreferredTime(slot.value)}
+                          aria-pressed={active}
+                          title={taken ? 'Already requested from this browser' : undefined}
+                          style={{
+                            padding: '9px 12px',
+                            borderRadius: '10px',
+                            border: active ? '2px solid #FFC107' : '1.5px solid #dce8f7',
+                            background: taken ? '#f1f2f4' : active ? '#FFF9E6' : '#fcfdff',
+                            color: taken ? '#9ca3af' : active ? '#D4A017' : '#0f1e30',
+                            fontWeight: 700,
+                            fontSize: '12px',
+                            cursor: taken ? 'not-allowed' : 'pointer',
+                            textDecoration: taken ? 'line-through' : 'none',
+                          }}
+                        >
+                          {slot.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {dateTakenSlots.length > 0 && (
+                    <p style={{ fontSize: '11px', color: '#5a7186', marginTop: '4px' }}>
+                      Struck-out slots were already requested from this browser. Pick another slot.
+                    </p>
+                  )}
+                </div>
+                <div className="bm-group">
                   <label>Message</label>
                   <textarea
                     name="message"
                     placeholder="Tell us briefly about your project or need..."
                   />
                 </div>
-                <button type="submit" className="bm-submit" disabled={loading || !selectedService}>
+                {error && (
+                  <p
+                    role="alert"
+                    style={{
+                      fontSize: '12px',
+                      color: '#b91c1c',
+                      background: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      borderRadius: '10px',
+                      padding: '9px 12px',
+                      marginBottom: '10px',
+                    }}
+                  >
+                    {error}
+                  </p>
+                )}
+                <p style={{ fontSize: '11px', color: '#5a7186', marginBottom: '10px' }}>
+                  Your slot is a request only. We will confirm availability by email. A slot is not held until we confirm it.
+                </p>
+                <button
+                  type="submit"
+                  className="bm-submit"
+                  disabled={
+                    loading ||
+                    !selectedService ||
+                    !preferredDate ||
+                    !preferredTime ||
+                    !!holidayError ||
+                    isSlotTaken(preferredDate, preferredTime)
+                  }
+                >
                   {loading ? (
                     <>
                       <span
@@ -353,10 +550,10 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
         ) : (
           <div className="bm-success">
             <div className="bm-success-icon">✓</div>
-            <h3>Request Received!</h3>
+            <h3>Request Sent!</h3>
             <p>
-              Thank you for reaching out to SMIC360. A confirmation email has been sent and a member of
-              our team will contact you within 2 business hours.
+              Your slot request{requestedSlotLabel ? ` for ${requestedSlotLabel}` : ''} was sent to SMIC360.
+              This is a request, not a confirmed booking. We will confirm availability by email within 2 business hours.
             </p>
             <div className="bm-success-btns">
               <button
