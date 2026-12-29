@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -342,9 +343,11 @@ export default function WebsiteDevelopmentPage() {
               </div>
             </div>
             <div style={{ position: 'relative' }}>
-              <img
+              <Image
                 src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777106950/Foxcooling-website-cover_p5grjz.jpg"
                 alt="Website Development"
+                width={1200}
+                height={460}
                 style={{
                   width: '100%',
                   height: '460px',

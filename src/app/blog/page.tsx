@@ -1,9 +1,12 @@
 'use client';
-import { posts } from '@/content/blog';
+import { posts, slugify } from '@/content/blog';
+import { trackLead } from '@/lib/analytics';
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -126,9 +129,11 @@ export default function BlogPage() {
                 }}
               >
                 <div style={{ position: 'relative', overflow: 'hidden', aspectRatio: '16 / 9' }}>
-                  <img
-                    src={post.img}
+                  <Image
+                    src={clImg(post.img, 600)}
                     alt={post.title}
+                    width={600}
+                    height={338}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <span
@@ -186,8 +191,8 @@ export default function BlogPage() {
                   >
                     {post.excerpt}
                   </p>
-                  <button
-                    onClick={() => setReadPost(post)}
+                  <Link
+                    href={`/blog/${slugify(post.title)}`}
                     style={{
                       background: 'none',
                       border: 'none',
@@ -198,10 +203,11 @@ export default function BlogPage() {
                       fontWeight: 600,
                       letterSpacing: '0.4px',
                       color: WF.black,
+                      textDecoration: 'none',
                     }}
                   >
                     Read Article →
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -246,12 +252,18 @@ export default function BlogPage() {
                 e.preventDefault();
                 setNewsletterLoading(true);
                 const formData = new FormData(e.currentTarget);
+                if (String(formData.get('_gotcha') || '').trim()) {
+                  setNewsletterDone(true);
+                  setNewsletterLoading(false);
+                  return;
+                }
                 try {
-                  await fetch('https://formspree.io/f/xdayrral', {
+                  const res = await fetch('/forms.php', {
                     method: 'POST',
                     body: formData,
                     headers: { Accept: 'application/json' },
                   });
+                  if (res.ok) trackLead('blog_newsletter');
                   setNewsletterDone(true);
                   setNewsletterEmail('');
                 } catch (_err) {
@@ -260,6 +272,16 @@ export default function BlogPage() {
                 setNewsletterLoading(false);
               }}
             >
+              <input type="hidden" name="_form" value="newsletter_blog" />
+              <input type="hidden" name="_subject" value="Newsletter subscription (Blog)" />
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+              />
               <input
                 type="email"
                 name="email"
@@ -344,9 +366,11 @@ export default function BlogPage() {
               }}
             >
               <div style={{ position: 'relative', height: 260, overflow: 'hidden' }}>
-                <img
-                  src={readPost.img}
+                <Image
+                  src={clImg(readPost.img, 1200)}
                   alt={readPost.title}
+                  width={1200}
+                  height={520}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <button
@@ -455,6 +479,25 @@ export default function BlogPage() {
                 >
                   Book A Consultation
                 </button>
+                <Link
+                  href={`/blog/${slugify(readPost.title)}`}
+                  onClick={() => setReadPost(null)}
+                  style={{
+                    fontFamily: "'IBM Plex Mono', sans-serif",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    letterSpacing: '0.4px',
+                    padding: '12px 24px',
+                    background: 'transparent',
+                    color: WF.black,
+                    border: `1px solid ${WF.black}`,
+                    borderRadius: 4,
+                    textDecoration: 'none',
+                    display: 'inline-block',
+                  }}
+                >
+                  Open Full Page →
+                </Link>
                 <button
                   onClick={() => setReadPost(null)}
                   style={{

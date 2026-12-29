@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -59,7 +60,7 @@ export default function OleagasNestPage() {
               </div>
             </div>
             <div style={{ borderRadius: 8, overflow: 'hidden' }}>
-              <img src={images[0]} alt="Oleaga's Nest" style={{ width: '100%', height: 'auto', display: 'block' }} loading="lazy" decoding="async" />
+              <Image src={images[0]} alt="Oleaga's Nest" width={1200} height={800} style={{ width: '100%', height: 'auto', display: 'block' }} />
             </div>
           </div>
         </div>
@@ -90,7 +91,7 @@ export default function OleagasNestPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
             {images.map((src, i) => (
               <div key={i} style={{ borderRadius: 8, overflow: 'hidden', aspectRatio: '4/3' }}>
-                <img src={src} alt={`Oleaga's Nest ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} loading="lazy" decoding="async" />
+                <Image src={src} alt={`Oleaga's Nest ${i + 1}`} width={1200} height={900} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             ))}
           </div>

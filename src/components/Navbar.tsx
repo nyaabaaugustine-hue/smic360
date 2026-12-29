@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/context/LanguageContext';
 import NavDropdown from './NavDropdown';
@@ -47,6 +48,7 @@ const aboutItems = [
 export default function Navbar({ onBookClick }: NavbarProps) {
   const { t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(true);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
@@ -61,6 +63,7 @@ export default function Navbar({ onBookClick }: NavbarProps) {
   useEffect(() => {
     if (mobileOpen) {
       setOpenDropdown(null);
+      setMobileSection(null);
       document.documentElement.classList.add('mobile-menu-open');
     } else {
       document.documentElement.classList.remove('mobile-menu-open');
@@ -138,25 +141,34 @@ export default function Navbar({ onBookClick }: NavbarProps) {
         .fs{--fs-bg:#0e0b0a;--fs-ink:#e2dccf;--fs-hover:#4ce0a7;--fs-muted:rgba(226,220,207,0.55);--fs-focus:#4ce0a7;--fs-origin:calc(100% - 34px) 44px;position:relative}
         .fs a{color:inherit;text-decoration:none}
         .fs ul{margin:0;padding:0;list-style:none}
-        .fs-overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:60px 34px 40px;
+        .fs-overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:84px 24px 32px;
           background:var(--fs-bg);color:#fff;visibility:hidden;clip-path:circle(0% at var(--fs-origin));
           transition:clip-path .55s cubic-bezier(.65,0,.35,1),visibility 0s linear .55s}
         .fs.open .fs-overlay{visibility:visible;clip-path:circle(150% at var(--fs-origin));transition-delay:0s}
-        .fs-links a{display:block;font-size:clamp(2rem,7vw,3.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.24;opacity:0;transform:translateY(18px);
-          transition:opacity .4s ease calc(var(--i,0)*.06s + .18s),transform .4s ease calc(var(--i,0)*.06s + .18s),color .15s}
-        .fs.open .fs-links a{opacity:1;transform:none}
-        .fs-links a:hover{color:var(--fs-hover)}
-        .fs .fs-meta{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:44px;font-size:.85rem;font-weight:600;color:var(--fs-muted);
-          opacity:0;transition:opacity .4s ease .5s}
+        .fs-links{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;max-width:520px;width:100%;margin:0 auto}
+        .fs-links > li > a,.fs-links > li > button{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;border-bottom:1px solid rgba(226,220,207,0.1);padding:11px 0;text-align:left;cursor:pointer;
+          font-family:inherit;font-size:clamp(1.35rem,5.5vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:inherit;text-decoration:none;
+          opacity:0;transform:translateY(14px);transition:opacity .35s ease calc(var(--i,0)*.045s + .12s),transform .35s ease calc(var(--i,0)*.045s + .12s),color .15s}
+        .fs.open .fs-links > li > a,.fs.open .fs-links > li > button{opacity:1;transform:none}
+        .fs-links > li > a:hover,.fs-links > li > button:hover{color:var(--fs-hover)}
+        .fs-toggle .fs-caret{font-size:.8rem;opacity:.55;transition:transform .25s ease}
+        .fs-toggle.active .fs-caret{transform:rotate(180deg);color:var(--fs-hover);opacity:1}
+        .fs-panel{padding:8px 0 12px 14px;border-left:2px solid rgba(76,224,167,0.4);margin:2px 0 6px;display:flex;flex-direction:column;gap:2px;animation:fsPanelIn .25s ease both}
+        @keyframes fsPanelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+        .fs-panel-group{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(226,220,207,0.45);padding:10px 0 4px}
+        .fs-panel-group:first-child{padding-top:2px}
+        .fs-panel a{display:block;font-size:.92rem;font-weight:500;color:rgba(226,220,207,0.8);padding:6px 0;text-decoration:none}
+        .fs-panel a:hover{color:var(--fs-hover)}
+        .fs-panel a span{font-size:.75rem;opacity:.5;margin-left:6px}
+        .fs .fs-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(226,220,207,0.1);max-width:520px;width:100%;font-size:.78rem;font-weight:600;color:var(--fs-muted);
+          opacity:0;transition:opacity .35s ease .4s}
         .fs.open .fs-meta{opacity:1}
         .fs-meta a:hover{color:#fff}
         @media (prefers-reduced-motion:reduce){
           .fs-overlay{transition-duration:.01s;transition-delay:0s}
-          .fs-links a,.fs-meta{transition-duration:.01s;transition-delay:0s}}
+          .fs-links > li > a,.fs-links > li > button,.fs-meta{transition-duration:.01s;transition-delay:0s}}
 
         .fs.open .fs-overlay { z-index: 150 !important; }
-        .fs.open .fs-sub { opacity: 1 !important; transition: opacity .4s ease .35s; }
-        .fs-sub { transition: opacity .2s; }
 `}</style>
 
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200, padding: '12px 24px 0' }} className="wf-nav-wrap">
@@ -185,9 +197,11 @@ export default function Navbar({ onBookClick }: NavbarProps) {
           }}
         >
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginRight: 'auto', textDecoration: 'none' }}>
-            <img
+            <Image
               src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
               alt="SMIC360 Limited"
+              width={40}
+              height={40}
               style={{ height: 40, width: 'auto', borderRadius: 4, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.25))' }}
             />
           </Link>
@@ -302,76 +316,72 @@ export default function Navbar({ onBookClick }: NavbarProps) {
       <div className={'fs' + (mobileOpen ? ' open' : '')}>
         <nav className="fs-overlay" id="fs-menu" aria-label="Main">
           <ul className="fs-links">
+            <li>
+              <Link href="/" style={{ ['--i']: 0 } as React.CSSProperties} onClick={() => setMobileOpen(false)}>
+                {t('home')}
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                className={'fs-toggle' + (mobileSection === 'solutions' ? ' active' : '')}
+                aria-expanded={mobileSection === 'solutions'}
+                style={{ ['--i']: 1 } as React.CSSProperties}
+                onClick={() => setMobileSection((s) => (s === 'solutions' ? null : 'solutions'))}
+              >
+                <span>{t('solutions')}</span>
+                <span className="fs-caret" aria-hidden="true">▾</span>
+              </button>
+            </li>
+            {mobileSection === 'solutions' && (
+              <li className="fs-panel">
+                {solutionGroups.map((g) => (
+                  <React.Fragment key={g.title}>
+                    <div className="fs-panel-group">{g.title}</div>
+                    {g.items.map((it) => (
+                      <Link key={it.href + it.label} href={it.href} onClick={() => setMobileOpen(false)}>
+                        {it.label}
+                        {'sub' in it && it.sub ? <span>— {it.sub}</span> : null}
+                      </Link>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </li>
+            )}
+            <li>
+              <button
+                type="button"
+                className={'fs-toggle' + (mobileSection === 'about' ? ' active' : '')}
+                aria-expanded={mobileSection === 'about'}
+                style={{ ['--i']: 2 } as React.CSSProperties}
+                onClick={() => setMobileSection((s) => (s === 'about' ? null : 'about'))}
+              >
+                <span>{t('about')}</span>
+                <span className="fs-caret" aria-hidden="true">▾</span>
+              </button>
+            </li>
+            {mobileSection === 'about' && (
+              <li className="fs-panel">
+                {aboutItems.map((it) => (
+                  <Link key={it.label} href={it.href} onClick={() => setMobileOpen(false)}>
+                    {it.label}
+                  </Link>
+                ))}
+              </li>
+            )}
             {[
-              { href: '/', label: t('home') },
-              { href: '/solutions', label: t('solutions') },
-              { href: '/about', label: t('about') },
-              { href: '/portfolio', label: t('portfolio') },
-              { href: '/blog', label: t('blog') },
-              { href: '/contact', label: t('contact') },
-            ].map((l, i) => (
+              { href: '/portfolio', label: t('portfolio'), i: 3 },
+              { href: '/blog', label: t('blog'), i: 4 },
+              { href: '/contact', label: t('contact'), i: 5 },
+              { href: '/business-login', label: t('clientLogin'), i: 6 },
+            ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} style={{ ['--i']: i } as React.CSSProperties} onClick={() => setMobileOpen(false)}>
+                <Link href={l.href} style={{ ['--i']: l.i } as React.CSSProperties} onClick={() => setMobileOpen(false)}>
                   {l.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/business-login" style={{ ['--i']: 6 } as React.CSSProperties} onClick={() => setMobileOpen(false)}>
-                {t('clientLogin')}
-              </Link>
-            </li>
           </ul>
-
-          <div style={{ marginTop: '2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1.5rem 2rem', opacity: 0 }} className="fs-sub">
-            <div>
-              <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'rgba(226,220,207,0.45)', marginBottom: '0.6rem' }}>Advertising &amp; Marketing</div>
-              {[
-                { href: '/solutions/marketing/branding-works', label: 'Strategy & Advisory' },
-                { href: '/solutions/marketing/corporate-branding', label: 'Branding & Creative' },
-                { href: '/solutions/marketing/digital-marketing', label: 'Campaign Execution' },
-                { href: '/solutions/marketing/media-buying', label: 'Media & Production' },
-              ].map((l) => (
-                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', fontSize: '0.9rem', color: 'rgba(226,220,207,0.75)', padding: '4px 0', textDecoration: 'none' }}>
-                  {l.label}
-                </Link>
-              ))}
-              <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'rgba(226,220,207,0.45)', margin: '1rem 0 0.6rem' }}>Procurement &amp; Supply</div>
-              <Link href="/solutions/procurement" onClick={() => setMobileOpen(false)} style={{ display: 'block', fontSize: '0.9rem', color: 'rgba(226,220,207,0.75)', padding: '4px 0', textDecoration: 'none' }}>Procurement &amp; Supply Solutions</Link>
-            </div>
-            <div>
-              <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'rgba(226,220,207,0.45)', marginBottom: '0.6rem' }}>Real Estate</div>
-              {[
-                { href: '/the-phoenix-enclave', label: 'Phoenix Enclave', sub: 'Flagship Project' },
-                { href: '/christies-homestay', label: "Christie's Homestay", sub: 'Lashibi Community 20' },
-                { href: '/solutions/real-estate/oleagas-nest', label: "Oleaga's Nest", sub: 'Tseado' },
-              ].map((l) => (
-                <Link key={l.href + l.label} href={l.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', fontSize: '0.9rem', color: 'rgba(226,220,207,0.75)', padding: '4px 0', textDecoration: 'none' }}>
-                  {l.label}{l.sub ? <span style={{ fontSize: '0.75rem', opacity: 0.5, marginLeft: 6 }}>— {l.sub}</span> : null}
-                </Link>
-              ))}
-              <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'rgba(226,220,207,0.45)', margin: '1rem 0 0.6rem' }}>About Us</div>
-              {[
-                { href: '/about', label: 'Our Story' },
-                { href: '/about', label: 'Our Team' },
-                { href: '/sdgs', label: 'Our SDGs' },
-              ].map((l) => (
-                <Link key={l.label} href={l.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', fontSize: '0.9rem', color: 'rgba(226,220,207,0.75)', padding: '4px 0', textDecoration: 'none' }}>
-                  {l.label}
-                </Link>
-              ))}
-              <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1.6px', textTransform: 'uppercase', color: 'rgba(226,220,207,0.45)', margin: '1rem 0 0.6rem' }}>More</div>
-              {[
-                { href: '/faq', label: 'FAQ' },
-                { href: '/privacy', label: 'Privacy Policy' },
-                { href: '/terms', label: 'Terms of Service' },
-              ].map((l) => (
-                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} style={{ display: 'block', fontSize: '0.9rem', color: 'rgba(226,220,207,0.75)', padding: '4px 0', textDecoration: 'none' }}>
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          </div>
 
           <ul className="fs-meta">
             <li><a href="tel:+233203361155">+233 20 336 1155</a></li>

@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 
 /* ─── Types ────────────────────────────────────── */
 interface ProjectMeta {
@@ -98,9 +100,11 @@ function ProjectDetailModal({
         <div
           style={{ position: 'relative', height: 280, overflow: 'hidden', background: '#0b2d56' }}
         >
-          <img
-            src={project.img}
+          <Image
+            src={clImg(project.img, 1200)}
             alt={project.alt}
+            width={1200}
+            height={560}
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
           {/* Gradient overlay */}
@@ -244,10 +248,12 @@ function ProjectDetailModal({
               }}
             >
               {project.extraImages.map((src, i) => (
-                <img
+                <Image
                   key={i}
-                  src={src}
+                  src={clImg(src, 600)}
                   alt={`${project.title} ${i + 1}`}
+                  width={600}
+                  height={150}
                   style={{
                     width: '100%',
                     borderRadius: 10,
@@ -581,9 +587,11 @@ export default function ProjectSpotlight({ projects, onBook }: ProjectSpotlightP
                         flexShrink: 0,
                       }}
                     >
-                      <img
-                        src={proj.img}
+                      <Image
+                        src={clImg(proj.img, 800)}
                         alt={proj.alt}
+                        width={1200}
+                        height={440}
                         style={{
                           width: '100%',
                           height: '100%',

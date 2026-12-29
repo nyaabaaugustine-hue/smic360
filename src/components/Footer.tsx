@@ -1,6 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { trackLead } from '@/lib/analytics';
 
 interface FooterProps {
   onBookClick?: () => void;
@@ -17,14 +19,15 @@ export default function Footer({ onBookClick }: FooterProps) {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('https://formspree.io/f/xdayrral', {
+      const res = await fetch('/forms.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _form: 'newsletter_footer', email, _subject: 'Newsletter subscription (Footer)' }),
       });
       if (res.ok) {
         setDone(true);
         setEmail('');
+        trackLead('footer_newsletter');
       }
     } catch (err) {
       console.error(err);
@@ -89,9 +92,11 @@ export default function Footer({ onBookClick }: FooterProps) {
             {/* Brand col */}
             <div>
               <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}>
-                <img
+                <Image
                   src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
                   alt="SMIC360"
+                  width={40}
+                  height={40}
                   style={{ height: 40, width: 'auto', borderRadius: 4 }}
                 />
               </Link>

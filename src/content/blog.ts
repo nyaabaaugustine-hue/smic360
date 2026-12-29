@@ -3,6 +3,17 @@
 
 export interface BlogPost { img: string; category: string; date: string; title: string; excerpt: string; readTime: string; full: string; }
 
+export function slugify(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+export function getPostBySlug(slug: string) {
+  return posts.find((p) => slugify(p.title) === slug);
+}
+
 export const posts: BlogPost[] = [
   {
     img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif',

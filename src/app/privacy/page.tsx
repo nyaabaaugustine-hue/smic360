@@ -76,7 +76,7 @@ export default function PrivacyPage() {
           </div>
         </section>
 
-        <section className="wf-cta" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
+        <section className="wf-cta" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/f_auto,q_auto,w_1200/v1777694366/hp_nukt5i.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <h2>Ready to get started?</h2>

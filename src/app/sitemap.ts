@@ -9,7 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/about',
     '/solutions',
-    '/solutions/marketing',
+    '/solutions/procurement',
+    '/solutions/real-estate/oleagas-nest',
     '/solutions/marketing/branding-works',
     '/solutions/marketing/corporate-branding',
     '/solutions/marketing/digital-marketing',
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/sdgs',
     '/christies-homestay',
     '/the-phoenix-enclave',
+    '/phoenix-enclave/units',
     '/coming-soon',
   ];
 

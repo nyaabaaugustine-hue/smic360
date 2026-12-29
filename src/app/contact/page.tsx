@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
+import { trackLead } from '@/lib/analytics';
 
 const WF = {
   black: '#070303',
@@ -29,13 +30,21 @@ export default function ContactPage() {
     setLoading(true);
     const form = e.currentTarget;
     const formData = new FormData(form);
+    if (String(formData.get('_gotcha') || '').trim()) {
+      setSubmitted(true);
+      setLoading(false);
+      return;
+    }
     try {
-      const response = await fetch('https://formspree.io/f/xdayrral', {
+      const response = await fetch('/forms.php', {
         method: 'POST',
         body: formData,
         headers: { Accept: 'application/json' },
       });
-      if (response.ok) setSubmitted(true);
+      if (response.ok) {
+        setSubmitted(true);
+        trackLead('contact_form', { service: String(formData.get('service') || '') });
+      }
     } catch (error) {
       console.error('Formspree error:', error);
     }
@@ -92,7 +101,7 @@ export default function ContactPage() {
         <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
 
         {/* Hero */}
-        <section className="wf-hero" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777872031/PROCURE_cmjr84.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+        <section className="wf-hero" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/f_auto,q_auto,w_1600/v1777872031/PROCURE_cmjr84.jpg)', backgroundSize: 'cover', backgroundPosition: 'center top', backgroundRepeat: 'no-repeat' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1rem' }}>
@@ -159,6 +168,16 @@ export default function ContactPage() {
                     <h2>Send Us a Message</h2>
                     <p>Fill in the form and our team will get back to you within 2 business hours.</p>
                     <form onSubmit={handleSubmit}>
+                      <input type="hidden" name="_form" value="contact" />
+                      <input type="hidden" name="_subject" value="Contact form enquiry — SMIC360 website" />
+                      <input
+                        type="text"
+                        name="_gotcha"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+                      />
                       <div className="row">
                         <div className="group">
                           <label htmlFor="firstName">First Name</label>

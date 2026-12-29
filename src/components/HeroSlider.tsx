@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Counter } from './Counter';
 import { clImg } from './ui/cloudinary';
 
@@ -67,6 +68,7 @@ interface HeroProps {
 
 export default function HeroSlider({ onBookClick }: HeroProps) {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [preloadNext, setPreloadNext] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -75,17 +77,35 @@ export default function HeroSlider({ onBookClick }: HeroProps) {
     return () => clearInterval(timer);
   }, []);
 
+  // Wait before loading the next slide so the first slide stays fast on mobile.
+  useEffect(() => {
+    setPreloadNext(false);
+    const t = setTimeout(() => setPreloadNext(true), 2500);
+    return () => clearTimeout(t);
+  }, [activeIdx]);
+
   const jumpTo = (n: number) => setActiveIdx(n);
 
   return (
     <section className="hero">
       <div className="hero-slides">
-        {slides.map((slide, i) => (
+        {slides.map((slide, i) => {
+          const nextIdx = (activeIdx + 1) % slides.length;
+          const showAssets = i === activeIdx || (i === nextIdx && preloadNext);
+          return (
           <div key={i} className={`hero-slide${activeIdx === i ? ' active' : ''}`}>
-            <div
-              className="hero-slide-bg"
-              style={{ backgroundImage: `url('${clImg(slide.bg, 1600)}')` }}
-            ></div>
+            <div className="hero-slide-bg">
+              {showAssets && (
+                <Image
+                  src={clImg(slide.bg, 1200)}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  priority={i === 0}
+                  style={{ objectFit: 'cover' }}
+                />
+              )}
+            </div>
             <div className="hero-grid"></div>
             <div className="hero-glow"></div>
             <div className="hero-content">
@@ -149,11 +169,15 @@ export default function HeroSlider({ onBookClick }: HeroProps) {
                 )}
               </div>
               <div className="hero-card">
-                <img
-                  className="hero-card-img"
-                  src={clImg(slide.cardImg, 600)}
-                  alt={slide.cardTitle}
-                />
+                {showAssets && (
+                  <Image
+                    className="hero-card-img"
+                    src={clImg(slide.cardImg, 600)}
+                    alt={slide.cardTitle}
+                    width={600}
+                    height={400}
+                  />
+                )}
                 <div className="hero-card-body">
                   <h3>{slide.cardTitle}</h3>
                   <p>{slide.cardDesc}</p>
@@ -168,7 +192,8 @@ export default function HeroSlider({ onBookClick }: HeroProps) {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
       <div className="hero-dots">
         {slides.map((_, i) => (

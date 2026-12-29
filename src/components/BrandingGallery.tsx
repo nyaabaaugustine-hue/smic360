@@ -1,5 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import { createPortal } from 'react-dom';
 
 /* ─── All souvenir / branding media ─────────────────────────── */
@@ -159,10 +161,12 @@ function Lightbox({ index, onClose }: { index: number; onClose: () => void }) {
           gap: 14,
         }}
       >
-        <img
+        <Image
           key={cur}
-          src={item.src}
+          src={clImg(item.src, 1200)}
           alt={item.alt}
+          width={1200}
+          height={800}
           style={{
             maxWidth: '100%',
             maxHeight: '72vh',
@@ -388,7 +392,7 @@ export default function BrandingGallery() {
           <div className="bg-grid reveal">
             {/* Featured (large) */}
             <div className="bg-cell bg-featured" onClick={() => setLightbox(0)}>
-              <img loading="lazy" decoding="async" src={featured.src} alt={featured.alt} />
+              <Image src={clImg(featured.src, 1200)} alt={featured.alt} width={1200} height={800} />
               <div className="bg-overlay">
                 <div className="bg-zoom-icon">⤢</div>
               </div>
@@ -404,7 +408,7 @@ export default function BrandingGallery() {
                 onMouseEnter={() => setHovered(i + 1)}
                 onMouseLeave={() => setHovered(null)}
               >
-                <img loading="lazy" decoding="async" src={item.src} alt={item.alt} />
+                <Image src={clImg(item.src, 600)} alt={item.alt} width={600} height={400} />
                 <div className="bg-overlay">
                   <div className="bg-zoom-icon">⤢</div>
                 </div>
@@ -458,7 +462,7 @@ export default function BrandingGallery() {
                 onClick={() => setLightbox(i + 6)}
                 title={item.alt}
               >
-                <img loading="lazy" decoding="async" src={item.src} alt={item.alt} />
+                <Image src={clImg(item.src, 300)} alt={item.alt} width={300} height={200} />
               </div>
             ))}
             {/* "View All" tile */}

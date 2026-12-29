@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -137,7 +138,7 @@ export default function SolutionsPage() {
             {pillars.map((p, i) => (
               <div key={i} className="wf-pillar">
                 <div style={{ order: i % 2 === 1 ? 2 : 1 }}>
-                  <img loading="lazy" decoding="async" src={p.img} alt={p.title} />
+                  <Image src={p.img} alt={p.title} width={1200} height={800} style={{ width: '100%', height: 'auto', display: 'block' }} />
                 </div>
                 <div style={{ order: i % 2 === 1 ? 1 : 2 }}>
                   <div className="sub">Division {p.num} · {p.tag}</div>

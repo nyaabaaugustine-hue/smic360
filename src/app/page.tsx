@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -178,9 +179,11 @@ function TeamModal({
           >
             ✕
           </button>
-          <img
+          <Image
             src={clImg(member.img, 400)}
             alt={member.name}
+            width={110}
+            height={110}
             style={{
               width: 110,
               height: 110,
@@ -298,23 +301,26 @@ function ImageSlider() {
   }, [images.length]);
   return (
     <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', overflow: 'hidden', borderRadius: 4, background: WF.dark }}>
-      {images.map((src, i) => (
-        <img
-          key={src}
-          src={src}
-          alt="SMIC360 project"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: i === idx ? 1 : 0,
-            transform: i === idx ? 'scale(1)' : 'scale(1.06)',
-            transition: 'opacity 0.9s ease, transform 1.2s ease',
-          }}
-        />
-      ))}
+      {images.map((src, i) => {
+        const nextIdx = (idx + 1) % images.length;
+        if (i !== idx && i !== nextIdx) return null;
+        return (
+          <Image
+            key={src}
+            src={clImg(src, 800)}
+            alt="SMIC360 project"
+            fill
+            sizes="(max-width: 900px) 100vw, 40vw"
+            priority={i === 0}
+            style={{
+              objectFit: 'cover',
+              opacity: i === idx ? 1 : 0,
+              transform: i === idx ? 'scale(1)' : 'scale(1.06)',
+              transition: 'opacity 0.9s ease, transform 1.2s ease',
+            }}
+          />
+        );
+      })}
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,3,3,0.55) 0%, transparent 60%)', pointerEvents: 'none' }} />
       <button onClick={() => setIdx((i) => (i - 1 + images.length) % images.length)} aria-label="Previous" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, borderRadius: '50%', background: 'rgba(7,3,3,0.5)', color: WF.cream, border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
       <button onClick={() => setIdx((i) => (i + 1) % images.length)} aria-label="Next" style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 36, height: 36, borderRadius: '50%', background: 'rgba(7,3,3,0.5)', color: WF.cream, border: 'none', cursor: 'pointer', fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
@@ -338,7 +344,7 @@ export default function HomePage() {
     e.preventDefault();
     setConsultLoading(true);
     try {
-      const response = await fetch('https://formspree.io/f/xdayrral', {
+      const response = await fetch('/forms.php', {
         method: 'POST',
         body: new FormData(e.currentTarget as HTMLFormElement),
         headers: { Accept: 'application/json' },
@@ -444,7 +450,8 @@ export default function HomePage() {
         .wf-btn { font-family:'IBM Plex Mono',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.4px; }
         .wf-section { padding: 6rem 0; }
         @media (max-width:768px){ .wf-container{padding:0 1.25rem;} .wf-section{padding:4rem 0;} }
-        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:4rem 0 5rem; position:relative; overflow:hidden; }
+        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:7rem 0 5rem; position:relative; overflow:hidden; }
+        @media (max-width:768px){ .wf-hero { padding-top:4.5rem; } }
         .wf-hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem; align-items:center; }
         @media (max-width:900px){ .wf-hero-grid{grid-template-columns:1fr;} }
         .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
@@ -583,7 +590,7 @@ export default function HomePage() {
                     ].map((p) => (
                       <div key={p.name + dup} className="partner-item" title={p.name}>
                         {p.src ? (
-                          <img src={p.src} alt={p.name} loading="lazy" decoding="async" className={p.name === 'MTN Ghana' ? 'mtn-logo' : undefined} style={p.name === 'MTN Ghana' ? { filter: 'none', opacity: 0.9 } : undefined} />
+                          <Image src={p.src} alt={p.name} width={120} height={36} className={p.name === 'MTN Ghana' ? 'mtn-logo' : undefined} style={p.name === 'MTN Ghana' ? { filter: 'none', opacity: 0.9 } : undefined} />
                         ) : (
                           <span>{p.name}</span>
                         )}
@@ -663,7 +670,7 @@ export default function HomePage() {
             {services.map((s, i) => (
               <div key={i} className="wf-service">
                 <div>
-                  <img src={s.img} alt={s.title} />
+                  <Image src={clImg(s.img, 800)} alt={s.title} width={1200} height={900} />
                 </div>
                 <div>
                   <h3>{s.title}</h3>
@@ -708,7 +715,7 @@ export default function HomePage() {
               <div key={i} className="wf-case">
                 <div>
                   <div className="wf-case-metric">{t.metric}</div>
-                  <img src={t.avatar} alt={t.name} className="wf-case-avatar" style={{ marginTop: '1rem' }} />
+                  <Image src={clImg(t.avatar, 160)} alt={t.name} width={80} height={80} className="wf-case-avatar" style={{ marginTop: '1rem' }} />
                 </div>
                 <div>
                   <p className="wf-case-quote">{t.text}</p>
@@ -773,9 +780,11 @@ export default function HomePage() {
                 </div>
               </div>
               <div style={{ aspectRatio: '4/3', overflow: 'hidden', borderRadius: 4 }}>
-                <img
+                <Image
                   src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80"
                   alt="SMIC360 team"
+                  width={800}
+                  height={600}
                   className="wf-img"
                   style={{ height: '100%' }}
                 />
@@ -804,7 +813,7 @@ export default function HomePage() {
         </section>
 
         {/* CTA */}
-        <section className="wf-cta" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
+        <section className="wf-cta" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg', 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <h2>Ready to get started?</h2>

@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -94,7 +96,7 @@ export default function SDGsPage() {
 
       {/* Hero */}
       <section style={{ background: WF.black, padding: '6rem 0 5rem', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.05, backgroundImage: `url(${g.img})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(4px)' }} />
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.05, backgroundImage: `url(${clImg(g.img, 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(4px)' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(7,3,3,0.92) 0%, rgba(7,3,3,0.78) 100%)' }} />
         <div className="wf-container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="sdg-hero-grid">
@@ -129,13 +131,13 @@ export default function SDGsPage() {
                       transform: active === i ? 'translateY(-2px)' : 'none',
                     }}
                   >
-                    <img src={s.img} alt={`SDG ${s.num}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <Image src={s.img} alt={`SDG ${s.num}`} width={400} height={300} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </button>
                 ))}
               </div>
             </div>
             <div className="sdg-art">
-              <img key={g.num} src={g.img} alt={`SDG ${g.num} — ${g.title}`} className="fade-in" />
+              <Image key={g.num} src={g.img} alt={`SDG ${g.num} — ${g.title}`} width={600} height={600} className="fade-in" style={{ width: '100%', height: 'auto' }} />
             </div>
           </div>
         </div>
@@ -143,7 +145,7 @@ export default function SDGsPage() {
 
       {/* Intro */}
       <section className="wf-section" style={{ background: WF.paper, borderBottom: '1px solid rgba(7,3,3,0.06)', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.025, backgroundImage: `url(${g.img})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.025, backgroundImage: `url(${clImg(g.img, 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div className="wf-container" style={{ maxWidth: '48rem', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <h2 style={{ fontFamily: "'Lora', serif", fontSize: 'clamp(1.5rem,3vw,2rem)', fontWeight: 600, color: WF.black, lineHeight: 1.3, marginBottom: '1rem' }}>
             We Are <em style={{ fontStyle: 'normal', color: WF.green }}>Leaving No One Behind</em>
@@ -169,7 +171,7 @@ export default function SDGsPage() {
                 aria-pressed={active === i}
               >
                 <div style={{ width: 40, height: 40, borderRadius: 8, overflow: 'hidden', flexShrink: 0, border: '1px solid rgba(7,3,3,0.08)' }}>
-                  <img src={s.img} alt={`SDG ${s.num}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  <Image src={s.img} alt={`SDG ${s.num}`} width={40} height={40} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </div>
                 <div>
                   <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase', color: s.color }}>
@@ -204,7 +206,7 @@ export default function SDGsPage() {
                 border: `1.5px solid ${g.color}`,
                 color: g.color,
               }}>
-                <img src={g.img} alt="" style={{ width: 18, height: 18, borderRadius: 4, objectFit: 'cover' }} />
+                <Image src={g.img} alt="" width={18} height={18} style={{ width: 18, height: 18, borderRadius: 4, objectFit: 'cover' }} />
                 SDG {g.num} — {g.title}
               </div>
               <h2 style={{ fontFamily: "'Lora', serif", fontSize: 'clamp(1.75rem,3.5vw,2.625rem)', fontWeight: 600, color: WF.black, lineHeight: 1.05, marginBottom: '1.25rem', whiteSpace: 'pre-line' }}>
@@ -228,7 +230,7 @@ export default function SDGsPage() {
               </ul>
             </div>
             <div style={{ borderRadius: 8, overflow: 'hidden', border: `1px solid ${g.color}33` }}>
-              <img src={g.img} alt={`SDG ${g.num} — ${g.title}`} style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <Image src={g.img} alt={`SDG ${g.num} — ${g.title}`} width={600} height={600} style={{ width: '100%', height: 'auto', display: 'block' }} />
             </div>
           </div>
         </div>
@@ -240,7 +242,7 @@ export default function SDGsPage() {
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
             {SDGS.map((s, i) => (
               <div key={i} style={{ width: 48, height: 48, borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(226,220,207,0.15)' }}>
-                <img src={s.img} alt={`SDG ${s.num}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                <Image src={s.img} alt={`SDG ${s.num}`} width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             ))}
           </div>

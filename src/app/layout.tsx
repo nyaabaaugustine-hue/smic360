@@ -5,6 +5,8 @@ import '../styles/tailwind.css';
 import Script from 'next/script';
 import CookieBanner from '@/components/CookieBanner';
 import LoaderWrapper from '@/components/LoaderWrapper';
+import AnalyticsEvents from '@/components/AnalyticsEvents';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 import { LanguageProvider } from '@/context/LanguageContext';
 
 export const viewport: Viewport = {
@@ -101,44 +103,44 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{__html: `
           (function() {
-            var theme = localStorage.getItem('smic-theme');
-            if (theme === 'light') {
-              document.documentElement.setAttribute('data-theme', 'light');
-            }
+            document.documentElement.setAttribute('data-theme', 'light');
+            try { localStorage.setItem('smic-theme', 'light'); } catch (e) {}
           })();
         `}} />
-      </head>
-      <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=IBM+Plex+Mono:wght@600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,600;1,600&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
         />
+        <link
+          id="smic-fonts"
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=IBM+Plex+Mono:wght@600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,600;1,600&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+          media="print"
+          suppressHydrationWarning
+        />
+        <script dangerouslySetInnerHTML={{__html: `
+          (function(){
+            var l = document.getElementById('smic-fonts');
+            if (!l) return;
+            function on(){ l.media = 'all'; }
+            if (l.sheet) on(); else { l.addEventListener('load', on, { once: true }); setTimeout(on, 3000); }
+          })();
+        `}} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script
-          type="module"
-          async
-          src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fsmic3609178back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.18"
-        />
-        <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2" />
-        {/* Google Analytics - Replace G-XXXXXXX with your Measurement ID */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" />
-        <script dangerouslySetInnerHTML={{__html: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-XXXXXXXXXX');
-        `}} />
+
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <style dangerouslySetInnerHTML={{__html: `
           body { background: #040e1d; }
           .page-root { opacity: 0; transition: opacity 0.3s; }
@@ -149,11 +151,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <LoaderWrapper />
           <div className="page-root">{children}</div>
           <CookieBanner />
+          <AnalyticsEvents />
+          <WhatsAppFloat />
         </LanguageProvider>
         <script dangerouslySetInnerHTML={{__html: `
-          window.addEventListener('load', function() {
-            setTimeout(function() { document.body.classList.add('smic-loaded'); }, 800);
-          });
+          (function() {
+            function reveal() { document.body.classList.add('smic-loaded'); }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', reveal, { once: true });
+            } else {
+              reveal();
+            }
+          })();
         `}} />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>

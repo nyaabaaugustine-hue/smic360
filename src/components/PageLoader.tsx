@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState, useRef } from 'react';
+import Image from 'next/image';
 
 /* ─────────────────────────────────────────────────────────────────
    SMIC360 PAGE LOADER
@@ -16,34 +17,17 @@ export default function PageLoader() {
   const [phase, setPhase] = useState<'loading' | 'done' | 'gone'>('loading');
 
   useEffect(() => {
-    // Never block more than 2.8s even on slow connections
-    const maxTimer = setTimeout(() => setPhase('done'), 2800);
-
-    const onLoad = () => {
-      clearTimeout(maxTimer);
-      // Small grace period so the last animation frame settles
-      setTimeout(() => setPhase('done'), 320);
-    };
-
-    if (document.readyState === 'complete') {
-      onLoad();
-    } else {
-      window.addEventListener('load', onLoad, { once: true });
-    }
-
-    return () => {
-      clearTimeout(maxTimer);
-      window.removeEventListener('load', onLoad);
-    };
+    // Do not wait for images or fonts. Exit after a short fixed beat.
+    const timer = setTimeout(() => setPhase('done'), 300);
+    return () => clearTimeout(timer);
   }, []);
 
-  // After exit animation (~700ms), fully unmount from DOM
+  // After exit animation, fully unmount from DOM
   useEffect(() => {
     if (phase === 'done') {
       const t = setTimeout(() => {
         setPhase('gone');
-        window.scrollTo(0, 0);
-      }, 750);
+      }, 500);
       return () => clearTimeout(t);
     }
   }, [phase]);
@@ -68,7 +52,7 @@ export default function PageLoader() {
           flex: 1;
           background: #070303;
           position: relative;
-          transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+          transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
           will-change: transform;
         }
         .sl-panel.left  { transform-origin: left center; }
@@ -283,7 +267,7 @@ export default function PageLoader() {
           background-size: 200% 100%;
           border-radius: 2px;
           animation:
-            sl-progress 2.4s cubic-bezier(0.4,0,0.2,1) forwards,
+            sl-progress 1s cubic-bezier(0.4,0,0.2,1) forwards,
             sl-shimmer  1.2s linear infinite;
         }
         @keyframes sl-progress {
@@ -338,12 +322,13 @@ export default function PageLoader() {
           <div className="sl-logo-wrap">
             <div className="sl-orbit" />
             <div className="sl-orbit sl-orbit-2" />
-            <img
+            <Image
               className="sl-logo-img"
               src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
               alt="SMIC360"
               width={90}
               height={90}
+              priority
             />
             <div className="sl-dot" />
           </div>

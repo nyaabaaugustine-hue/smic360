@@ -235,9 +235,10 @@ export default function ComingSoonPage() {
 
             <form
               className="cs-form"
-              action="https://formspree.io/f/xdayrral"
+              action="/forms.php"
               method="POST"
             >
+              <input type="hidden" name="_form" value="notify" />
               <input
                 type="email"
                 name="email"

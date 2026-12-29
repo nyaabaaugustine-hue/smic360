@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 type AuthMode = 'login' | 'register' | 'forgot';
 
@@ -61,9 +62,10 @@ export default function BusinessLoginPage() {
     fd.append('email', regEmail);
     fd.append('phone', regPhone);
     fd.append('service', regService);
+    fd.append('_form', 'business_register');
     fd.append('_subject', 'New Business Portal Registration Request');
     try {
-      const res = await fetch('https://formspree.io/f/xdayrral', {
+      const res = await fetch('/forms.php', {
         method: 'POST',
         body: fd,
         headers: { Accept: 'application/json' },
@@ -82,9 +84,10 @@ export default function BusinessLoginPage() {
     setError('');
     const fd = new FormData();
     fd.append('email', forgotEmail);
+    fd.append('_form', 'business_forgot');
     fd.append('_subject', 'Business Portal Password Reset Request');
     try {
-      const res = await fetch('https://formspree.io/f/xdayrral', {
+      const res = await fetch('/forms.php', {
         method: 'POST',
         body: fd,
         headers: { Accept: 'application/json' },
@@ -386,9 +389,11 @@ export default function BusinessLoginPage() {
         {/* ── Top bar ── */}
         <div className="blp-bar">
           <Link href="/" className="blp-logo">
-            <img
+            <Image
               src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
               alt="SMIC360"
+              width={180}
+              height={180}
             />
             SMIC360
           </Link>
@@ -413,7 +418,7 @@ export default function BusinessLoginPage() {
                     {mode === 'forgot' && 'Reset Password'}
                   </div>
                   <div className="blp-ch-sub">
-                    {mode === 'login' && 'Sign in to your SMIC360 client dashboard'}
+                    {mode === 'login' && 'By invitation — sign in to your SMIC360 client dashboard'}
                     {mode === 'register' && 'Apply for access to the client portal'}
                     {mode === 'forgot' && "We'll send a reset link to your registered email"}
                   </div>
@@ -441,6 +446,23 @@ export default function BusinessLoginPage() {
                 </div>
               )}
 
+              {mode === 'login' && (
+                <div
+                  style={{
+                    background: 'rgba(76,224,167,0.12)',
+                    border: '1px solid rgba(76,224,167,0.4)',
+                    color: '#070303',
+                    fontSize: '12.5px',
+                    lineHeight: 1.6,
+                    borderRadius: 8,
+                    padding: '10px 14px',
+                    marginBottom: '14px',
+                  }}
+                >
+                  Client portal access is by invitation only. To request access, use the{' '}
+                  <strong>Request Access</strong> tab or email info@smic360.com.
+                </div>
+              )}
               {error && <div className="blp-err">⚠ {error}</div>}
 
               {/* ── LOGIN ── */}

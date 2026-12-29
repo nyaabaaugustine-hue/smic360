@@ -2,6 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Old-site URLs that existed (301 to current pages)
+  RewriteRule ^about-us/?$ /about/ [R=301,L]
+  RewriteRule ^our-team/?$ /about/#team [R=301,L,NE]
+
   # Serve existing files
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]

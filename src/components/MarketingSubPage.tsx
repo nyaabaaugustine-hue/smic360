@@ -1,12 +1,14 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
 import BrandingGallery from '@/components/BrandingGallery';
+import { clImg } from '@/components/ui/cloudinary';
 
 interface ServiceItem { icon: string; title: string; desc: string; }
 interface ProcessStep { num: string; title: string; desc: string; }
@@ -83,7 +85,7 @@ export default function MarketingSubPage({
         <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
 
         {/* Hero */}
-        <section className="wf-hero" style={heroBgImage ? { backgroundImage: `url(${heroBgImage})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' } : undefined}>
+        <section className="wf-hero" style={heroBgImage ? { backgroundImage: `url(${clImg(heroBgImage, 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' } : undefined}>
           {heroBgImage && <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />}
           <div className="wf-container" style={heroBgImage ? { position: 'relative', zIndex: 1 } : undefined}>
             <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>{badge}</span>
@@ -109,7 +111,7 @@ export default function MarketingSubPage({
                   <Link href="/contact" className="wf-btn" style={{ color: WF.black, textDecoration: 'none', borderBottom: `1px solid ${WF.black}`, paddingBottom: 2 }}>Get A Quote</Link>
                 </div>
               </div>
-              <div><img loading="lazy" decoding="async" src={heroImg} alt={heroTitle} className="wf-img" /></div>
+              <div><Image src={heroImg} alt={heroTitle} className="wf-img" width={1200} height={800} /></div>
             </div>
           </div>
         </section>

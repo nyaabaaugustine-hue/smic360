@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -145,9 +146,11 @@ function TeamModal({ member, onClose }: { member: (typeof teamMembers)[0] | null
           >
             ✕
           </button>
-          <img
+          <Image
             src={clImg(member.img, 400)}
             alt={member.name}
+            width={110}
+            height={110}
             style={{
               width: 110,
               height: 110,
@@ -286,7 +289,7 @@ export default function AboutPage() {
         <TeamModal member={teamModal} onClose={() => setTeamModal(null)} />
 
         {/* Hero */}
-        <section className="wf-hero" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778495883/sd_akkqko.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+        <section className="wf-hero" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778495883/sd_akkqko.jpg', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
@@ -364,7 +367,7 @@ export default function AboutPage() {
               ].map((c, i) => (
                 <div key={i} className="wf-card wf-sol-card" style={{ position: 'relative', borderTop: `3px solid ${WF.green}`, paddingTop: '1.75rem' }}>
                   <span className="sol-num" style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, fontWeight: 700, letterSpacing: '0.6px', color: 'rgba(7,3,3,0.25)' }}>{c.n}</span>
-                  <img className="sol-img" src={c.img} alt={c.title} loading="lazy" decoding="async" />
+                  <Image className="sol-img" src={clImg(c.img, 600)} alt={c.title} width={600} height={400} />
                   <div className="sol-overlay" />
                   <div className="sol-text">
                     <h3 style={{ marginBottom: '0.75rem' }}>{c.title}</h3>
@@ -413,7 +416,7 @@ export default function AboutPage() {
             <div className="wf-team-grid">
               {teamMembers.map((m, i) => (
                 <div key={i} className="wf-team-card" onClick={() => setTeamModal(m)}>
-                  <img loading="lazy" decoding="async" src={m.img} alt={m.name} />
+                  <Image src={clImg(m.img, 400)} alt={m.name} width={600} height={280} />
                   <div className="wf-team-body">
                     <h3>{m.name}</h3>
                     <div className="wf-team-role">{m.role}</div>
@@ -454,7 +457,7 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section className="wf-cta" style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
+        <section className="wf-cta" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg', 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <h2>Ready to get started?</h2>

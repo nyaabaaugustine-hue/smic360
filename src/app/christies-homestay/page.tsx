@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -84,7 +86,7 @@ function Lightbox({ imgs, index, onClose }: { imgs: typeof images; index: number
       <button onClick={onClose} type="button" style={{ position: 'absolute', top: 18, right: 18, background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 40, height: 40, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, zIndex: 2 }}>✕</button>
       <button onClick={(e) => { e.stopPropagation(); setCur((c) => (c - 1 + imgs.length) % imgs.length); }} type="button" style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 44, height: 44, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, zIndex: 2 }}>‹</button>
       <button onClick={(e) => { e.stopPropagation(); setCur((c) => (c + 1) % imgs.length); }} type="button" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 44, height: 44, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, zIndex: 2 }}>›</button>
-      <img loading="lazy" decoding="async" src={imgs[cur].src} alt={imgs[cur].alt} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '85vh', objectFit: 'contain', borderRadius: 8, boxShadow: '0 32px 80px rgba(0,0,0,0.6)' }} />
+      <Image width={1200} height={800} src={imgs[cur].src} alt={imgs[cur].alt} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '85vh', objectFit: 'contain', borderRadius: 8, boxShadow: '0 32px 80px rgba(0,0,0,0.6)' }} />
       <div style={{ position: 'absolute', bottom: 24, left: '50%', transform: 'translateX(-50%)', background: 'rgba(226,220,207,0.1)', backdropFilter: 'blur(8px)', border: '1px solid rgba(226,220,207,0.15)', color: WF.cream, padding: '6px 18px', borderRadius: 20, fontSize: 13, fontWeight: 600 }}>{cur + 1} / {imgs.length}</div>
     </div>,
     document.body
@@ -111,7 +113,7 @@ function InquiryModal({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('https://formspree.io/f/xdayrral', { method: 'POST', body: new FormData(e.currentTarget as HTMLFormElement), headers: { Accept: 'application/json' } });
+      const res = await fetch('/forms.php', { method: 'POST', body: new FormData(e.currentTarget as HTMLFormElement), headers: { Accept: 'application/json' } });
       if (res.ok) setDone(true);
     } catch {}
     setLoading(false);
@@ -133,6 +135,7 @@ function InquiryModal({ onClose }: { onClose: () => void }) {
               <p style={{ fontSize: 13, color: 'rgba(7,3,3,0.55)' }}>Christie's Homestay — Accra, Ghana</p>
             </div>
             <form onSubmit={handleSubmit} style={{ padding: '24px 32px 32px' }}>
+              <input type="hidden" name="_form" value="homestay" />
               <input type="hidden" name="property" value="Christie's Homestay" />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 14 }}>
                 <div><label style={labelStyle}>Check-in Date</label><input type="date" name="checkin" value={checkin} onChange={(e) => setCheckin(e.target.value)} required min={new Date().toISOString().split('T')[0]} style={inputStyle} /></div>
@@ -197,7 +200,7 @@ export default function ChristiesHomestayPage() {
 
       {/* Hero */}
       <section style={{ position: 'relative', height: '70vh', minHeight: 480, overflow: 'hidden' }}>
-        <img loading="lazy" decoding="async" src={images[0].src} alt="Christie's Homestay" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image width={1600} height={900} src={clImg(images[0].src, 1400)} alt="Christie's Homestay" priority style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(7,3,3,0.3) 0%, rgba(7,3,3,0.85) 100%)' }} />
         <div className="wf-container" style={{ position: 'relative', zIndex: 2, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: 48 }}>
           <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: 12 }}>Premium Short-Stay Rentals · Accra, Ghana</span>
@@ -240,7 +243,7 @@ export default function ChristiesHomestayPage() {
               </div>
             </div>
             <div style={{ borderRadius: 8, overflow: 'hidden' }}>
-              <img loading="lazy" decoding="async" src={images[1].src} alt="Christie's Homestay bedroom" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <Image width={1200} height={800} src={images[1].src} alt="Christie's Homestay bedroom" style={{ width: '100%', height: 'auto', display: 'block' }} />
             </div>
           </div>
         </div>
@@ -303,7 +306,7 @@ export default function ChristiesHomestayPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
             {images.map((img, i) => (
               <div key={i} onClick={() => setLbIndex(i)} style={{ borderRadius: 8, overflow: 'hidden', cursor: 'pointer', aspectRatio: '4/3', position: 'relative' }}>
-                <img loading="lazy" decoding="async" src={img.src} alt={img.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.3s' }} onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.05)'; }} onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; }} />
+                <Image width={1200} height={900} src={img.src} alt={img.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.3s' }} onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.05)'; }} onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; }} />
               </div>
             ))}
           </div>

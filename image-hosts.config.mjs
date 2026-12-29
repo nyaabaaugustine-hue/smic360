@@ -27,4 +27,24 @@ export const imageHosts = [
         protocol: 'https',
         hostname: 'upload.wikimedia.org',
     },
+    {
+        protocol: 'https',
+        hostname: 'ashfoam.com',
+    },
+    {
+        protocol: 'https',
+        hostname: 'adwinsa.net',
+    },
+    {
+        protocol: 'https',
+        hostname: 'wearclatural.com',
+    },
+    {
+        protocol: 'https',
+        hostname: 'www.ecg.com.gh',
+    },
+    {
+        protocol: 'https',
+        hostname: 'images-v2.aventure.vc',
+    },
 ];

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+/* Fonts load from a single non-blocking <link> in app/layout.tsx. */
 
 /* =============================================
    DESIGN TOKENS — SMIC360 PREMIUM PALETTE
@@ -3971,6 +3971,28 @@ body { overflow-x: hidden; }
   font-family: 'Inter', sans-serif;
   background: #fdfaf8;
   color: #070303;
+}
+
+/* Shared dark hero for Wayforth pages. Pages can override with local styles. */
+.wf-hero {
+  background: #070303;
+  color: #e2dccf;
+  padding: 4rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.wf-hero h1,
+.wf-hero h2,
+.wf-hero h3 {
+  color: #e2dccf;
+}
+.wf-hero p {
+  color: rgba(226, 220, 207, 0.72);
+}
+@media (max-width: 768px) {
+  .wf-hero {
+    padding: 3rem 0 3.5rem;
+  }
 }
 .wf-page h1, .wf-page h2, .wf-page h3, .wf-page h4 {
   font-family: 'Lora', serif;

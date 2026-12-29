@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { createPortal } from 'react-dom';
 
 interface Message {
@@ -154,10 +155,11 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
     setWaStep('submitting');
     sessionStorage.setItem('smic_wa_phone', cleaned);
     try {
-      await fetch('https://formspree.io/f/xdayrral', {
+      await fetch('/forms.php', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          _form: 'whatsapp_lead',
           _subject: 'WhatsApp Lead',
           name: name || 'Not provided',
           phone: cleaned,
@@ -559,10 +561,12 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
             >
               <span className="s360-tip">Chat with Abena 🤖</span>
               {unread > 0 && !chatOpen && <span className="s360-badge">{unread}</span>}
-              <img
+              <Image
                 className="s360-fab-img"
                 src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
                 alt="Abena — SMIC360 AI Receptionist"
+                width={56}
+                height={56}
               />
             </button>
           </div>
@@ -582,9 +586,11 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
         >
           <div className="cp-head">
             <div className="cp-avatar">
-              <img
+              <Image
                 src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
                 alt="Abena AI"
+                width={44}
+                height={44}
               />
             </div>
             <div className="cp-info">

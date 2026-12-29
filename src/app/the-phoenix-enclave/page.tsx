@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import { createPortal } from 'react-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -75,7 +77,7 @@ function Lightbox({ images, index, onClose, onPrev, onNext, onJump }: { images: 
       <button onClick={onClose} type="button" style={{ position: 'fixed', top: 16, right: 16, width: 40, height: 40, borderRadius: '50%', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, fontSize: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 3 }}>✕</button>
       <button onClick={(e) => { e.stopPropagation(); onPrev(); }} type="button" style={{ position: 'fixed', top: '50%', left: 16, transform: 'translateY(-50%)', width: 44, height: 44, borderRadius: '50%', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 3 }}>‹</button>
       <button onClick={(e) => { e.stopPropagation(); onNext(); }} type="button" style={{ position: 'fixed', top: '50%', right: 16, transform: 'translateY(-50%)', width: 44, height: 44, borderRadius: '50%', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 3 }}>›</button>
-      <img loading="lazy" decoding="async" src={images[index].src} alt={images[index].caption} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '80vh', objectFit: 'contain', borderRadius: 8, boxShadow: '0 32px 80px rgba(0,0,0,0.6)' }} />
+      <Image width={1200} height={800} src={images[index].src} alt={images[index].caption} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '80vh', objectFit: 'contain', borderRadius: 8, boxShadow: '0 32px 80px rgba(0,0,0,0.6)' }} />
       <div style={{ position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', background: 'rgba(226,220,207,0.1)', backdropFilter: 'blur(8px)', border: '1px solid rgba(226,220,207,0.15)', color: WF.cream, padding: '6px 18px', borderRadius: 20, fontSize: 13, fontWeight: 600 }}>{index + 1} / {images.length}</div>
       <div style={{ position: 'fixed', bottom: 60, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 7, maxWidth: '90vw', overflowX: 'auto' }}>
         {images.map((img, i) => (
@@ -110,7 +112,7 @@ export default function PhoenixEnclavePage() {
 
       {/* Hero */}
       <section style={{ position: 'relative', height: '70vh', minHeight: 480, overflow: 'hidden' }}>
-        <img loading="lazy" decoding="async" src={galleryImages[1].src} alt="Phoenix Enclave" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        <Image width={1600} height={900} src={clImg(galleryImages[1].src, 1400)} alt="Phoenix Enclave" priority style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(7,3,3,0.3) 0%, rgba(7,3,3,0.85) 100%)' }} />
         <div className="wf-container" style={{ position: 'relative', zIndex: 2, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: 48 }}>
           <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: 12 }}>Flagship Real Estate Development</span>
@@ -145,7 +147,7 @@ export default function PhoenixEnclavePage() {
               </div>
             </div>
             <div style={{ borderRadius: 8, overflow: 'hidden' }}>
-              <img loading="lazy" decoding="async" src={galleryImages[0].src} alt="Phoenix Enclave" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <Image width={1200} height={800} src={galleryImages[0].src} alt="Phoenix Enclave" style={{ width: '100%', height: 'auto', display: 'block' }} />
             </div>
           </div>
         </div>
@@ -212,7 +214,7 @@ export default function PhoenixEnclavePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
             {filtered.map((img, i) => (
               <div key={i} onClick={() => setLbIndex(galleryImages.indexOf(img))} style={{ borderRadius: 8, overflow: 'hidden', cursor: 'pointer', aspectRatio: '4/3', position: 'relative' }}>
-                <img loading="lazy" decoding="async" src={img.src} alt={img.caption} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.3s' }} onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.05)'; }} onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; }} />
+                <Image width={1200} height={900} src={img.src} alt={img.caption} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.3s' }} onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.05)'; }} onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)'; }} />
                 {img.featured && <span style={{ position: 'absolute', top: 8, right: 8, background: WF.green, color: WF.black, fontSize: 9, fontWeight: 800, padding: '3px 8px', borderRadius: 12, textTransform: 'uppercase', letterSpacing: 1 }}>Featured</span>}
               </div>
             ))}

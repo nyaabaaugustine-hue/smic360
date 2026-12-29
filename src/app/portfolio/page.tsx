@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -302,9 +304,11 @@ export default function PortfolioPage() {
                 }}
               >
                 <div style={{ position: 'relative', height: 200, overflow: 'hidden', flexShrink: 0 }} onMouseEnter={(e) => { const img = (e.currentTarget as HTMLDivElement).querySelector('img'); if (img) (img as HTMLImageElement).style.transform = 'scale(1.08)'; }} onMouseLeave={(e) => { const img = (e.currentTarget as HTMLDivElement).querySelector('img'); if (img) (img as HTMLImageElement).style.transform = 'none'; }}>
-                  <img
-                    src={p.img}
+                  <Image
+                    src={clImg(p.img, 800)}
                     alt={p.alt}
+                    width={1200}
+                    height={400}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.55s ease', display: 'block' }}
                   />
                   <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,3,3,0.6) 0%, transparent 55%)' }} />
@@ -437,7 +441,7 @@ export default function PortfolioPage() {
         >
           <div style={{ maxWidth: 720, margin: '0 auto', background: WF.paper, borderRadius: 8, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.4)' }}>
             <div style={{ position: 'relative', height: 260, overflow: 'hidden' }}>
-              <img loading="lazy" decoding="async" src={modal.img} alt={modal.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image width={1200} height={520} src={clImg(modal.img, 1200)} alt={modal.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <button
                 onClick={() => setModal(null)}
                 style={{ position: 'absolute', top: 16, right: 16, width: 36, height: 36, borderRadius: '50%', background: 'rgba(7,3,3,0.6)', color: WF.cream, border: 'none', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
@@ -471,7 +475,7 @@ export default function PortfolioPage() {
               {modal.galleryImages && modal.galleryImages.length > 0 && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginTop: 20 }}>
                   {modal.galleryImages.map((src, i) => (
-                    <img loading="lazy" decoding="async" key={i} src={src} alt={`${modal.title} ${i + 1}`} style={{ width: '100%', borderRadius: 8, objectFit: 'cover', height: 160, display: 'block' }} />
+                    <Image width={600} height={160} key={i} src={clImg(src, 600)} alt={`${modal.title} ${i + 1}`} style={{ width: '100%', borderRadius: 8, objectFit: 'cover', height: 160, display: 'block' }} />
                   ))}
                 </div>
               )}
