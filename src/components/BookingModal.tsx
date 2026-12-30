@@ -543,7 +543,9 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                     'Submit Request →'
                   )}
                 </button>
-                <p className="bm-secure">🔒 Your details are secure and will never be shared.</p>
+                <p className="bm-secure">
+                  🔒 We use your details only to process this request. See our <a href="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>.
+                </p>
               </form>
             </div>
           </>

@@ -130,7 +130,7 @@ function InquiryModal({ onClose }: { onClose: () => void }) {
         {!done ? (
           <>
             <div style={{ padding: '28px 32px 20px', borderBottom: '1px solid rgba(226,220,207,0.15)' }}>
-              <button type="button" onClick={onClose} style={{ position: 'absolute', top: 16, right: 16, width: 32, height: 32, borderRadius: '50%', background: 'rgba(7,3,3,0.06)', border: 'none', color: WF.black, fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+              <button type="button" onClick={onClose} aria-label="Close booking form" style={{ position: 'absolute', top: 16, right: 16, width: 32, height: 32, borderRadius: '50%', background: 'rgba(7,3,3,0.06)', border: 'none', color: WF.black, fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
               <h2 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 600, color: WF.black, marginBottom: 4 }}>Book Your Stay</h2>
               <p style={{ fontSize: 13, color: 'rgba(7,3,3,0.55)' }}>Christie's Homestay — Accra, Ghana</p>
             </div>
@@ -151,6 +151,9 @@ function InquiryModal({ onClose }: { onClose: () => void }) {
               <button type="submit" disabled={loading} style={{ width: '100%', padding: '13px 24px', background: WF.black, color: WF.cream, border: 'none', borderRadius: 4, fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1 }}>
                 {loading ? 'Sending…' : 'Send Inquiry →'}
               </button>
+              <p style={{ fontSize: 12, color: 'rgba(7,3,3,0.6)', lineHeight: 1.6, marginTop: 12 }}>
+                We use these details only to respond to your stay enquiry. See our <a href="/privacy" style={{ color: WF.black, textDecoration: 'underline' }}>Privacy Policy</a>.
+              </p>
             </form>
           </>
         ) : (
@@ -185,6 +188,7 @@ export default function ChristiesHomestayPage() {
   const [bookOpen, setBookOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [lbIndex, setLbIndex] = useState<number | null>(null);
+  const [showMap, setShowMap] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
@@ -350,8 +354,27 @@ export default function ChristiesHomestayPage() {
                 <a href="https://maps.google.com/?q=Spintex+Road+Accra+Ghana" style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: 'transparent', color: WF.black, border: `1px solid ${WF.black}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>Get Directions</a>
               </div>
             </div>
-            <div style={{ background: WF.paper, borderRadius: 8, height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(7,3,3,0.08)' }}>
-              <span style={{ color: 'rgba(7,3,3,0.35)', fontSize: 14 }}>Map placeholder</span>
+            <div style={{ position: 'relative', width: '100%', minHeight: 320, borderRadius: 8, overflow: 'hidden', background: WF.paper, border: '1px solid rgba(7,3,3,0.08)' }}>
+              {showMap ? (
+                <iframe
+                  title="Map of Christie's Homestay, Spintex Road, Accra"
+                  src="https://www.google.com/maps?q=Christie%27s+Homestay+Spintex+Road+Accra+Ghana&output=embed"
+                  width="100%"
+                  height="320"
+                  style={{ border: 0, display: 'block', width: '100%', height: 320 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowMap(true)}
+                  style={{ width: '100%', height: 320, border: 0, cursor: 'pointer', background: WF.paper, color: WF.black, fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px' }}
+                >
+                  Load Google Map
+                </button>
+              )}
             </div>
           </div>
         </div>

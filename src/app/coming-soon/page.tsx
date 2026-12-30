@@ -243,6 +243,7 @@ export default function ComingSoonPage() {
                 type="email"
                 name="email"
                 className="cs-input"
+                aria-label="Email address for launch notification"
                 placeholder="Get notified when we launch"
                 required
                 autoComplete="email"
@@ -252,7 +253,9 @@ export default function ComingSoonPage() {
                 Notify Me
               </button>
             </form>
-            <p className="cs-note">No spam. Only one launch email.</p>
+            <p className="cs-note">
+              No spam. Only one launch email. We use your email only for this notice. See our <Link href="/privacy" style={{ textDecoration: 'underline' }}>Privacy Policy</Link>.
+            </p>
 
             <div className="cs-links">
               <Link href="/" className="cs-link">

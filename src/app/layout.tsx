@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import '../styles/index.css';
 import '../styles/tailwind.css';
-import Script from 'next/script';
 import CookieBanner from '@/components/CookieBanner';
 import LoaderWrapper from '@/components/LoaderWrapper';
 import AnalyticsEvents from '@/components/AnalyticsEvents';
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'SMIC360 — Building Foundations. Branding Futures.',
-    description: "Ghana's leading partner for Strategic Marketing, Real Estate, and Procurement.",
+    description: 'Ghana-based partner for Strategic Marketing, Real Estate, and Procurement.',
     url: 'https://www.smic360.com',
     siteName: 'SMIC360 Limited',
     images: [
@@ -70,7 +69,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'SMIC360 — Building Foundations. Branding Futures.',
-    description: "Ghana's leading partner for Strategic Marketing, Real Estate, and Procurement.",
+    description: 'Ghana-based partner for Strategic Marketing, Real Estate, and Procurement.',
     images: ['https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg'],
   },
 };
@@ -82,7 +81,7 @@ const jsonLd = {
   url: 'https://www.smic360.com',
   logo: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
   description:
-    'A world-class multi-sector company delivering Strategic Marketing, Real Estate, and Procurement solutions globally.',
+    'A multi-sector company delivering Strategic Marketing, Real Estate, and Procurement solutions.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '1st Floor, Verostina House, Opp. DSTV Office, Community 18, Off Spintex Road',
@@ -164,17 +163,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             }
           })();
         `}} />
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="afterInteractive" />
-            <Script id="ga4" strategy="afterInteractive">{`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-            `}</Script>
-          </>
-        )}
       </body>
     </html>
   );

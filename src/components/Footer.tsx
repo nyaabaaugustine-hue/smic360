@@ -68,7 +68,7 @@ export default function Footer({ onBookClick }: FooterProps) {
                 Ready to grow your business?
               </h3>
               <p style={{ color: 'rgba(226,220,207,0.55)', fontSize: '0.95rem' }}>
-                Partner with Ghana&apos;s most complete business solutions company.
+                Partner with SMIC360 for marketing, real estate and procurement.
               </p>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -103,13 +103,12 @@ export default function Footer({ onBookClick }: FooterProps) {
               <p style={{ marginTop: '1rem', color: 'rgba(226,220,207,0.6)', fontSize: '0.9rem', lineHeight: 1.7 }}>
                 Building Foundations. Branding Futures. Connecting Markets.
                 <br /><br />
-                Ghana&apos;s most complete business solutions partner — Marketing, Real Estate &amp; Procurement under one roof.
+                Integrated business solutions across Marketing, Real Estate &amp; Procurement.
               </p>
               <div style={{ display: 'flex', gap: '0.6rem', marginTop: '1.25rem' }}>
                 {[
                   { href: 'https://web.facebook.com/smic360limited', label: 'Facebook', icon: 'fb' },
                   { href: 'https://www.instagram.com/explore/locations/1015916517/smic360-limited/', label: 'Instagram', icon: 'ig' },
-                  { href: 'https://web.facebook.com/smic360limited', label: 'LinkedIn', icon: 'in' },
                   { href: 'https://wa.me/233203361155', label: 'WhatsApp', icon: 'wa' },
                 ].map((s) => (
                   <a key={s.icon} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="social-btn">
@@ -147,6 +146,7 @@ export default function Footer({ onBookClick }: FooterProps) {
               <h4>Quick Links</h4>
               <ul>
                 <li><Link href="/privacy">Privacy Policy</Link></li>
+                <li><Link href="/cookies">Cookie Policy</Link></li>
                 <li><Link href="/terms">Terms of Service</Link></li>
                 <li><Link href="/faq">FAQ</Link></li>
                 <li><Link href="/the-phoenix-enclave">The Phoenix Enclave</Link></li>
@@ -183,7 +183,7 @@ export default function Footer({ onBookClick }: FooterProps) {
               </p>
               {!done ? (
                 <form className="newsletter-form" onSubmit={handleNewsletter}>
-                  <input type="email" name="email" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  <input type="email" name="email" aria-label="Email address for newsletter" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
                   <button type="submit" className="wf-btn wf-btn-primary" disabled={loading}>
                     {loading ? '…' : 'Join →'}
                   </button>
@@ -191,6 +191,9 @@ export default function Footer({ onBookClick }: FooterProps) {
               ) : (
                 <p style={{ color: WF.green, fontSize: '0.9rem', marginTop: '0.75rem', fontWeight: 600 }}>✔ You&apos;re subscribed!</p>
               )}
+              <p style={{ color: 'rgba(226,220,207,0.6)', fontSize: '0.75rem', lineHeight: 1.6, marginTop: '0.6rem' }}>
+                By subscribing you agree to receive marketing emails. You can unsubscribe at any time. See our <Link href="/privacy" style={{ textDecoration: 'underline' }}>Privacy Policy</Link>.
+              </p>
               <div style={{ marginTop: '1.25rem', fontSize: '0.8rem', color: 'rgba(226,220,207,0.4)', lineHeight: 1.7 }}>
                 <div style={{ fontWeight: 600, color: 'rgba(226,220,207,0.6)', marginBottom: '0.25rem', fontSize: '0.7rem', letterSpacing: '1.5px', textTransform: 'uppercase' }}>Office</div>
                 1st Floor, Verostina House, Opp. DSTV Office,<br />
@@ -211,7 +214,15 @@ export default function Footer({ onBookClick }: FooterProps) {
           </span>
           <div style={{ display: 'flex', gap: '1.25rem' }}>
             <Link href="/privacy" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Privacy</Link>
+            <Link href="/cookies" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Cookies</Link>
             <Link href="/terms" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Terms</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('smic:open-cookie-settings'))}
+              style={{ background: 'none', border: 'none', padding: 0, color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
+            >
+              Cookie Settings
+            </button>
             <Link href="/faq" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>FAQ</Link>
             <Link href="/blog" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Blog</Link>
             <Link href="/sitemap.xml" style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>Sitemap</Link>

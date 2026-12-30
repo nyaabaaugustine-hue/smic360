@@ -3,31 +3,44 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 
-/* ── Tracking scripts we gate behind consent ──
-   Add / remove script URLs here as needed.        */
-const TRACKING_SCRIPTS: Array<{ src: string; id: string }> = [
-  // e.g. Google Analytics
-  // { id: 'ga-script', src: 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX' },
-];
+/* Analytics loads only after the visitor accepts non-essential cookies. */
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 function loadTracking() {
-  TRACKING_SCRIPTS.forEach(({ src, id }) => {
-    if (document.getElementById(id)) return;
+  if (!GA_ID) return;
+  const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+  w.dataLayer = w.dataLayer || [];
+  if (!w.gtag) {
+    w.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments);
+    };
+  }
+  if (!document.getElementById('ga-script')) {
     const s = document.createElement('script');
-    s.id = id;
-    s.src = src;
+    s.id = 'ga-script';
     s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(s);
-  });
+  }
+  w.gtag('js', new Date());
+  w.gtag('config', GA_ID);
 }
 
 function removeTracking() {
-  TRACKING_SCRIPTS.forEach(({ id }) => {
-    document.getElementById(id)?.remove();
-  });
-  // Clear common tracking cookies
+  document.getElementById('ga-script')?.remove();
+  delete (window as unknown as { gtag?: unknown }).gtag;
+  // Clear common analytics and advertising cookies
   ['_ga', '_gid', '_gat', '_fbp'].forEach((name) => {
-    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${location.hostname}`;
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${location.hostname}`;
+  });
+  document.cookie.split(';').forEach((c) => {
+    const n = c.split('=')[0].trim();
+    if (n.startsWith('_ga_')) {
+      document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+      document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${location.hostname}`;
+    }
   });
 }
 
@@ -47,6 +60,13 @@ export default function CookieBanner() {
     }
     // Restore consent on revisit
     if (consent === 'accepted') loadTracking();
+
+    const openSettings = () => {
+      setView('settings');
+      setShow(true);
+    };
+    window.addEventListener('smic:open-cookie-settings', openSettings);
+    return () => window.removeEventListener('smic:open-cookie-settings', openSettings);
   }, []);
 
   const accept = () => {
@@ -141,8 +161,8 @@ export default function CookieBanner() {
           <div className="ck-text">
             <strong>We value your privacy</strong>
             <p>
-              We use cookies to improve your experience. Tracking cookies only load with your
-              consent. <Link href="/privacy">Privacy Policy</Link>.
+              We use essential storage to run this site. Analytics cookies load only with your
+              consent. <Link href="/cookies">Cookie Policy</Link> · <Link href="/privacy">Privacy Policy</Link>.
             </p>
           </div>
           <div className="ck-btns">

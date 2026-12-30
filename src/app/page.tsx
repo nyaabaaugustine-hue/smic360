@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -295,15 +295,23 @@ function ImageSlider() {
     'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865848/WhatsApp_Image_2026-05-03_at_7.34.42_PM_wmgzu5.jpg',
   ];
   const [idx, setIdx] = useState(0);
+  const [prevIdx, setPrevIdx] = useState<number | null>(null);
+  const lastIdxRef = useRef(0);
   useEffect(() => {
     const t = setInterval(() => setIdx((i) => (i + 1) % images.length), 4000);
     return () => clearInterval(t);
   }, [images.length]);
+  useEffect(() => {
+    if (lastIdxRef.current !== idx) {
+      setPrevIdx(lastIdxRef.current);
+      lastIdxRef.current = idx;
+    }
+  }, [idx]);
   return (
     <div style={{ position: 'relative', width: '100%', aspectRatio: '4/5', overflow: 'hidden', borderRadius: 4, background: WF.dark }}>
       {images.map((src, i) => {
         const nextIdx = (idx + 1) % images.length;
-        if (i !== idx && i !== nextIdx) return null;
+        if (i !== idx && i !== nextIdx && i !== prevIdx) return null;
         return (
           <Image
             key={src}
@@ -311,7 +319,7 @@ function ImageSlider() {
             alt="SMIC360 project"
             fill
             sizes="(max-width: 900px) 100vw, 40vw"
-            priority={i === 0}
+            priority={i === 0 && idx === 0}
             style={{
               objectFit: 'cover',
               opacity: i === idx ? 1 : 0,
@@ -443,6 +451,51 @@ export default function HomePage() {
     },
   ];
 
+  const caseStudies = [
+    {
+      title: 'Sigma Air Conditioners',
+      sub: 'Brand Launch & Market Expansion',
+      href: '/portfolio',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064099/impex_iq2pho.jpg',
+      large: true,
+    },
+    {
+      title: 'The Phoenix Enclave — Phase 1',
+      sub: '24 Homes · Greater Accra',
+      href: '/portfolio',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777872542/thisone-logo_x1cl2c.png',
+      large: false,
+    },
+    {
+      title: 'Haiflow S.A.L',
+      sub: 'Luxury Sanitary Ware Launch',
+      href: '/portfolio',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778066996/ukku_ysry0p.jpg',
+      large: false,
+    },
+    {
+      title: 'Cummins Ghana',
+      sub: 'Market Entry & Brand Establishment',
+      href: '/portfolio',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778067563/download_1_du3rfn.jpg',
+      large: true,
+    },
+    {
+      title: 'Office Furniture & IT Supply',
+      sub: 'Office Fit-out · Saved 12%',
+      href: '/portfolio',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
+      large: false,
+    },
+    {
+      title: 'Fox Cooling',
+      sub: 'From HVAC to Full MEP Solutions',
+      href: '/portfolio',
+      img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064863/ju6_p08ldl.jpg',
+      large: false,
+    },
+  ];
+
   return (
     <>
       <style>{`
@@ -450,8 +503,8 @@ export default function HomePage() {
         .wf-btn { font-family:'IBM Plex Mono',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.4px; }
         .wf-section { padding: 6rem 0; }
         @media (max-width:768px){ .wf-container{padding:0 1.25rem;} .wf-section{padding:4rem 0;} }
-        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:7rem 0 5rem; position:relative; overflow:hidden; }
-        @media (max-width:768px){ .wf-hero { padding-top:4.5rem; } }
+        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:8.5rem 0 5rem; position:relative; overflow:hidden; }
+        @media (max-width:768px){ .wf-hero { padding-top:7rem; } }
         .wf-hero-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem; align-items:center; }
         @media (max-width:900px){ .wf-hero-grid{grid-template-columns:1fr;} }
         .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
@@ -512,6 +565,34 @@ export default function HomePage() {
         .wf-cta { background:${WF.black}; color:${WF.cream}; padding:6rem 0; text-align:center; }
         .wf-cta h2 { font-size:clamp(2rem,4vw,3.25rem); color:${WF.cream}; margin-bottom:1rem; }
         .wf-cta p { color:rgba(226,220,207,0.65); max-width:36rem; margin:0 auto 2rem; line-height:1.7; }
+
+        /* Case study grid with premium animations */
+        .cs-section { width:100%; padding:30px 0; background:${WF.white}; font-family:Arial, sans-serif; }
+        .cs-container { max-width:1200px; margin:auto; padding:0 30px; }
+        .cs-title { font-size:20px; font-weight:600; color:#171717; margin:0 0 16px; }
+        .cs-grid { display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 150px); gap:12px; }
+        .cs-card { position:relative; display:block; overflow:hidden; border-radius:16px; background:#eee; isolation:isolate; box-shadow:0 2px 10px rgba(0,0,0,0.06); transition:transform 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.6s cubic-bezier(0.22,1,0.36,1); opacity:0; transform:translateY(24px) scale(0.97); animation:csCardRise 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+        .cs-card:nth-child(1) { animation-delay:0.05s; }
+        .cs-card:nth-child(2) { animation-delay:0.15s; }
+        .cs-card:nth-child(3) { animation-delay:0.25s; }
+        .cs-card:nth-child(4) { animation-delay:0.35s; }
+        .cs-card:nth-child(5) { animation-delay:0.45s; }
+        .cs-card:nth-child(6) { animation-delay:0.55s; }
+        @keyframes csCardRise { to { opacity:1; transform:translateY(0) scale(1); } }
+        .cs-card.large { grid-row:span 2; }
+        .cs-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.18); }
+        .cs-card:focus-visible { outline:2px solid #171717; outline-offset:3px; }
+        .cs-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s cubic-bezier(0.22,1,0.36,1), filter 0.8s ease; }
+        .cs-card:hover img { transform:scale(1.1); filter:saturate(1.1); }
+        .cs-card::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.05) 55%, transparent); opacity:0.85; transition:opacity 0.6s ease; pointer-events:none; z-index:1; }
+        .cs-card:hover::after { opacity:1; }
+        .cs-card::before { content:""; position:absolute; top:0; left:-150%; width:60%; height:100%; z-index:1; background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%); transform:skewX(-18deg); transition:left 0.9s cubic-bezier(0.22,1,0.36,1); pointer-events:none; }
+        .cs-card:hover::before { left:160%; }
+        .cs-card span { position:absolute; z-index:2; bottom:12px; left:12px; padding:6px 14px; border-radius:30px; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:#111; font-size:12px; font-weight:500; transition:transform 0.5s cubic-bezier(0.22,1,0.36,1), background 0.4s ease, box-shadow 0.4s ease; }
+        .cs-card:hover span { transform:translateY(-4px); background:rgba(255,255,255,1); box-shadow:0 8px 20px rgba(0,0,0,0.18); }
+        @media (max-width:768px){ .cs-container{padding:0 18px;} .cs-grid{grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(3, 145px); gap:10px;} }
+        @media (max-width:420px){ .cs-grid{grid-template-rows:repeat(3, 120px); gap:8px;} .cs-card{border-radius:12px;} .cs-card span{bottom:8px; left:8px; font-size:11px; padding:5px 10px;} }
+        @media (prefers-reduced-motion: reduce){ .cs-card, .cs-card img, .cs-card::before, .cs-card span { animation:none !important; transition:none !important; } .cs-card { opacity:1; transform:none; } }
       `}</style>
 
       <div className="wf-page">
@@ -576,21 +657,21 @@ export default function HomePage() {
                 {Array.from({ length: 2 }).map((_, dup) => (
                   <div key={dup} style={{ display: 'flex', alignItems: 'center', gap: '4rem', flexShrink: 0 }}>
                     {[
-                      { name: 'GCB Bank', src: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/GCB_Bank.jpg' },
-                      { name: 'MTN Ghana', src: 'https://upload.wikimedia.org/wikipedia/commons/4/40/MTN_Logo.png' },
-                      { name: 'Cocobod', src: 'https://upload.wikimedia.org/wikipedia/en/6/6d/Ghana_Cocoa_Board_%28Cocobod%29_logo.jpg' },
-                      { name: 'GNPC', src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Ghana_National_Petroleum_Corporation_%28GNPC%29_logo.JPG' },
+                      { name: 'GCB Bank', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/GCB_Bank.jpg/330px-GCB_Bank.jpg' },
+                      { name: 'MTN Ghana', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/MTN_Logo.png/330px-MTN_Logo.png' },
+                      { name: 'Cocobod', src: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Ghana_Cocoa_Board_%28Cocobod%29_logo.jpg/330px-Ghana_Cocoa_Board_%28Cocobod%29_logo.jpg' },
+                      { name: 'GNPC', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Ghana_National_Petroleum_Corporation_%28GNPC%29_logo.JPG/330px-Ghana_National_Petroleum_Corporation_%28GNPC%29_logo.JPG' },
                       { name: 'Stanbic Bank', src: 'https://images-v2.aventure.vc/logos/1h3/1h3hFEiaT8c9e7aef3ou8.png' },
                       { name: 'ECG', src: 'https://www.ecg.com.gh/images/ECG_Logo_Official.jpg' },
                       { name: 'Ashfoam', src: 'https://ashfoam.com/wp-content/uploads/2021/10/cropped-3Artboard-1@0.75x-8.png' },
                       { name: 'CAF', src: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Caf_llogo.svg' },
                       { name: 'Adwinsa Publications', src: 'https://adwinsa.net/wp-content/uploads/2022/02/logo.jpg' },
-                      { name: 'Claturally Natural Hair', src: 'https://wearclatural.com/cdn/shop/files/Clatural__Logo._Ghana.png' },
+                      { name: 'Claturally Natural Hair', src: 'https://wearclatural.com/cdn/shop/files/Clatural__Logo._Ghana.png?width=160' },
                       { name: 'Montessori Training Center', src: null },
                     ].map((p) => (
                       <div key={p.name + dup} className="partner-item" title={p.name}>
                         {p.src ? (
-                          <Image src={p.src} alt={p.name} width={120} height={36} className={p.name === 'MTN Ghana' ? 'mtn-logo' : undefined} style={p.name === 'MTN Ghana' ? { filter: 'none', opacity: 0.9 } : undefined} />
+                          <Image src={p.src} alt={p.name} width={120} height={36} className={p.name === 'MTN Ghana' ? 'mtn-logo' : undefined} style={p.name === 'MTN Ghana' ? { width: 'auto', height: 36, filter: 'none', opacity: 0.9 } : { width: 'auto', height: 36 }} />
                         ) : (
                           <span>{p.name}</span>
                         )}
@@ -725,6 +806,26 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Case study grid */}
+        <section className="cs-section" aria-labelledby="case-studies-title">
+          <div className="cs-container">
+            <h2 id="case-studies-title" className="cs-title">Explore Our Work</h2>
+            <div className="cs-grid">
+              {caseStudies.map((c) => (
+                <Link
+                  key={c.title}
+                  href={c.href}
+                  className={`cs-card${c.large ? ' large' : ''}`}
+                  aria-label={`${c.title} — ${c.sub}`}
+                >
+                  <Image src={clImg(c.img, 900)} alt={c.title} width={900} height={600} sizes="(max-width: 768px) 50vw, 25vw" />
+                  <span>{c.title}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

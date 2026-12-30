@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/faq',
     '/privacy',
+    '/cookies',
     '/terms',
     '/sdgs',
     '/christies-homestay',

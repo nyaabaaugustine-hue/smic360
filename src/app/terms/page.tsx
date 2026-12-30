@@ -19,7 +19,9 @@ const sections = [
   { title: '7. Confidentiality', body: `Both parties agree to treat all proprietary business information shared during an engagement as confidential and not to disclose it to third parties without prior written consent, except as required by law.` },
   { title: '8. Termination', body: `Either party may terminate a service agreement by giving 14 days written notice. In such cases, the client is liable for all work completed up to the termination date. SMIC360 may terminate immediately in cases of material breach or non-payment.` },
   { title: '9. Governing Law', body: `These Terms of Service are governed by the laws of the Republic of Ghana. Any disputes arising from these terms or our services shall be subject to the exclusive jurisdiction of the courts of Ghana.` },
-  { title: '10. Changes to These Terms', body: `We reserve the right to modify these Terms at any time. Updated terms will be posted on this page with a new effective date. Continued use of our services following any changes constitutes your acceptance of the new terms.` },
+  { title: '10. Refund and Cancellation', body: `Deposits, cancellation, and refund terms for paid services are set out in the applicable proposal or Service Agreement. Where a proposal or Service Agreement does not state these terms, cancellation and refund requests are handled in line with applicable Ghanaian consumer protection law. Nothing in these Terms limits rights you have under mandatory law.` },
+  { title: '11. Changes to These Terms', body: `We reserve the right to modify these Terms at any time. Updated terms will be posted on this page with a new effective date. Continued use of our services following any changes constitutes your acceptance of the new terms.` },
+  { title: '12. Contact', body: `Questions about these Terms can be sent to info@smic360.com or to SMIC360 Limited, 1st Floor, Verostina House, Opp. DSTV Office, Comm. 18, Off Spintex Road, Accra.` },
 ];
 
 export default function TermsPage() {
@@ -55,7 +57,7 @@ export default function TermsPage() {
           <div className="wf-container">
             <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>Legal</span>
             <h1>Terms of <em style={{ fontStyle: 'italic', color: WF.cream }}>Service</em></h1>
-            <p>Effective Date: January 1, 2025 &nbsp;|&nbsp; Last Updated: April 2025</p>
+            <p>Effective Date: January 1, 2025 &nbsp;|&nbsp; Last Updated: December 2026</p>
           </div>
         </section>
 

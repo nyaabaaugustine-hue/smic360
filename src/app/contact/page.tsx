@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -22,6 +23,7 @@ export default function ContactPage() {
   const [bookOpen, setBookOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showMap, setShowMap] = useState(false);
 
   const openBook = () => setBookOpen(true);
 
@@ -65,7 +67,7 @@ export default function ContactPage() {
         .wf-btn { font-family:'IBM Plex Mono',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.4px; }
         .wf-section { padding: 6rem 0; }
         @media (max-width:768px){ .wf-container{padding:0 1.25rem;} .wf-section{padding:4rem 0;} }
-        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:3.5rem 0 4.5rem; position:relative; overflow:hidden; }
+        .wf-hero { background:${WF.black}; color:${WF.cream}; padding:4rem 0 5rem; position:relative; overflow:hidden; }
         .wf-hero h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.08; color:${WF.cream}; max-width:44rem; }
         .wf-hero p { color:rgba(226,220,207,0.72); font-size:1.0625rem; line-height:1.7; max-width:34rem; margin:1.25rem 0 0; }
         .wf-btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:${WF.cream}; color:${WF.black}; text-decoration:none; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; }
@@ -220,6 +222,9 @@ export default function ContactPage() {
                       <button type="submit" className="wf-btn wf-btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '14px' }} disabled={loading}>
                         {loading ? 'Sending...' : 'Send Message →'}
                       </button>
+                      <p style={{ fontSize: '12px', color: '#6b6b6b', lineHeight: 1.6, marginTop: '12px' }}>
+                        We use these details only to respond to your enquiry. See our <Link href="/privacy" style={{ color: '#070303', textDecoration: 'underline' }}>Privacy Policy</Link>. Please do not send sensitive information.
+                      </p>
                     </form>
                   </>
                 ) : (
@@ -251,17 +256,28 @@ export default function ContactPage() {
                 Come meet our team and explore how SMIC360 can support your business.
               </p>
             </div>
-            <div style={{ borderRadius: 8, overflow: 'hidden', height: 400, border: '1px solid rgba(7,3,3,0.08)', boxShadow: '0 8px 24px rgba(7,3,3,0.06)' }}>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d63528.36050131504!2d-0.076514!3d5.637253!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf8402e54ac0bd%3A0x37c47d7434f4203c!2sSMIC360%20LIMITED!5e0!3m2!1sen!2sus!4v1777199771968!5m2!1sen!2sus"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="SMIC360 Location"
-              />
+            <div style={{ borderRadius: 8, overflow: 'hidden', height: 400, border: '1px solid rgba(7,3,3,0.08)', boxShadow: '0 8px 24px rgba(7,3,3,0.06)', position: 'relative', background: WF.white }}>
+              {showMap ? (
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d63528.36050131504!2d-0.076514!3d5.637253!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf8402e54ac0bd%3A0x37c47d7434f4203c!2sSMIC360%20LIMITED!5e0!3m2!1sen!2sus!4v1777199771968!5m2!1sen!2sus"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="SMIC360 Location"
+                />
+              ) : (
+                <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem', gap: '1rem' }}>
+                  <p style={{ color: '#5a5a5a', fontSize: '0.95rem', maxWidth: '26rem', lineHeight: 1.6 }}>
+                    The map is provided by Google. Load it only if you accept Google&apos;s data use.
+                  </p>
+                  <button type="button" onClick={() => setShowMap(true)} className="wf-btn wf-btn-primary" style={{ background: WF.black, color: WF.cream }}>
+                    Load Google Map
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </section>

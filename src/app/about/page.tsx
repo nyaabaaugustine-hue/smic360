@@ -213,6 +213,17 @@ export default function AboutPage() {
 
   const openBook = () => setBookOpen(true);
 
+  useEffect(() => {
+    if (window.location.hash !== '#team') return;
+    const scrollToTeam = () => document.getElementById('team')?.scrollIntoView({ behavior: 'instant' });
+    const t = setTimeout(scrollToTeam, 250);
+    window.addEventListener('load', scrollToTeam, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('load', scrollToTeam);
+    };
+  }, []);
+
   const sdgs = [
     {
       num: 'SDG 5',
@@ -262,7 +273,7 @@ export default function AboutPage() {
         .wf-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(7,3,3,0.08); }
         .wf-card h3 { font-size:1.35rem; margin-bottom:.75rem; }
         .wf-card p { color:#5a5a5a; line-height:1.7; font-size:0.95rem; }
-        .wf-team { background:${WF.paper}; }
+        .wf-team { background:${WF.paper}; scroll-margin-top: 96px; }
         .wf-team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:3rem; }
         @media (max-width:900px){ .wf-team-grid{grid-template-columns:1fr;} }
         .wf-team-card { background:${WF.white}; border:1px solid rgba(7,3,3,0.08); border-radius:4px; overflow:hidden; cursor:pointer; transition:transform .25s, box-shadow .25s; }
@@ -404,7 +415,7 @@ export default function AboutPage() {
         </section>
 
         {/* Team */}
-        <section className="wf-section wf-team">
+        <section id="team" className="wf-section wf-team">
           <div className="wf-container">
             <span className="wf-label" style={{ color: WF.green }}>The people</span>
             <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '1rem' }}>

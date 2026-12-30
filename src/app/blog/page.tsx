@@ -285,6 +285,7 @@ export default function BlogPage() {
               <input
                 type="email"
                 name="email"
+                aria-label="Email address for newsletter"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter your email address"
@@ -325,8 +326,8 @@ export default function BlogPage() {
               ✔ You&apos;re subscribed! Welcome to the SMIC360 community.
             </p>
           )}
-          <p style={{ marginTop: 12, fontSize: 12, color: 'rgba(226,220,207,0.25)' }}>
-            No spam. Unsubscribe anytime.
+          <p style={{ marginTop: 12, fontSize: 12, color: 'rgba(226,220,207,0.55)', lineHeight: 1.6 }}>
+            By subscribing you agree to receive marketing emails. Unsubscribe anytime. See our <Link href="/privacy" style={{ textDecoration: 'underline', color: 'inherit' }}>Privacy Policy</Link>.
           </p>
         </div>
       </section>

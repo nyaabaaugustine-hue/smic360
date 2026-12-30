@@ -428,6 +428,9 @@ export default function BusinessLoginPage() {
 
             {/* Card body */}
             <div className="blp-cb">
+              <p style={{ fontSize: 11.5, lineHeight: 1.6, color: 'rgba(7,3,3,0.6)', marginBottom: 12 }}>
+                We use the details you enter only to manage your account request or sign-in enquiry. See our <a href="/privacy" style={{ color: '#070303', textDecoration: 'underline' }}>Privacy Policy</a>.
+              </p>
               {/* Tabs */}
               {mode !== 'forgot' && (
                 <div className="blp-tabs">
@@ -752,7 +755,7 @@ export default function BusinessLoginPage() {
 
         {/* ── Footer ── */}
         <div className="blp-foot">
-          © 2025 SMIC360 Limited · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> ·{' '}
+          © 2026 SMIC360 Limited · <a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a> · <a href="/terms">Terms</a> ·{' '}
           <a href="mailto:info@smic360.com">info@smic360.com</a> ·{' '}
           <a href="tel:0244783099">024 478 3099</a>
         </div>

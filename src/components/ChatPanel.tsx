@@ -844,7 +844,7 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
                       Skip &amp; open WhatsApp directly →
                     </button>
                     <p className="wam-privacy">
-                      🔐 Your number is kept private and never shared with third parties.
+                      🔐 We use your number only to follow up on this enquiry. See our <a href="/privacy" style={{ textDecoration: 'underline', color: 'inherit' }}>Privacy Policy</a>.
                     </p>
                   </form>
                 )}

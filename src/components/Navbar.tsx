@@ -157,9 +157,9 @@ export default function Navbar({ onBookClick }: NavbarProps) {
         @keyframes fsPanelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
         .fs-panel-group{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:rgba(226,220,207,0.45);padding:10px 0 4px}
         .fs-panel-group:first-child{padding-top:2px}
-        .fs-panel a{display:block;font-size:.92rem;font-weight:500;color:rgba(226,220,207,0.8);padding:6px 0;text-decoration:none}
-        .fs-panel a:hover{color:var(--fs-hover)}
-        .fs-panel a span{font-size:.75rem;opacity:.5;margin-left:6px}
+        .fs-links > li.fs-panel > a{display:block;font-size:.95rem;font-weight:500;line-height:1.35;letter-spacing:0;color:rgba(226,220,207,0.82);padding:7px 0;border-bottom:none;opacity:1;transform:none;text-decoration:none}
+        .fs-links > li.fs-panel > a:hover{color:var(--fs-hover)}
+        .fs-links > li.fs-panel > a span{font-size:.75rem;opacity:.5;margin-left:6px}
         .fs .fs-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:24px auto 0;padding-top:16px;border-top:1px solid rgba(226,220,207,0.1);max-width:520px;width:100%;font-size:.78rem;font-weight:600;color:var(--fs-muted);
           opacity:0;transition:opacity .35s ease .4s}
         .fs.open .fs-meta{opacity:1}

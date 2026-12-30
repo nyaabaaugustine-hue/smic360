@@ -3973,13 +3973,19 @@ body { overflow-x: hidden; }
   color: #070303;
 }
 
-/* Shared dark hero for Wayforth pages. Pages can override with local styles. */
+/* Shared dark hero for Wayforth pages. One height for all inner pages. */
 .wf-hero {
   background: #070303;
   color: #e2dccf;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
   padding: 4rem 0 5rem;
   position: relative;
   overflow: hidden;
+}
+.wf-hero > .wf-container {
+  width: 100%;
 }
 .wf-hero h1,
 .wf-hero h2,
