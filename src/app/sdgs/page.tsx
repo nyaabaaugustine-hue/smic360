@@ -89,6 +89,17 @@ export default function SDGsPage() {
         .fade-in { animation: sdgFadeIn 0.5s ease both; }
         @keyframes sdgFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
+        /* Hero text entrance */
+        .sdg-hero-label { animation: sdgLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .sdg-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+        .sdg-line-in { display: inline-block; animation: sdgLineUp 1s cubic-bezier(0.22,1,0.36,1) both; }
+        .sdg-line:nth-child(1) .sdg-line-in { animation-delay: 0.45s; }
+        .sdg-line:nth-child(2) .sdg-line-in { animation-delay: 0.57s; }
+        .sdg-hero-fade { animation: sdgFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.78s both; }
+        @keyframes sdgLabelIn { from { opacity: 0; letter-spacing: 3.4px; transform: translateY(6px); } to { opacity: 1; letter-spacing: 1.6px; transform: none; } }
+        @keyframes sdgLineUp { from { opacity: 0; transform: translateY(115%); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes sdgFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .sdg-hero-label, .sdg-line-in, .sdg-hero-fade { animation: none !important; opacity: 1 !important; transform: none !important; } }
       `}</style>
       <ScrollReveal />
       <Navbar onBookClick={() => setBookOpen(true)} />
@@ -101,13 +112,14 @@ export default function SDGsPage() {
         <div className="wf-container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="sdg-hero-grid">
             <div>
-              <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1rem' }}>
+              <span className="wf-label sdg-hero-label" style={{ color: WF.green, display: 'block', marginBottom: '1rem' }}>
                 Sustainability &amp; Impact
               </span>
               <h1 style={{ color: WF.cream, fontSize: 'clamp(2.25rem,4.5vw,3.5rem)', lineHeight: 1.05, marginBottom: '1.25rem', maxWidth: '30rem' }}>
-                Our Commitment to <em style={{ fontStyle: 'italic', color: WF.green }}>Global Goals</em>
+                <span className="sdg-line"><span className="sdg-line-in">Our Commitment to</span></span>
+                <span className="sdg-line"><span className="sdg-line-in"><em style={{ fontStyle: 'italic', color: WF.green }}>Global Goals</em></span></span>
               </h1>
-              <p style={{ color: 'rgba(226,220,207,0.72)', fontSize: '1.0625rem', lineHeight: 1.7, maxWidth: '32rem', marginBottom: '2rem' }}>
+              <p className="sdg-hero-fade" style={{ color: 'rgba(226,220,207,0.72)', fontSize: '1.0625rem', lineHeight: 1.7, maxWidth: '32rem', marginBottom: '2rem' }}>
                 SMIC360 actively aligns its operations with the United Nations Sustainable Development
                 Goals, ensuring that our success contributes to a better world.
               </p>

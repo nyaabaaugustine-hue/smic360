@@ -258,6 +258,15 @@ export default function AboutPage() {
         .wf-hero { background:${WF.black}; color:${WF.cream}; padding:4rem 0 5rem; position:relative; overflow:hidden; }
         .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
         .wf-hero p { color:rgba(226,220,207,0.72); font-size:1.125rem; line-height:1.7; max-width:44rem; margin:1.5rem 0 2.5rem; }
+        /* Hero text entrance */
+        .abt-hero-label { animation: abtLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .abt-line { display:block; overflow:hidden; padding-bottom:0.12em; margin-bottom:-0.12em; }
+        .abt-line-in { display:inline-block; animation: abtLineUp 1s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
+        .abt-hero-fade { animation: abtFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0.66s); }
+        @keyframes abtLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
+        @keyframes abtLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
+        @keyframes abtFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .abt-hero-label, .abt-line-in, .abt-hero-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
         .wf-btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:${WF.cream}; color:${WF.black}; text-decoration:none; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; }
         .wf-btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(226,220,207,0.25); }
         .wf-btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:transparent; color:${WF.cream}; text-decoration:none; border:1px solid rgba(226,220,207,0.3); cursor:pointer; transition:background .2s, border-color .2s; }
@@ -318,18 +327,18 @@ export default function AboutPage() {
         <section className="wf-hero" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778495883/sd_akkqko.jpg', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
-            <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
+            <span className="wf-label abt-hero-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
               About Us
             </span>
             <h1>
-              Building <em style={{ fontStyle: 'italic', color: WF.cream }}>Legacies</em>
+              <span className="abt-line"><span className="abt-line-in">Building <em style={{ fontStyle: 'italic', color: WF.cream }}>Legacies</em></span></span>
             </h1>
-            <p>
+            <p className="abt-hero-fade" style={{ '--d': '0.66s' } as React.CSSProperties}>
               SMIC360 Limited — the Preferred Advertising Agency in Ghana &amp; Beyond. Our story is
               one of creativity, professionalism, and transformative impact across Ghana&apos;s
               business landscape.
             </p>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <div className="abt-hero-fade" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', '--d': '0.8s' } as React.CSSProperties}>
               <button onClick={openBook} className="wf-btn wf-btn-primary">
                 Book a free call
               </button>

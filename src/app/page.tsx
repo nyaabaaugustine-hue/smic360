@@ -509,6 +509,18 @@ export default function HomePage() {
         @media (max-width:900px){ .wf-hero-grid{grid-template-columns:1fr;} }
         .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
         .wf-hero p { color:rgba(226,220,207,0.72); font-size:1.125rem; line-height:1.7; max-width:34rem; margin:1.5rem 0 2.5rem; }
+        /* Hero text entrance */
+        .hero-anim-label { animation: heroLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .hero-line { display:block; overflow:hidden; padding-bottom:0.12em; margin-bottom:-0.12em; }
+        .hero-line-in { display:inline-block; animation: heroLineUp 1s cubic-bezier(0.22,1,0.36,1) both; }
+        .hero-line:nth-child(1) .hero-line-in { animation-delay:0.45s; }
+        .hero-line:nth-child(2) .hero-line-in { animation-delay:0.57s; }
+        .hero-line:nth-child(3) .hero-line-in { animation-delay:0.69s; }
+        .hero-fade { animation: heroFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0.8s); }
+        @keyframes heroLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
+        @keyframes heroLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
+        @keyframes heroFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .hero-anim-label, .hero-line-in, .hero-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
         .wf-btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:${WF.cream}; color:${WF.black}; text-decoration:none; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; }
         .wf-btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(226,220,207,0.25); }
         .wf-btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:transparent; color:${WF.cream}; text-decoration:none; border:1px solid rgba(226,220,207,0.3); cursor:pointer; transition:background .2s, border-color .2s; }
@@ -606,22 +618,20 @@ export default function HomePage() {
           <div className="wf-container">
             <div className="wf-hero-grid">
               <div>
-                <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
+                <span className="wf-label hero-anim-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
                   SMIC360 Limited — Accra, Ghana
                 </span>
-                                <h1>
-                  Building Foundations.
-                  <br />
-                  Branding Futures.
-                  <br />
-                  <em style={{ fontStyle: 'italic', color: WF.cream }}>Connecting Markets.</em>
+                <h1>
+                  <span className="hero-line"><span className="hero-line-in">Building Foundations.</span></span>
+                  <span className="hero-line"><span className="hero-line-in">Branding Futures.</span></span>
+                  <span className="hero-line"><span className="hero-line-in"><em style={{ fontStyle: 'italic', color: WF.cream }}>Connecting Markets.</em></span></span>
                 </h1>
-                <p>
+                <p className="hero-fade" style={{ '--d': '0.8s' } as React.CSSProperties}>
                   At SMIC360, we drive growth by aligning strategy with execution across three critical business pillars —
                   Advertising &amp; Marketing, Real Estate Development, and Procurement &amp; Supply — eliminating
                   fragmentation with seamless, results-driven experiences across the entire value chain.
                 </p>
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <div className="hero-fade" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', '--d': '0.92s' } as React.CSSProperties}>
                   <button onClick={openBook} className="wf-btn wf-btn-primary">
                     Book a free call
                   </button>
