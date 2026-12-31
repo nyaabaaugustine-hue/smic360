@@ -228,19 +228,22 @@ export default function AboutPage() {
     {
       num: 'SDG 5',
       title: 'Gender Equality',
-      color: '#E5243B',
+      color: '#EF402B',
+      img: '/images/sdgs/sdg-05.png',
       text: 'As a woman-owned and funded company, our foundation is built on the principles of gender equality. We are dedicated to ensuring equal opportunities and fair representation within our team, and we advocate for diversity and inclusion across the industries we serve. We believe that empowering all individuals is essential for sustainable growth.',
     },
     {
       num: 'SDG 8',
       title: 'Decent Work & Economic Growth',
       color: '#A21942',
+      img: '/images/sdgs/sdg-08.png',
       text: 'We contribute to economic prosperity by creating meaningful employment opportunities and fostering a positive and inclusive work environment. Through our core business — delivering efficient advertising, innovative real estate solutions, and reliable procurement services — we drive business success for our clients, thereby fueling broader economic growth.',
     },
     {
       num: 'SDG 9',
       title: 'Industry, Innovation & Infrastructure',
-      color: '#FD6925',
+      color: '#F36D25',
+      img: '/images/sdgs/sdg-09.png',
       text: 'Our work directly supports the development of sustainable industries and resilient infrastructure. We continuously innovate to improve our processes and provide cutting-edge solutions. Our real estate and procurement projects contribute to building the infrastructure that supports a thriving and modern economy.',
     },
   ];
@@ -283,8 +286,20 @@ export default function AboutPage() {
         .wf-team-body h3 { font-size:1.25rem; margin-bottom:.25rem; }
         .wf-team-role { font-family:'Geist',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:${WF.green}; margin-bottom:.75rem; }
         .wf-team-body p { color:#5a5a5a; line-height:1.6; font-size:0.9rem; }
-        .wf-sdg { background:${WF.sand}; }
-        .wf-sdg-item { background:${WF.white}; border-radius:4px; padding:2rem; border:1px solid rgba(7,3,3,0.08); }
+        .wf-sdg { background:${WF.sand}; position:relative; overflow:hidden; }
+        .wf-sdg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; align-items:stretch; }
+        @media (max-width:900px){ .wf-sdg-grid{grid-template-columns:1fr;} }
+        .wf-sdg-item { display:flex; flex-direction:column; background:${WF.white}; border-radius:16px; padding:1.75rem 1.75rem 1.5rem; border:1px solid rgba(7,3,3,0.07); box-shadow:0 2px 10px rgba(7,3,3,0.04); transition:transform .3s cubic-bezier(0.22,1,0.36,1), box-shadow .3s cubic-bezier(0.22,1,0.36,1); }
+        .wf-sdg-item:hover { transform:translateY(-6px); box-shadow:0 22px 48px rgba(7,3,3,0.12); }
+        .wf-sdg-head { display:flex; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+        .wf-sdg-icon { width:72px; height:72px; border-radius:12px; object-fit:cover; flex-shrink:0; box-shadow:0 6px 16px rgba(7,3,3,0.12); }
+        .wf-sdg-num { font-family:'Geist',sans-serif; font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; margin-bottom:.3rem; }
+        .wf-sdg-item h3 { font-family:'Lora',serif; font-size:1.3rem; font-weight:600; line-height:1.2; color:${WF.black}; }
+        .wf-sdg-item p { color:#5a5a5a; line-height:1.75; font-size:0.95rem; margin-bottom:1.35rem; }
+        .wf-sdg-link { margin-top:auto; display:inline-flex; align-items:center; gap:.4rem; width:fit-content; font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:600; color:${WF.black}; text-decoration:none; border-bottom:1px solid rgba(7,3,3,0.25); padding-bottom:2px; transition:gap .2s ease, border-color .2s ease; }
+        .wf-sdg-link:hover { gap:.7rem; border-color:${WF.black}; }
+        .wf-sdg-more { display:flex; justify-content:center; margin-top:2.25rem; }
+        @media (prefers-reduced-motion: reduce){ .wf-sdg-item, .wf-sdg-link { transition:none; } .wf-sdg-item:hover { transform:none; } }
         .wf-values { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2rem; }
         @media (max-width:768px){ .wf-values{grid-template-columns:repeat(2,1fr);} }
         .wf-value { background:${WF.white}; border:1px solid rgba(7,3,3,0.08); border-radius:4px; padding:1.25rem; text-align:center; font-family:'Lora',serif; font-weight:600; font-size:1rem; }
@@ -442,8 +457,8 @@ export default function AboutPage() {
         {/* SDGs */}
         <section className="wf-section wf-sdg">
           <div className="wf-container">
-            <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-              <span className="wf-label" style={{ color: WF.green }}>Our impact</span>
+            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+              <span className="wf-label" style={{ color: '#0b6b4c' }}>Our impact</span>
               <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem' }}>
                 Our commitment to <em style={{ fontStyle: 'italic' }}>global goals</em>
               </h2>
@@ -453,16 +468,27 @@ export default function AboutPage() {
                 Development Goals (SDGs), ensuring that our success contributes to a better world.
               </p>
             </div>
-            <div className="wf-cards">
+            <div className="wf-sdg-grid">
               {sdgs.map((s, i) => (
-                <div key={i} className="wf-sdg-item" style={{ borderTop: `4px solid ${s.color}` }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: s.color, marginBottom: 4 }}>
-                    {s.num}
+                <article key={i} className="wf-sdg-item" style={{ borderTop: `4px solid ${s.color}` }}>
+                  <div className="wf-sdg-head">
+                    <Image className="wf-sdg-icon" src={s.img} alt={`SDG ${s.num.replace('SDG ', '')} — ${s.title}`} width={160} height={160} />
+                    <div>
+                      <div className="wf-sdg-num" style={{ color: s.color }}>{s.num}</div>
+                      <h3>{s.title}</h3>
+                    </div>
                   </div>
-                  <h3 style={{ fontSize: '1.25rem', marginBottom: '.75rem' }}>{s.title}</h3>
-                  <p style={{ color: '#5a5a5a', lineHeight: 1.7, fontSize: '0.95rem' }}>{s.text}</p>
-                </div>
+                  <p>{s.text}</p>
+                  <Link href="/sdgs" className="wf-sdg-link">
+                    How we deliver <span aria-hidden="true">→</span>
+                  </Link>
+                </article>
               ))}
+            </div>
+            <div className="wf-sdg-more">
+              <Link href="/sdgs" className="wf-btn wf-btn-primary" style={{ background: WF.black, color: WF.cream }}>
+                Explore our SDG commitments →
+              </Link>
             </div>
           </div>
         </section>

@@ -208,7 +208,17 @@ export default function Footer({ onBookClick }: FooterProps) {
         {/* Footer bottom */}
         <div className="wf-footer-bottom" style={{ maxWidth: '82rem', margin: '0 auto', padding: '1.5rem 2.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <span style={{ color: 'rgba(226,220,207,0.5)', fontSize: '0.85rem' }}>
-            <span style={{ color: WF.green }}>© 2026 SMIC360 Limited</span>
+            <a
+              href="https://www.linkedin.com/in/augustine-nyaaba-580295108/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="SMIC360 Limited on LinkedIn"
+              style={{ color: WF.green, textDecoration: 'none' }}
+              onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none'; }}
+            >
+              © 2027 SMIC360 Limited
+            </a>
             <span style={{ color: 'rgba(226,220,207,0.2)', margin: '0 0.6rem' }}>|</span>
             All Rights Reserved
           </span>

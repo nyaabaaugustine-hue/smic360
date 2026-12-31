@@ -571,14 +571,14 @@ export default function HomePage() {
         .cs-container { max-width:1200px; margin:auto; padding:0 30px; }
         .cs-title { font-size:20px; font-weight:600; color:#171717; margin:0 0 16px; }
         .cs-grid { display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 150px); gap:12px; }
-        .cs-card { position:relative; display:block; overflow:hidden; border-radius:16px; background:#eee; isolation:isolate; box-shadow:0 2px 10px rgba(0,0,0,0.06); transition:transform 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.6s cubic-bezier(0.22,1,0.36,1); opacity:0; transform:translateY(24px) scale(0.97); animation:csCardRise 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+        .cs-card { position:relative; display:block; overflow:hidden; border-radius:16px; background:#eee; isolation:isolate; box-shadow:0 2px 10px rgba(0,0,0,0.06); transition:transform 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.6s cubic-bezier(0.22,1,0.36,1); animation:csCardRise 0.9s cubic-bezier(0.22,1,0.36,1) backwards; }
         .cs-card:nth-child(1) { animation-delay:0.05s; }
         .cs-card:nth-child(2) { animation-delay:0.15s; }
         .cs-card:nth-child(3) { animation-delay:0.25s; }
         .cs-card:nth-child(4) { animation-delay:0.35s; }
         .cs-card:nth-child(5) { animation-delay:0.45s; }
         .cs-card:nth-child(6) { animation-delay:0.55s; }
-        @keyframes csCardRise { to { opacity:1; transform:translateY(0) scale(1); } }
+        @keyframes csCardRise { from { opacity:0; transform:translateY(24px) scale(0.97); } to { opacity:1; transform:translateY(0) scale(1); } }
         .cs-card.large { grid-row:span 2; }
         .cs-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.18); }
         .cs-card:focus-visible { outline:2px solid #171717; outline-offset:3px; }
@@ -588,10 +588,10 @@ export default function HomePage() {
         .cs-card:hover::after { opacity:1; }
         .cs-card::before { content:""; position:absolute; top:0; left:-150%; width:60%; height:100%; z-index:1; background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.35) 50%, transparent 100%); transform:skewX(-18deg); transition:left 0.9s cubic-bezier(0.22,1,0.36,1); pointer-events:none; }
         .cs-card:hover::before { left:160%; }
-        .cs-card span { position:absolute; z-index:2; bottom:12px; left:12px; padding:6px 14px; border-radius:30px; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:#111; font-size:12px; font-weight:500; transition:transform 0.5s cubic-bezier(0.22,1,0.36,1), background 0.4s ease, box-shadow 0.4s ease; }
+        .cs-card span { position:absolute; z-index:2; bottom:12px; left:12px; max-width:calc(100% - 24px); padding:6px 14px; border-radius:30px; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:#111; font-size:12px; font-weight:500; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:transform 0.5s cubic-bezier(0.22,1,0.36,1), background 0.4s ease, box-shadow 0.4s ease; }
         .cs-card:hover span { transform:translateY(-4px); background:rgba(255,255,255,1); box-shadow:0 8px 20px rgba(0,0,0,0.18); }
-        @media (max-width:768px){ .cs-container{padding:0 18px;} .cs-grid{grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(3, 145px); gap:10px;} }
-        @media (max-width:420px){ .cs-grid{grid-template-rows:repeat(3, 120px); gap:8px;} .cs-card{border-radius:12px;} .cs-card span{bottom:8px; left:8px; font-size:11px; padding:5px 10px;} }
+        @media (max-width:768px){ .cs-container{padding:0 18px;} .cs-grid{grid-template-columns:repeat(2, 1fr); grid-template-rows:none; grid-auto-rows:145px; gap:10px;} }
+        @media (max-width:420px){ .cs-grid{grid-auto-rows:120px; gap:8px;} .cs-card{border-radius:12px;} .cs-card span{bottom:8px; left:8px; max-width:calc(100% - 16px); font-size:11px; padding:5px 10px;} }
         @media (prefers-reduced-motion: reduce){ .cs-card, .cs-card img, .cs-card::before, .cs-card span { animation:none !important; transition:none !important; } .cs-card { opacity:1; transform:none; } }
       `}</style>
 

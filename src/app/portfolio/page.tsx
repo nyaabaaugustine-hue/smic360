@@ -21,10 +21,6 @@ const WF = {
   green: '#4ce0a7',
 };
 
-const PAGE_TITLE = 'Portfolio | SMIC360 Limited';
-const PAGE_DESC =
-  'Explore SMIC360 portfolio of completed projects across marketing, real estate development, and procurement in Ghana.';
-
 type Project = {
   img: string;
   alt: string;
@@ -178,9 +174,14 @@ export default function PortfolioPage() {
     const w = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.style.paddingRight = w + 'px';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModal(null);
+    };
+    window.addEventListener('keydown', onKey);
     return () => {
       document.documentElement.style.overflow = '';
       document.documentElement.style.paddingRight = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [modal]);
 
@@ -191,50 +192,163 @@ export default function PortfolioPage() {
 
   return (
     <div className="wf-page">
+      <style>{`
+        .pf-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        @media (max-width: 768px) { .pf-container { padding: 0 1.25rem; } }
+        .pf-label { font-family: 'Geist', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+
+        /* ── Hero ── */
+        .pf-hero { position: relative; overflow: hidden; background: ${WF.black}; color: ${WF.cream}; padding: 10.5rem 0 5.5rem; }
+        .pf-hero::before { content: ""; position: absolute; width: 640px; height: 640px; right: -180px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(76,224,167,0.2), transparent 68%); pointer-events: none; }
+        .pf-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.025)); pointer-events: none; }
+        .pf-hero-inner { position: relative; z-index: 1; max-width: 820px; }
+        .pf-hero h1 { font-family: 'Lora', serif; font-size: clamp(2.6rem, 6vw, 4.75rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.015em; color: ${WF.cream}; margin: 1.1rem 0 0; }
+        .pf-hero h1 em { font-style: italic; color: ${WF.green}; }
+        .pf-hero p { color: rgba(226,220,207,0.72); font-size: 1.125rem; line-height: 1.75; max-width: 38rem; margin-top: 1.5rem; }
+        @media (max-width: 768px) { .pf-hero { padding: 8.5rem 0 4rem; } .pf-hero p { font-size: 1rem; } }
+
+        /* ── Stats ── */
+        .pf-stats { background: ${WF.dark}; padding: 4.25rem 0 4.5rem; border-top: 1px solid rgba(226,220,207,0.07); }
+        .pf-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+        @media (max-width: 900px) { .pf-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 420px) { .pf-stats-grid { gap: 0.85rem; } }
+        .pf-stat { text-align: center; padding: 1.9rem 1rem 1.7rem; border-radius: 14px; border: 1px solid rgba(226,220,207,0.1); background: rgba(226,220,207,0.035); transition: transform .3s cubic-bezier(0.22,1,0.36,1), border-color .3s ease; }
+        .pf-stat:hover { transform: translateY(-4px); border-color: rgba(76,224,167,0.35); }
+        .pf-stat-num { font-family: 'Lora', serif; font-size: clamp(2.1rem, 3.6vw, 3rem); font-weight: 600; color: ${WF.cream}; line-height: 1; }
+        .pf-stat-num span { color: ${WF.green}; }
+        .pf-stat-label { font-family: 'Geist', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(226,220,207,0.68); margin-top: 0.85rem; }
+        .pf-stat-sub { font-size: 0.78rem; color: rgba(226,220,207,0.36); margin-top: 0.35rem; }
+        @media (max-width: 768px) { .pf-stats { padding: 3rem 0 3.25rem; } .pf-stat { padding: 1.4rem 0.75rem 1.25rem; } }
+
+        /* ── Work section ── */
+        .pf-work { background: ${WF.paper}; padding: 6rem 0 6.5rem; }
+        @media (max-width: 768px) { .pf-work { padding: 3.75rem 0 4.25rem; } }
+        .pf-work-head { text-align: center; max-width: 42rem; margin: 0 auto 2.75rem; }
+        .pf-work-head .pf-label { color: #0b6b4c; display: block; margin-bottom: 0.9rem; }
+        .pf-work-head h2 { font-family: 'Lora', serif; font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 600; line-height: 1.12; color: ${WF.black}; margin-bottom: 0.9rem; }
+        .pf-work-head h2 em { font-style: italic; }
+        .pf-work-head p { color: #5a5a5a; font-size: 0.98rem; line-height: 1.75; }
+
+        .pf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-bottom: 3rem; }
+        @media (max-width: 600px) { .pf-tabs { gap: 0.5rem; margin-bottom: 2rem; } }
+        .pf-tab { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.25rem; border-radius: 999px; border: 1px solid rgba(7,3,3,0.14); background: transparent; color: ${WF.black}; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+        .pf-tab:hover { border-color: rgba(7,3,3,0.4); transform: translateY(-1px); }
+        .pf-tab:focus-visible { outline: 2px solid #0b6b4c; outline-offset: 2px; }
+        .pf-tab.active { background: ${WF.black}; color: ${WF.cream}; border-color: ${WF.black}; }
+        .pf-tab-count { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(7,3,3,0.07); color: inherit; }
+        .pf-tab.active .pf-tab-count { background: rgba(226,220,207,0.18); }
+        @media (max-width: 420px) { .pf-tab { padding: 0.6rem 0.95rem; font-size: 11.5px; } }
+
+        .pf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+        @media (max-width: 1024px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+        @media (max-width: 680px) { .pf-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+        .pf-card { display: flex; flex-direction: column; background: ${WF.white}; border: 1px solid rgba(7,3,3,0.08); border-radius: 18px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease, border-color 0.35s ease; }
+        .pf-card:hover, .pf-card:focus-visible { transform: translateY(-7px); box-shadow: 0 24px 52px rgba(7,3,3,0.13); border-color: rgba(7,3,3,0.14); outline: none; }
+        .pf-card-media { position: relative; height: 220px; overflow: hidden; flex-shrink: 0; background: ${WF.sand}; }
+        @media (max-width: 420px) { .pf-card-media { height: 190px; } }
+        .pf-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(0.22,1,0.36,1); }
+        .pf-card:hover .pf-card-media img { transform: scale(1.07); }
+        .pf-card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,3,3,0.68) 0%, rgba(7,3,3,0.05) 55%, transparent); pointer-events: none; }
+        .pf-badge { position: absolute; z-index: 1; top: 14px; left: 14px; font-family: 'Geist', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.92); color: ${WF.black}; backdrop-filter: blur(8px); }
+        .pf-result { position: absolute; z-index: 1; left: 18px; bottom: 14px; color: ${WF.cream}; }
+        .pf-result strong { display: block; font-family: 'Lora', serif; font-size: 1.75rem; font-weight: 600; line-height: 1; }
+        .pf-result span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px; color: rgba(226,220,207,0.78); }
+        .pf-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.6rem 1.65rem 1.45rem; border-top: 3px solid ${WF.green}; }
+        @media (max-width: 420px) { .pf-card-body { padding: 1.35rem 1.3rem 1.25rem; } }
+        .pf-card-cat { font-family: 'Geist', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #0b6b4c; margin-bottom: 0.65rem; }
+        .pf-card h3 { font-family: 'Lora', serif; font-size: 1.25rem; font-weight: 600; color: ${WF.black}; line-height: 1.28; margin: 0 0 0.6rem; }
+        .pf-card-desc { font-size: 0.93rem; color: #5f5f5f; line-height: 1.72; flex: 1; margin: 0; }
+        .pf-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+        .pf-tag { font-size: 10.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: ${WF.paper}; border: 1px solid rgba(7,3,3,0.1); color: rgba(7,3,3,0.58); }
+        .pf-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(7,3,3,0.09); font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px; color: ${WF.black}; }
+        .pf-card-foot span:last-child { transition: transform 0.25s ease; }
+        .pf-card:hover .pf-card-foot span:last-child { transform: translateX(4px); }
+
+        /* ── CTA ── */
+        .pf-cta { position: relative; overflow: hidden; background: ${WF.black}; padding: 6rem 0; text-align: center; }
+        .pf-cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(76,224,167,0.16), transparent 60%); pointer-events: none; }
+        .pf-cta-inner { position: relative; z-index: 1; max-width: 44rem; margin: 0 auto; }
+        .pf-cta .pf-label { color: ${WF.green}; display: block; margin-bottom: 0.9rem; }
+        .pf-cta h2 { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; color: ${WF.cream}; line-height: 1.1; margin-bottom: 1rem; }
+        .pf-cta h2 em { font-style: italic; color: ${WF.green}; }
+        .pf-cta p { color: rgba(226,220,207,0.62); font-size: 1rem; line-height: 1.75; margin: 0 auto 2rem; max-width: 36rem; }
+        .pf-cta-actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+        .pf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 14px 28px; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+        .pf-btn:focus-visible { outline: 2px solid ${WF.green}; outline-offset: 3px; }
+        .pf-btn-light { background: ${WF.cream}; color: ${WF.black}; }
+        .pf-btn-light:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(226,220,207,0.2); }
+        .pf-btn-ghost { background: transparent; color: ${WF.cream}; border-color: rgba(226,220,207,0.35); }
+        .pf-btn-ghost:hover { border-color: ${WF.cream}; background: rgba(226,220,207,0.08); }
+        @media (max-width: 768px) { .pf-cta { padding: 4rem 0; } }
+
+        /* ── Modal ── */
+        .pf-modal-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(7,3,3,0.88); backdrop-filter: blur(6px); overflow-y: auto; padding: 2.5rem 1.25rem; display: flex; align-items: flex-start; justify-content: center; }
+        .pf-modal { width: 100%; max-width: 760px; margin: auto; background: ${WF.paper}; border-radius: 18px; overflow: hidden; box-shadow: 0 32px 90px rgba(0,0,0,0.5); }
+        .pf-modal-hero { position: relative; height: 280px; overflow: hidden; }
+        @media (max-width: 600px) { .pf-modal-hero { height: 200px; } }
+        .pf-modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pf-modal-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; background: rgba(7,3,3,0.62); color: ${WF.cream}; border: 1px solid rgba(226,220,207,0.25); font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s ease; }
+        .pf-modal-close:hover { background: ${WF.black}; }
+        .pf-modal-close:focus-visible { outline: 2px solid ${WF.green}; outline-offset: 2px; }
+        .pf-modal-tag { position: absolute; left: 22px; bottom: 16px; background: ${WF.green}; color: ${WF.black}; font-family: 'Geist', sans-serif; font-size: 10px; font-weight: 700; padding: 5px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 1.2px; }
+        .pf-modal-body { padding: 2rem 2.5rem 2.25rem; }
+        @media (max-width: 600px) { .pf-modal-body { padding: 1.5rem 1.35rem 1.75rem; } }
+        .pf-modal-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 12.5px; color: rgba(7,3,3,0.58); margin-bottom: 1rem; }
+        .pf-modal-meta strong { color: ${WF.black}; }
+        .pf-modal h2 { font-family: 'Lora', serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; color: ${WF.black}; line-height: 1.22; margin: 0 0 1.25rem; }
+        .pf-modal-text { font-size: 0.98rem; color: rgba(7,3,3,0.62); line-height: 1.85; }
+        .pf-modal-text p { margin: 0 0 1rem; }
+        .pf-modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1.5rem; }
+        .pf-modal-gallery img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; display: block; }
+        .pf-modal-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.5rem; }
+        .pf-modal-foot { padding: 1.15rem 2.5rem 1.5rem; border-top: 1px solid rgba(7,3,3,0.09); display: flex; gap: 0.65rem; flex-wrap: wrap; }
+        @media (max-width: 600px) { .pf-modal-foot { padding: 1rem 1.35rem 1.35rem; } }
+        .pf-modal-btn { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; padding: 12px 24px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; transition: background .2s ease, transform .2s ease; }
+        .pf-modal-btn:focus-visible { outline: 2px solid #0b6b4c; outline-offset: 2px; }
+        .pf-modal-btn-dark { background: ${WF.black}; color: ${WF.cream}; }
+        .pf-modal-btn-dark:hover { transform: translateY(-2px); }
+        .pf-modal-btn-outline { background: transparent; color: ${WF.black}; border-color: rgba(7,3,3,0.25); }
+        .pf-modal-btn-outline:hover { border-color: ${WF.black}; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .pf-card, .pf-card-media img, .pf-card-foot span:last-child, .pf-stat, .pf-tab, .pf-btn { transition: none !important; }
+          .pf-card:hover, .pf-stat:hover, .pf-tab:hover, .pf-btn:hover { transform: none; }
+          .pf-card:hover .pf-card-media img { transform: none; }
+        }
+      `}</style>
       <ScrollReveal />
       <Navbar onBookClick={() => setBookOpen(true)} />
       <BookingModal isOpen={bookOpen} onClose={() => setBookOpen(false)} />
 
       {/* Hero */}
-      <section className="wf-hero">
-        <div className="wf-container" style={{ position: 'relative', zIndex: 2 }}>
-          <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: 16 }}>
-            Our Work
-          </span>
+      <section className="pf-hero">
+        <div className="pf-container pf-hero-inner">
+          <span className="pf-label" style={{ color: WF.green }}>Our Work</span>
           <h1>
-            Proven <em style={{ fontStyle: 'italic', color: WF.cream }}>Excellence</em>
+            Proven <em>Excellence</em>
           </h1>
           <p>A showcase of integrated results across marketing, real estate, and procurement.</p>
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section style={{ background: WF.dark, padding: '56px 0' }}>
-        <div className="wf-container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 20, textAlign: 'center' }}>
+      {/* Stats */}
+      <section className="pf-stats">
+        <div className="pf-container">
+          <div className="pf-stats-grid">
             {[
               { num: '150', suf: '+', label: 'Projects Delivered', sub: 'Across all divisions' },
               { num: '80', suf: '+', label: 'Happy Clients', sub: 'Ghana & West Africa' },
               { num: '10', suf: '+', label: 'Years of Excellence', sub: 'Founded 2006' },
               { num: '3', suf: '', label: 'Core Divisions', sub: 'Marketing · RE · Procurement' },
             ].map((s, i) => (
-              <div
-                key={i}
-                style={{
-                  padding: 16,
-                  borderRadius: 8,
-                  border: '1px solid rgba(226,220,207,0.09)',
-                  background: 'rgba(226,220,207,0.04)',
-                }}
-              >
-                <div style={{ fontFamily: "'Lora', serif", fontSize: 'clamp(32px,3.5vw,48px)', fontWeight: 600, color: WF.cream, lineHeight: 1 }}>
+              <div key={i} className="pf-stat">
+                <div className="pf-stat-num">
                   {s.num}
-                  <span style={{ color: WF.green }}>{s.suf}</span>
+                  <span>{s.suf}</span>
                 </div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: 'rgba(226,220,207,0.65)', textTransform: 'uppercase', letterSpacing: '1px', marginTop: 8 }}>
-                  {s.label}
-                </div>
-                <div style={{ fontSize: 11, color: 'rgba(226,220,207,0.32)', marginTop: 4 }}>{s.sub}</div>
+                <div className="pf-stat-label">{s.label}</div>
+                <div className="pf-stat-sub">{s.sub}</div>
               </div>
             ))}
           </div>
@@ -242,190 +356,99 @@ export default function PortfolioPage() {
       </section>
 
       {/* Portfolio grid */}
-      <section className="wf-section" style={{ background: WF.paper }}>
-        <div className="wf-container">
+      <section className="pf-work" id="work">
+        <div className="pf-container">
+          <div className="pf-work-head">
+            <span className="pf-label">Selected projects</span>
+            <h2>
+              Work that moved the <em>needle</em>
+            </h2>
+            <p>Filter by division and open any project to read the full story.</p>
+          </div>
+
           {/* Filter tabs */}
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 44 }}>
+          <div className="pf-tabs" role="tablist" aria-label="Filter projects by category">
             {CATS.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active === cat}
                 onClick={() => setActive(cat)}
-                style={{
-                  fontFamily: "'IBM Plex Mono', sans-serif",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  letterSpacing: '0.4px',
-                  padding: '10px 20px',
-                  borderRadius: 40,
-                  border: `2px solid ${active === cat ? 'transparent' : 'rgba(7,3,3,0.12)'}`,
-                  background: active === cat ? WF.black : 'transparent',
-                  color: active === cat ? WF.cream : WF.black,
-                  cursor: 'pointer',
-                  transition: 'all 0.22s',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                }}
+                className={`pf-tab${active === cat ? ' active' : ''}`}
               >
                 {cat}
-                <span style={{ fontSize: 11, background: active === cat ? 'rgba(226,220,207,0.18)' : 'rgba(7,3,3,0.08)', borderRadius: 20, padding: '2px 7px', fontWeight: 800 }}>
-                  {catCount(cat)}
-                </span>
+                <span className="pf-tab-count">{catCount(cat)}</span>
               </button>
             ))}
           </div>
 
           {/* Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 26 }}>
-            {filtered.map((p, i) => (
-              <div
-                key={i}
+          <div className="pf-grid">
+            {filtered.map((p) => (
+              <article
+                key={p.title}
+                className="pf-card"
+                role="button"
+                tabIndex={0}
+                aria-label={`View details: ${p.title}`}
                 onClick={() => setModal(p)}
-                style={{
-                  background: WF.white,
-                  borderRadius: 8,
-                  overflow: 'hidden',
-                  border: '1px solid rgba(7,3,3,0.08)',
-                  cursor: 'pointer',
-                  transition: 'transform 0.32s cubic-bezier(.16,1,.3,1), box-shadow 0.32s',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  position: 'relative',
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLDivElement;
-                  el.style.transform = 'translateY(-8px)';
-                  el.style.boxShadow = '0 24px 48px rgba(7,3,3,0.12)';
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLDivElement;
-                  el.style.transform = 'none';
-                  el.style.boxShadow = 'none';
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setModal(p);
+                  }
                 }}
               >
-                <div style={{ position: 'relative', height: 200, overflow: 'hidden', flexShrink: 0 }} onMouseEnter={(e) => { const img = (e.currentTarget as HTMLDivElement).querySelector('img'); if (img) (img as HTMLImageElement).style.transform = 'scale(1.08)'; }} onMouseLeave={(e) => { const img = (e.currentTarget as HTMLDivElement).querySelector('img'); if (img) (img as HTMLImageElement).style.transform = 'none'; }}>
+                <div className="pf-card-media">
                   <Image
                     src={clImg(p.img, 800)}
                     alt={p.alt}
                     width={1200}
-                    height={400}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.55s ease', display: 'block' }}
+                    height={700}
+                    sizes="(max-width: 680px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(7,3,3,0.6) 0%, transparent 55%)' }} />
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: 12,
-                      left: 12,
-                      fontSize: 9.5,
-                      fontWeight: 800,
-                      letterSpacing: 1.5,
-                      textTransform: 'uppercase',
-                      padding: '4px 12px',
-                      borderRadius: 20,
-                      background: WF.green,
-                      color: WF.black,
-                    }}
-                  >
-                    {p.badge}
-                  </span>
-                  <div style={{ position: 'absolute', bottom: 12, left: 16 }}>
-                    <div style={{ fontFamily: "'Lora', serif", fontSize: 24, fontWeight: 600, color: WF.cream, lineHeight: 1, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
-                      {p.result}
-                    </div>
-                    <div style={{ fontSize: 10, color: 'rgba(226,220,207,0.65)', fontWeight: 600, letterSpacing: '0.5px' }}>
-                      {p.resultLabel}
-                    </div>
+                  <span className="pf-badge">{p.badge}</span>
+                  <div className="pf-result">
+                    <strong>{p.result}</strong>
+                    <span>{p.resultLabel}</span>
                   </div>
                 </div>
-                <div style={{ padding: '20px 22px', flex: 1, display: 'flex', flexDirection: 'column', borderTop: `3px solid ${WF.green}` }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', color: WF.green, marginBottom: 8 }}>
-                    {p.category}
-                  </div>
-                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 600, color: WF.black, lineHeight: 1.22, marginBottom: 8, transition: 'color 0.22s' }}>
-                    {p.title}
-                  </h3>
-                  <p style={{ fontSize: 13, color: 'rgba(7,3,3,0.55)', lineHeight: 1.68, flex: 1 }}>
-                    {p.desc}
-                  </p>
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 14 }}>
+                <div className="pf-card-body">
+                  <div className="pf-card-cat">{p.category}</div>
+                  <h3>{p.title}</h3>
+                  <p className="pf-card-desc">{p.desc}</p>
+                  <div className="pf-card-tags">
                     {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        style={{
-                          fontSize: 10.5,
-                          fontWeight: 600,
-                          padding: '4px 10px',
-                          borderRadius: 20,
-                          background: WF.paper,
-                          border: '1px solid rgba(7,3,3,0.1)',
-                          color: 'rgba(7,3,3,0.55)',
-                        }}
-                      >
-                        {t}
-                      </span>
+                      <span key={t} className="pf-tag">{t}</span>
                     ))}
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(7,3,3,0.1)' }}>
-                    <span style={{ fontSize: 12.5, fontWeight: 700, color: WF.black, display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: "'IBM Plex Mono', sans-serif", letterSpacing: '0.4px' }}>
-                      View Details →
-                    </span>
+                  <div className="pf-card-foot">
+                    <span>View Details</span>
+                    <span aria-hidden="true">→</span>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section style={{ background: WF.dark, padding: '80px 0' }}>
-        <div className="wf-container" style={{ maxWidth: '48rem', textAlign: 'center' }}>
-          <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: 12 }}>
-            Ready to Start?
-          </span>
-          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 'clamp(1.75rem,3.5vw,2.5rem)', fontWeight: 600, color: WF.cream, lineHeight: 1.1, marginBottom: 16 }}>
-            Let's Build Your <em style={{ fontStyle: 'italic', color: WF.green }}>Success Story</em>
+      <section className="pf-cta">
+        <div className="pf-container pf-cta-inner">
+          <span className="pf-label">Ready to Start?</span>
+          <h2>
+            Let&apos;s Build Your <em>Success Story</em>
           </h2>
-          <p style={{ color: 'rgba(226,220,207,0.55)', fontSize: 15, marginBottom: 28, lineHeight: 1.7 }}>
-            Join 80+ businesses across Ghana who have trusted SMIC360 to deliver exceptional results.
-          </p>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => setBookOpen(true)}
-              style={{
-                fontFamily: "'IBM Plex Mono', sans-serif",
-                fontSize: 13,
-                fontWeight: 600,
-                letterSpacing: '0.4px',
-                padding: '13px 30px',
-                background: WF.cream,
-                color: WF.black,
-                border: 'none',
-                borderRadius: 4,
-                cursor: 'pointer',
-              }}
-            >
+          <p>Join 80+ businesses across Ghana who have trusted SMIC360 to deliver exceptional results.</p>
+          <div className="pf-cta-actions">
+            <button type="button" onClick={() => setBookOpen(true)} className="pf-btn pf-btn-light">
               Book Free Consultation
             </button>
-            <Link
-              href="/portfolio"
-              style={{
-                fontFamily: "'IBM Plex Mono', sans-serif",
-                fontSize: 13,
-                fontWeight: 600,
-                letterSpacing: '0.4px',
-                padding: '13px 30px',
-                background: 'transparent',
-                color: WF.cream,
-                border: `1px solid ${WF.cream}`,
-                borderRadius: 4,
-                textDecoration: 'none',
-                cursor: 'pointer',
-              }}
-            >
+            <a href="#work" className="pf-btn pf-btn-ghost">
               See All Work
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -436,67 +459,59 @@ export default function PortfolioPage() {
       {/* Project Detail Modal */}
       {mounted && modal && createPortal(
         <div
+          className="pf-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pf-modal-title"
           onClick={(e) => { if (e.target === e.currentTarget) setModal(null); }}
-          style={{ position: 'fixed', inset: 0, background: 'rgba(7,3,3,0.9)', backdropFilter: 'blur(4px)', zIndex: 9999, overflowY: 'auto', padding: '40px 20px' }}
         >
-          <div style={{ maxWidth: 720, margin: '0 auto', background: WF.paper, borderRadius: 8, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.4)' }}>
-            <div style={{ position: 'relative', height: 260, overflow: 'hidden' }}>
-              <Image width={1200} height={520} src={clImg(modal.img, 1200)} alt={modal.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              <button
-                onClick={() => setModal(null)}
-                style={{ position: 'absolute', top: 16, right: 16, width: 36, height: 36, borderRadius: '50%', background: 'rgba(7,3,3,0.6)', color: WF.cream, border: 'none', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-              >
+          <div className="pf-modal">
+            <div className="pf-modal-hero">
+              <Image width={1200} height={560} src={clImg(modal.img, 1200)} alt={modal.title} />
+              <button type="button" className="pf-modal-close" onClick={() => setModal(null)} aria-label="Close project details">
                 ✕
               </button>
-              <div style={{ position: 'absolute', bottom: 16, left: 24 }}>
-                <span style={{ background: WF.green, color: WF.black, fontSize: 10, fontWeight: 700, padding: '4px 10px', borderRadius: 20, textTransform: 'uppercase', letterSpacing: 1 }}>
-                  {modal.badge}
-                </span>
-              </div>
+              <span className="pf-modal-tag">{modal.badge}</span>
             </div>
-            <div style={{ padding: '28px 32px 36px' }}>
-              <div style={{ display: 'flex', gap: 12, fontSize: 12, color: 'rgba(7,3,3,0.55)', marginBottom: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="pf-modal-body">
+              <div className="pf-modal-meta">
                 {modal.meta.map((m) => (
-                  <span key={m.label} style={{ display: 'flex', gap: 4 }}>
-                    <strong style={{ color: WF.black }}>{m.label}:</strong> {m.val}
+                  <span key={m.label}>
+                    <strong>{m.label}:</strong> {m.val}
                   </span>
                 ))}
               </div>
-              <h2 style={{ fontFamily: "'Lora', serif", fontSize: 'clamp(20px,3vw,28px)', fontWeight: 600, color: WF.black, lineHeight: 1.2, marginBottom: 20 }}>
-                {modal.title}
-              </h2>
-              <div style={{ fontSize: 15.5, color: 'rgba(7,3,3,0.55)', lineHeight: 1.82, whiteSpace: 'pre-line' }}>
+              <h2 id="pf-modal-title">{modal.title}</h2>
+              <div className="pf-modal-text">
                 {modal.fullDesc.split('\n\n').map((para, i) => (
-                  <span key={i} style={{ display: 'block', marginBottom: i < modal.fullDesc.split('\n\n').length - 1 ? 14 : 0 }}>
-                    {para}
-                  </span>
+                  <p key={i}>{para}</p>
                 ))}
               </div>
               {modal.galleryImages && modal.galleryImages.length > 0 && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginTop: 20 }}>
+                <div className="pf-modal-gallery">
                   {modal.galleryImages.map((src, i) => (
-                    <Image width={600} height={160} key={i} src={clImg(src, 600)} alt={`${modal.title} ${i + 1}`} style={{ width: '100%', borderRadius: 8, objectFit: 'cover', height: 160, display: 'block' }} />
+                    <Image width={600} height={340} key={i} src={clImg(src, 600)} alt={`${modal.title} ${i + 1}`} />
                   ))}
                 </div>
               )}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 20 }}>
+              <div className="pf-modal-tags">
                 {modal.tags.map((t) => (
-                  <span key={t} style={{ fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 20, background: WF.paper, border: '1px solid rgba(7,3,3,0.1)', color: 'rgba(7,3,3,0.55)' }}>
-                    {t}
-                  </span>
+                  <span key={t} className="pf-tag">{t}</span>
                 ))}
               </div>
             </div>
-            <div style={{ padding: '16px 32px 24px', borderTop: '1px solid rgba(7,3,3,0.1)', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <div className="pf-modal-foot">
               <button
+                type="button"
+                className="pf-modal-btn pf-modal-btn-dark"
                 onClick={() => { setModal(null); setBookOpen(true); }}
-                style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '12px 24px', background: WF.black, color: WF.cream, border: 'none', borderRadius: 4, cursor: 'pointer' }}
               >
                 Start a Similar Project
               </button>
               <button
+                type="button"
+                className="pf-modal-btn pf-modal-btn-outline"
                 onClick={() => setModal(null)}
-                style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '12px 24px', background: 'transparent', color: WF.black, border: `1px solid ${WF.black}`, borderRadius: 4, cursor: 'pointer' }}
               >
                 Close
               </button>

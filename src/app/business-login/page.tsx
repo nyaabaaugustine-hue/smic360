@@ -755,7 +755,7 @@ export default function BusinessLoginPage() {
 
         {/* ── Footer ── */}
         <div className="blp-foot">
-          © 2026 SMIC360 Limited · <a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a> · <a href="/terms">Terms</a> ·{' '}
+          <a href="https://www.linkedin.com/in/augustine-nyaaba-580295108/" target="_blank" rel="noopener noreferrer">© 2027 SMIC360 Limited</a> · <a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a> · <a href="/terms">Terms</a> ·{' '}
           <a href="mailto:info@smic360.com">info@smic360.com</a> ·{' '}
           <a href="tel:0244783099">024 478 3099</a>
         </div>
