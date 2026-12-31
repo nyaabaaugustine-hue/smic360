@@ -57,10 +57,10 @@ export const metadata: Metadata = {
     siteName: 'SMIC360 Limited',
     images: [
       {
-        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'SMIC360 Limited — Ghana Business Solutions',
+        alt: 'SMIC360 Limited — Building Foundations. Branding Futures. Connecting Markets.',
       },
     ],
     locale: 'en_GH',
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SMIC360 — Building Foundations. Branding Futures.',
     description: 'Ghana-based partner for Strategic Marketing, Real Estate, and Procurement.',
-    images: ['https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg'],
+    images: ['/og-image.png'],
   },
 };
 

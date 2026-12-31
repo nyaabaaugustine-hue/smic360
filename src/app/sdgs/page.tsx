@@ -262,6 +262,10 @@ export default function SDGsPage() {
               Book a Consultation
             </button>
           </div>
+          <div style={{ marginTop: '1.5rem', fontSize: 13.5, color: 'rgba(226,220,207,0.62)', lineHeight: 1.7 }}>
+            Call <a href="tel:+233244783099" style={{ color: WF.cream, textDecoration: 'underline' }}>024 478 3099</a> or email{' '}
+            <a href="mailto:info@smic360.com" style={{ color: WF.cream, textDecoration: 'underline' }}>info@smic360.com</a>
+          </div>
           <div style={{ marginTop: '2rem', fontSize: 11, color: 'rgba(226,220,207,0.35)', letterSpacing: '1.6px', textTransform: 'uppercase' }}>
             Building Foundations. Branding Futures. Connecting Markets.
           </div>

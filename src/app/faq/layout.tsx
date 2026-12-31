@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     description: 'Frequently asked questions about SMIC360 services in marketing, real estate, and procurement.',
     images: [
       {
-        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'SMIC360 Limited',

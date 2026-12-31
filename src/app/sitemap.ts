@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { posts, slugify } from '@/content/blog';
 
 export const dynamic = 'force-static';
 
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/about',
+    '/our-team',
     '/solutions',
     '/solutions/procurement',
     '/solutions/real-estate/oleagas-nest',
@@ -28,8 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/sdgs',
     '/christies-homestay',
     '/the-phoenix-enclave',
+    '/phoenix-enclave',
     '/phoenix-enclave/units',
     '/coming-soon',
+    ...posts.map((p) => `/blog/${slugify(p.title)}`),
   ];
 
   return routes.map((path) => ({

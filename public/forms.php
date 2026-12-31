@@ -31,6 +31,29 @@ $field = function (string $key) use ($data): string {
     return trim((string)($data[$key] ?? ''));
 };
 
+// Simple rate limit: max 10 posts per 10 minutes for one IP address.
+$ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$rateFile = sys_get_temp_dir() . '/smic_rate_' . sha1($ip) . '.json';
+$now = time();
+$window = 600;
+$maxPosts = 10;
+$hits = [];
+if (is_file($rateFile)) {
+    $saved = json_decode((string)@file_get_contents($rateFile), true);
+    if (is_array($saved)) {
+        foreach ($saved as $t) {
+            if (is_int($t) && ($now - $t) < $window) $hits[] = $t;
+        }
+    }
+}
+if (count($hits) >= $maxPosts) {
+    http_response_code(429);
+    echo json_encode(['ok' => false, 'error' => 'Too many requests. Please wait a few minutes and try again.']);
+    exit;
+}
+$hits[] = $now;
+@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+
 // Honeypot: bots that fill this field get a silent success.
 if ($field('_gotcha') !== '') {
     echo json_encode(['ok' => true]);

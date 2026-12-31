@@ -137,6 +137,7 @@ function InquiryModal({ onClose }: { onClose: () => void }) {
             <form onSubmit={handleSubmit} style={{ padding: '24px 32px 32px' }}>
               <input type="hidden" name="_form" value="homestay" />
               <input type="hidden" name="property" value="Christie's Homestay" />
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 14 }}>
                 <div><label style={labelStyle}>Check-in Date</label><input type="date" name="checkin" value={checkin} onChange={(e) => setCheckin(e.target.value)} required min={new Date().toISOString().split('T')[0]} style={inputStyle} /></div>
                 <div><label style={labelStyle}>Check-out Date</label><input type="date" name="checkout" value={checkout} onChange={(e) => setCheckout(e.target.value)} required min={checkin || new Date().toISOString().split('T')[0]} style={inputStyle} /></div>

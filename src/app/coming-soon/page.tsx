@@ -239,6 +239,7 @@ export default function ComingSoonPage() {
               method="POST"
             >
               <input type="hidden" name="_form" value="notify" />
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <input
                 type="email"
                 name="email"

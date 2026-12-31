@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     description: 'Luxury furnished apartments on Spintex Road, Accra. 3 bedrooms, up to 6 guests, from $120 per night.',
     images: [
       {
-        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'SMIC360 Limited',

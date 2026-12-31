@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     description: 'Corporate identity, visual systems, and brand guidelines for Ghanaian businesses.',
     images: [
       {
-        url: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'SMIC360 Limited',
