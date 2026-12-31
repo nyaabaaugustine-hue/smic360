@@ -107,8 +107,8 @@ export default function SDGsPage() {
 
       {/* Hero */}
       <section style={{ background: WF.black, padding: '6rem 0 5rem', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.05, backgroundImage: `url(${clImg(g.img, 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(4px)' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(7,3,3,0.92) 0%, rgba(7,3,3,0.78) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${clImg(g.img, 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center 30%', backgroundRepeat: 'no-repeat', transform: 'scale(1.03)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(7,3,3,0.9) 0%, rgba(7,3,3,0.72) 45%, rgba(7,3,3,0.36) 100%)' }} />
         <div className="wf-container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="sdg-hero-grid">
             <div>
@@ -133,7 +133,7 @@ export default function SDGsPage() {
                     style={{
                       width: 64,
                       height: 64,
-                      borderRadius: 10,
+                      borderRadius: 12,
                       overflow: 'hidden',
                       border: `2px solid ${active === i ? WF.cream : 'rgba(226,220,207,0.18)'}`,
                       background: 'rgba(226,220,207,0.04)',
@@ -182,7 +182,7 @@ export default function SDGsPage() {
                 style={{ ['--sdg-color' as any]: s.color }}
                 aria-pressed={active === i}
               >
-                <div style={{ width: 40, height: 40, borderRadius: 8, overflow: 'hidden', flexShrink: 0, border: '1px solid rgba(7,3,3,0.08)' }}>
+                <div style={{ width: 40, height: 40, borderRadius: 10, overflow: 'hidden', flexShrink: 0, border: '1px solid rgba(7,3,3,0.08)' }}>
                   <Image src={s.img} alt={`SDG ${s.num}`} width={40} height={40} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </div>
                 <div>
@@ -241,7 +241,7 @@ export default function SDGsPage() {
                 ))}
               </ul>
             </div>
-            <div style={{ borderRadius: 8, overflow: 'hidden', border: `1px solid ${g.color}33` }}>
+            <div style={{ borderRadius: 16, overflow: 'hidden', border: `1px solid ${g.color}33` }}>
               <Image src={g.img} alt={`SDG ${g.num} — ${g.title}`} width={600} height={600} style={{ width: '100%', height: 'auto', display: 'block' }} />
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function SDGsPage() {
         <div className="wf-container" style={{ maxWidth: '48rem', textAlign: 'center' }}>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
             {SDGS.map((s, i) => (
-              <div key={i} style={{ width: 48, height: 48, borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(226,220,207,0.15)' }}>
+              <div key={i} style={{ width: 48, height: 48, borderRadius: 10, overflow: 'hidden', border: '1px solid rgba(226,220,207,0.15)' }}>
                 <Image src={s.img} alt={`SDG ${s.num}`} width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             ))}
@@ -262,7 +262,6 @@ export default function SDGsPage() {
             Ready to Make an <em style={{ fontStyle: 'italic', color: WF.green }}>Impact?</em>
           </h2>
           <p style={{ color: 'rgba(226,220,207,0.55)', fontSize: '1rem', marginBottom: '2rem', lineHeight: 1.7, maxWidth: '36rem', margin: '0 auto 2rem' }}>
-            Connect with us on our mission to bring change to the world, one business at a time.
             Whether you are a client, partner, or investor — your engagement with SMIC360 contributes
             to a more equal, prosperous, and innovative world.
           </p>

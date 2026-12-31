@@ -167,9 +167,10 @@ export default function ContactPage() {
         @media (max-width:768px){ .wf-container{padding:0 1.25rem;} }
 
         /* ── Hero ── */
-        .ct-hero { position:relative; overflow:hidden; background:${WF.black}; color:${WF.cream}; padding:9.5rem 0 5rem; }
-        .ct-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center 30%; background-repeat:no-repeat; transform:scale(1.03); }
-        .ct-hero::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(115deg, rgba(7,3,3,0.96) 0%, rgba(7,3,3,0.86) 45%, rgba(7,3,3,0.55) 100%); }
+        .ct-hero { position:relative; overflow:hidden; background:${WF.black}; color:${WF.cream}; padding:10.5rem 0 7rem; }
+        .ct-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center 35%; background-repeat:no-repeat; transform:scale(1.03); }
+        .ct-hero::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(105deg, rgba(7,3,3,0.9) 0%, rgba(7,3,3,0.74) 42%, rgba(7,3,3,0.36) 100%); }
+        @media (max-width:768px){ .ct-hero{padding:9.5rem 0 5rem;} .ct-hero::before{background:linear-gradient(180deg, rgba(7,3,3,0.9) 0%, rgba(7,3,3,0.78) 55%, rgba(7,3,3,0.62) 100%);} }
         .ct-hero::after { content:""; position:absolute; z-index:1; width:520px; height:520px; right:-160px; top:-180px; border-radius:50%; background:radial-gradient(circle, rgba(76,224,167,0.22), transparent 70%); pointer-events:none; }
         .ct-hero-inner { position:relative; z-index:2; max-width:760px; }
         .ct-hero h1 { font-family:'Lora',serif; font-size:clamp(2.4rem,5.4vw,4rem); line-height:1.05; color:${WF.cream}; margin:.5rem 0 0; font-weight:600; letter-spacing:-0.01em; }
@@ -179,6 +180,17 @@ export default function ContactPage() {
         .ct-hero-meta { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; margin-top:2.4rem; padding-top:1.5rem; border-top:1px solid rgba(226,220,207,0.14); font-family:'Geist',sans-serif; font-size:12px; letter-spacing:.4px; color:rgba(226,220,207,0.62); }
         .ct-hero-meta span { display:inline-flex; align-items:center; gap:.5rem; }
         .ct-hero-meta i { width:6px; height:6px; border-radius:50%; background:${WF.green}; flex-shrink:0; }
+        /* Hero text entrance */
+        .ct-anim-label { animation: ctLabelIn .8s cubic-bezier(0.22,1,0.36,1) .35s both; }
+        .ct-line { display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
+        .ct-line-in { display:inline-block; animation: ctLineUp 1s cubic-bezier(0.22,1,0.36,1) both; }
+        .ct-line:nth-child(1) .ct-line-in { animation-delay:.45s; }
+        .ct-line:nth-child(2) .ct-line-in { animation-delay:.57s; }
+        .ct-fade { animation: ctFadeUp .8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, .7s); }
+        @keyframes ctLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
+        @keyframes ctLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
+        @keyframes ctFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .ct-anim-label, .ct-line-in, .ct-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
 
         /* ── Buttons ── */
         .ct-btn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:14px 26px; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.4px; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
@@ -286,12 +298,13 @@ export default function ContactPage() {
             style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/f_auto,q_auto,w_1600/v1777872031/PROCURE_cmjr84.jpg)' }}
           />
           <div className="wf-container ct-hero-inner">
-            <span className="wf-label" style={{ color: WF.green, display: 'block' }}>Get In Touch</span>
+            <span className="wf-label ct-anim-label" style={{ color: WF.green, display: 'block' }}>Get In Touch</span>
             <h1>
-              We&apos;d Love To <em>Hear From You</em>
+              <span className="ct-line"><span className="ct-line-in">We&apos;d Love To</span></span>
+              <span className="ct-line"><span className="ct-line-in"><em>Hear From You</em></span></span>
             </h1>
-            <p>Do you have a project in mind? We are just a call away and ready to help your business scale.</p>
-            <div className="ct-hero-actions">
+            <p className="ct-fade" style={{ '--d': '0.7s' } as React.CSSProperties}>Do you have a project in mind? We are just a call away and ready to help your business scale.</p>
+            <div className="ct-hero-actions ct-fade" style={{ '--d': '0.82s' } as React.CSSProperties}>
               <button type="button" onClick={openBook} className="ct-btn ct-btn-light">
                 Book a consultation <IconArrow />
               </button>
@@ -299,7 +312,7 @@ export default function ContactPage() {
                 Send a message <IconArrow />
               </a>
             </div>
-            <div className="ct-hero-meta">
+            <div className="ct-hero-meta ct-fade" style={{ '--d': '0.94s' } as React.CSSProperties}>
               <span><i />Spintex Road, Accra</span>
               <span><i />Mon – Fri, 8:00 AM – 4:00 PM</span>
               <span><i />Reply within 2 business hours</span>

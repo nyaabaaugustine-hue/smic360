@@ -199,13 +199,24 @@ export default function PortfolioPage() {
 
         /* ── Hero ── */
         .pf-hero { position: relative; overflow: hidden; background: ${WF.black}; color: ${WF.cream}; padding: 10.5rem 0 5.5rem; }
-        .pf-hero::before { content: ""; position: absolute; width: 640px; height: 640px; right: -180px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(76,224,167,0.2), transparent 68%); pointer-events: none; }
-        .pf-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.025)); pointer-events: none; }
-        .pf-hero-inner { position: relative; z-index: 1; max-width: 820px; }
+        .pf-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 35%; background-repeat: no-repeat; transform: scale(1.03); }
+        .pf-hero-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, rgba(7,3,3,0.9) 0%, rgba(7,3,3,0.72) 45%, rgba(7,3,3,0.36) 100%); pointer-events: none; }
+        .pf-hero::before { content: ""; position: absolute; z-index: 2; width: 640px; height: 640px; right: -180px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(76,224,167,0.2), transparent 68%); pointer-events: none; }
+        .pf-hero::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.025)); pointer-events: none; }
+        .pf-hero-inner { position: relative; z-index: 3; max-width: 820px; }
         .pf-hero h1 { font-family: 'Lora', serif; font-size: clamp(2.6rem, 6vw, 4.75rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.015em; color: ${WF.cream}; margin: 1.1rem 0 0; }
         .pf-hero h1 em { font-style: italic; color: ${WF.green}; }
         .pf-hero p { color: rgba(226,220,207,0.72); font-size: 1.125rem; line-height: 1.75; max-width: 38rem; margin-top: 1.5rem; }
-        @media (max-width: 768px) { .pf-hero { padding: 8.5rem 0 4rem; } .pf-hero p { font-size: 1rem; } }
+        @media (max-width: 768px) { .pf-hero { padding: 8.5rem 0 4rem; } .pf-hero p { font-size: 1rem; } .pf-hero-shade { background: linear-gradient(180deg, rgba(7,3,3,0.9) 0%, rgba(7,3,3,0.78) 55%, rgba(7,3,3,0.62) 100%); } }
+        /* Hero text entrance */
+        .pf-anim-label { animation: pfLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .pf-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+        .pf-line-in { display: inline-block; animation: pfLineUp 1s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
+        .pf-fade { animation: pfFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0.66s); }
+        @keyframes pfLabelIn { from { opacity: 0; letter-spacing: 3.4px; transform: translateY(6px); } to { opacity: 1; letter-spacing: 1.6px; transform: none; } }
+        @keyframes pfLineUp { from { opacity: 0; transform: translateY(115%); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pfFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .pf-anim-label, .pf-line-in, .pf-fade { animation: none !important; opacity: 1 !important; transform: none !important; } }
 
         /* ── Stats ── */
         .pf-stats { background: ${WF.dark}; padding: 4.25rem 0 4.5rem; border-top: 1px solid rgba(226,220,207,0.07); }
@@ -323,12 +334,17 @@ export default function PortfolioPage() {
 
       {/* Hero */}
       <section className="pf-hero">
+        <div
+          className="pf-hero-bg"
+          style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777865846/WhatsApp_Image_2026-05-03_at_7.46.18_PM_iyx0a0.jpg', 1600)})` }}
+        />
+        <div className="pf-hero-shade" />
         <div className="pf-container pf-hero-inner">
-          <span className="pf-label" style={{ color: WF.green }}>Our Work</span>
+          <span className="pf-label pf-anim-label" style={{ color: WF.green }}>Our Work</span>
           <h1>
-            Proven <em>Excellence</em>
+            <span className="pf-line"><span className="pf-line-in">Proven <em>Excellence</em></span></span>
           </h1>
-          <p>A showcase of integrated results across marketing, real estate, and procurement.</p>
+          <p className="pf-fade" style={{ '--d': '0.66s' } as React.CSSProperties}>A showcase of integrated results across marketing, real estate, and procurement.</p>
         </div>
       </section>
 

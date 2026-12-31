@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
+import { clImg } from '@/components/ui/cloudinary';
 
 const WF = {
   black: '#070303',
@@ -80,6 +81,15 @@ export default function SolutionsPage() {
         .wf-hero { background:${WF.black}; color:${WF.cream}; padding:4rem 0 5rem; position:relative; overflow:hidden; }
         .wf-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; color:${WF.cream}; }
         .wf-hero p { color:rgba(226,220,207,0.72); font-size:1.125rem; line-height:1.7; max-width:44rem; margin:1.5rem 0 2.5rem; }
+        /* Hero text entrance */
+        .sol-anim-label { animation: solLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .sol-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+        .sol-line-in { display: inline-block; animation: solLineUp 1s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
+        .sol-fade { animation: solFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0.68s); }
+        @keyframes solLabelIn { from { opacity: 0; letter-spacing: 3.4px; transform: translateY(6px); } to { opacity: 1; letter-spacing: 1.6px; transform: none; } }
+        @keyframes solLineUp { from { opacity: 0; transform: translateY(115%); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes solFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .sol-anim-label, .sol-line-in, .sol-fade { animation: none !important; opacity: 1 !important; transform: none !important; } }
         .wf-btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:${WF.cream}; color:${WF.black}; text-decoration:none; border:none; cursor:pointer; transition:transform .2s, box-shadow .2s; }
         .wf-btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(226,220,207,0.25); }
         .wf-btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:4px; background:transparent; color:${WF.cream}; text-decoration:none; border:1px solid rgba(226,220,207,0.3); cursor:pointer; transition:background .2s, border-color .2s; }
@@ -107,21 +117,21 @@ export default function SolutionsPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'SMIC360 Solutions', provider: { '@type': 'Organization', name: 'SMIC360 Limited' }, areaServed: 'Ghana', serviceType: ['Advertising & Marketing', 'Real Estate Development', 'Procurement & Supply'] }) }} />
 
         {/* Hero */}
-        <section className="wf-hero">
-          <div className="wf-container">
-            <span className="wf-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
+        <section className="wf-hero" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778496968/xcz_o35zcw.jpg', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
+          <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
+            <span className="wf-label sol-anim-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
               Our Expertise
             </span>
             <h1>
-              Our Core Solutions: A Fully Integrated 360°{' '}
-              <em style={{ fontStyle: 'italic', color: WF.cream }}>Approach</em>
+              <span className="sol-line"><span className="sol-line-in">Our Core Solutions: A Fully Integrated 360°{' '}<em style={{ fontStyle: 'italic', color: WF.cream }}>Approach</em></span></span>
             </h1>
-            <p>
+            <p className="sol-fade" style={{ '--d': '0.68s' } as React.CSSProperties}>
               At SMIC360, we drive growth by aligning strategy with execution across three critical
               business pillars. We eliminate fragmentation by providing seamless, results-driven
               experiences across the entire value chain.
             </p>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <div className="sol-fade" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', '--d': '0.8s' } as React.CSSProperties}>
               <button onClick={openBook} className="wf-btn wf-btn-primary">
                 Book a free call
               </button>

@@ -94,75 +94,300 @@ function Lightbox({ imgs, index, onClose }: { imgs: typeof images; index: number
 }
 
 /* ── Inquiry Modal ── */
+function localToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function addDays(iso: string, n: number) {
+  const d = new Date(`${iso}T00:00:00`);
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function InquiryModal({ onClose }: { onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [checkin, setCheckin] = useState('');
   const [checkout, setCheckout] = useState('');
+  const cardRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     setMounted(true);
+    const prev = document.activeElement as HTMLElement | null;
     const w = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.style.paddingRight = w + 'px';
-    return () => { document.documentElement.style.overflow = ''; document.documentElement.style.paddingRight = ''; };
+    const focusTimer = setTimeout(() => cardRef.current?.focus(), 60);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const root = cardRef.current;
+        if (!root) return;
+        const list = Array.from(
+          root.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (list.length === 0) return;
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === root)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKey);
+      document.documentElement.style.overflow = '';
+      document.documentElement.style.paddingRight = '';
+      prev?.focus?.();
+    };
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError('');
+    const fd = new FormData(e.currentTarget);
+    if (!checkin || !checkout) {
+      setError('Pick your check-in and check-out dates.');
+      return;
+    }
+    if (checkout <= checkin) {
+      setError('Check-out must be after check-in.');
+      return;
+    }
     setLoading(true);
     try {
-      const res = await fetch('/forms.php', { method: 'POST', body: new FormData(e.currentTarget as HTMLFormElement), headers: { Accept: 'application/json' } });
-      if (res.ok) setDone(true);
-    } catch {}
+      const res = await fetch('/forms.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      if (res.ok) {
+        setDone(true);
+      } else {
+        setError('Could not send your inquiry. Please try again or WhatsApp us at 024 478 3099.');
+      }
+    } catch {
+      setError('Could not send your inquiry. Check your connection and try again, or WhatsApp us at 024 478 3099.');
+    }
     setLoading(false);
   };
 
   if (!mounted) return null;
 
-  const inputStyle = { width: '100%', padding: '12px 14px', borderRadius: 4, border: `1px solid rgba(7,3,3,0.15)`, background: WF.paper, color: WF.black, fontSize: 14, outline: 'none', fontFamily: "'Inter', sans-serif" };
-  const labelStyle = { display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' as const, color: 'rgba(7,3,3,0.55)', marginBottom: 6 };
+  const today = localToday();
+  const minCheckout = checkin ? addDays(checkin, 1) : today;
 
   return createPortal(
-    <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} style={{ position: 'fixed', inset: 0, background: 'rgba(7,3,3,0.9)', backdropFilter: 'blur(4px)', zIndex: 999999, overflowY: 'auto', padding: '40px 20px', display: 'flex', alignItems: 'flex-start', justifyContent: 'center' }}>
-      <div onClick={(e) => e.stopPropagation()} style={{ background: WF.paper, width: '100%', maxWidth: 540, borderRadius: 8, overflow: 'hidden', boxShadow: '0 24px 80px rgba(0,0,0,0.4)', borderTop: `4px solid ${WF.green}`, margin: 'auto' }}>
+    <div
+      className="inq-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inq-title"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <style>{`
+        .inq-overlay {
+          position: fixed; inset: 0; z-index: 2147483647;
+          background: rgba(7,3,3,0.84);
+          -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+          display: flex; align-items: flex-start; justify-content: center;
+          padding: 24px 16px; overflow-y: auto;
+          font-family: 'Inter', sans-serif;
+        }
+        .inq-card {
+          position: relative; width: 100%; max-width: 560px; margin: auto;
+          background: #fdfaf8; color: #070303;
+          border-radius: 20px; overflow: hidden;
+          box-shadow: 0 32px 90px rgba(0,0,0,0.5);
+          outline: none;
+          animation: inqIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
+        }
+        @keyframes inqIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+        .inq-head {
+          position: relative; background: #0e0b0a; color: #e2dccf;
+          padding: 30px 34px 24px; border-bottom: 3px solid #4ce0a7;
+        }
+        .inq-eyebrow {
+          display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+          letter-spacing: 1.6px; text-transform: uppercase; color: #4ce0a7; margin-bottom: 10px;
+        }
+        .inq-title {
+          font-family: 'Lora', serif; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 600;
+          line-height: 1.15; color: #e2dccf; margin: 0; padding-right: 44px;
+        }
+        .inq-sub {
+          font-size: 0.9rem; line-height: 1.65; color: rgba(226,220,207,0.68);
+          margin: 10px 0 0; max-width: 44ch;
+        }
+        .inq-close {
+          position: absolute; top: 20px; right: 20px;
+          width: 38px; height: 38px; border-radius: 50%;
+          background: rgba(226,220,207,0.08); border: 1px solid rgba(226,220,207,0.22);
+          color: #e2dccf; display: flex; align-items: center; justify-content: center;
+          cursor: pointer; font-size: 15px; line-height: 1;
+          transition: background 0.2s, transform 0.2s;
+        }
+        .inq-close:hover { background: rgba(226,220,207,0.18); transform: rotate(90deg); }
+        .inq-body { padding: 26px 34px 30px; }
+        .inq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .inq-group { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; min-width: 0; }
+        .inq-label {
+          font-family: 'Geist', sans-serif; font-size: 11px; font-weight: 600;
+          letter-spacing: 1.2px; text-transform: uppercase; color: rgba(7,3,3,0.62);
+        }
+        .inq-input {
+          width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px;
+          border: 1px solid rgba(7,3,3,0.14); background: #fff; color: #070303;
+          font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .inq-input::placeholder { color: rgba(7,3,3,0.35); }
+        .inq-input:focus { border-color: #070303; box-shadow: 0 0 0 3px rgba(76,224,167,0.45); }
+        textarea.inq-input { resize: vertical; min-height: 92px; }
+        .inq-error {
+          font-size: 13px; line-height: 1.5; color: #912018;
+          background: #fef0ee; border: 1px solid #f7c7c0;
+          border-radius: 10px; padding: 10px 14px; margin: 0 0 14px;
+        }
+        .inq-submit {
+          width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+          padding: 15px 22px; border: 0; border-radius: 10px;
+          background: #4ce0a7; color: #070303;
+          font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+          cursor: pointer; transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .inq-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(76,224,167,0.35); }
+        .inq-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+        .inq-privacy { text-align: center; font-size: 12px; line-height: 1.6; color: rgba(7,3,3,0.55); margin: 12px 0 0; }
+        .inq-privacy a { color: #070303; text-decoration: underline; }
+        .inq-close:focus-visible, .inq-submit:focus-visible, .inq-btn:focus-visible { outline: 2px solid #4ce0a7; outline-offset: 2px; }
+        .inq-success { padding: 48px 34px 40px; text-align: center; }
+        .inq-success-icon {
+          width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%;
+          background: #070303; color: #4ce0a7;
+          display: flex; align-items: center; justify-content: center; font-size: 26px;
+        }
+        .inq-success .inq-title { padding-right: 0; color: #070303; margin-bottom: 12px; }
+        .inq-success p { color: rgba(7,3,3,0.65); font-size: 0.95rem; line-height: 1.7; max-width: 40ch; margin: 0 auto; }
+        .inq-success-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+        .inq-btn {
+          display: inline-flex; align-items: center; justify-content: center;
+          font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 0.4px;
+          padding: 12px 22px; border-radius: 8px; text-decoration: none; cursor: pointer;
+          transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+        .inq-btn-primary { background: #070303; color: #e2dccf; border: 1px solid #070303; }
+        .inq-btn-primary:hover { background: #0e0b0a; transform: translateY(-1px); }
+        .inq-btn-ghost { background: transparent; color: #070303; border: 1px solid rgba(7,3,3,0.22); }
+        .inq-btn-ghost:hover { border-color: #070303; background: rgba(7,3,3,0.04); }
+        @media (max-width: 560px) {
+          .inq-head { padding: 24px 20px 20px; }
+          .inq-body { padding: 22px 20px 24px; }
+          .inq-row { grid-template-columns: 1fr; gap: 0; }
+          .inq-success { padding: 40px 20px 32px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .inq-card { animation: none; }
+          .inq-close, .inq-submit, .inq-btn { transition: none; }
+        }
+      `}</style>
+      <div
+        className="inq-card"
+        ref={cardRef}
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
         {!done ? (
           <>
-            <div style={{ padding: '28px 32px 20px', borderBottom: '1px solid rgba(226,220,207,0.15)' }}>
-              <button type="button" onClick={onClose} aria-label="Close booking form" style={{ position: 'absolute', top: 16, right: 16, width: 32, height: 32, borderRadius: '50%', background: 'rgba(7,3,3,0.06)', border: 'none', color: WF.black, fontSize: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
-              <h2 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 600, color: WF.black, marginBottom: 4 }}>Book Your Stay</h2>
-              <p style={{ fontSize: 13, color: 'rgba(7,3,3,0.55)' }}>Christie's Homestay — Accra, Ghana</p>
+            <div className="inq-head">
+              <button type="button" className="inq-close" onClick={onClose} aria-label="Close">✕</button>
+              <span className="inq-eyebrow">Christie&apos;s Homestay</span>
+              <h2 className="inq-title" id="inq-title">Book Your Stay</h2>
+              <p className="inq-sub">Accra, Ghana — tell us your dates and we will confirm availability within 2 business hours.</p>
             </div>
-            <form onSubmit={handleSubmit} style={{ padding: '24px 32px 32px' }}>
+            <form className="inq-body" onSubmit={handleSubmit}>
               <input type="hidden" name="_form" value="homestay" />
               <input type="hidden" name="property" value="Christie's Homestay" />
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 14 }}>
-                <div><label style={labelStyle}>Check-in Date</label><input type="date" name="checkin" value={checkin} onChange={(e) => setCheckin(e.target.value)} required min={new Date().toISOString().split('T')[0]} style={inputStyle} /></div>
-                <div><label style={labelStyle}>Check-out Date</label><input type="date" name="checkout" value={checkout} onChange={(e) => setCheckout(e.target.value)} required min={checkin || new Date().toISOString().split('T')[0]} style={inputStyle} /></div>
+              <div className="inq-row">
+                <div className="inq-group">
+                  <label className="inq-label" htmlFor="inq-checkin">Check-in Date *</label>
+                  <input className="inq-input" id="inq-checkin" type="date" name="checkin" value={checkin} onChange={(e) => { setCheckin(e.target.value); setError(''); }} required min={today} />
+                </div>
+                <div className="inq-group">
+                  <label className="inq-label" htmlFor="inq-checkout">Check-out Date *</label>
+                  <input className="inq-input" id="inq-checkout" type="date" name="checkout" value={checkout} onChange={(e) => { setCheckout(e.target.value); setError(''); }} required min={minCheckout} />
+                </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, marginBottom: 14 }}>
-                <div><label style={labelStyle}>Full Name *</label><input type="text" name="name" placeholder="Your full name" required style={inputStyle} /></div>
-                <div><label style={labelStyle}>Guests</label><select name="guests" style={inputStyle}>{[1,2,3,4,5,6].map((n) => <option key={n} value={n}>{n} {n === 1 ? 'Guest' : 'Guests'}</option>)}</select></div>
+              <div className="inq-row">
+                <div className="inq-group">
+                  <label className="inq-label" htmlFor="inq-name">Full Name *</label>
+                  <input className="inq-input" id="inq-name" type="text" name="name" placeholder="Your full name" required autoComplete="name" />
+                </div>
+                <div className="inq-group">
+                  <label className="inq-label" htmlFor="inq-guests">Guests</label>
+                  <select className="inq-input" id="inq-guests" name="guests">
+                    {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} {n === 1 ? 'Guest' : 'Guests'}</option>)}
+                  </select>
+                </div>
               </div>
-              <div style={{ marginBottom: 14 }}><label style={labelStyle}>Phone / WhatsApp *</label><input type="tel" name="phone" placeholder="024 XXX XXXX" required style={inputStyle} /></div>
-              <div style={{ marginBottom: 14 }}><label style={labelStyle}>Email</label><input type="email" name="email" placeholder="your@email.com" style={inputStyle} /></div>
-              <div style={{ marginBottom: 18 }}><label style={labelStyle}>Special Requests</label><textarea name="message" placeholder="Airport pickup, specific room type, dietary needs…" rows={3} style={{ ...inputStyle, resize: 'vertical' }} /></div>
-              <button type="submit" disabled={loading} style={{ width: '100%', padding: '13px 24px', background: WF.black, color: WF.cream, border: 'none', borderRadius: 4, fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1 }}>
+              <div className="inq-row">
+                <div className="inq-group">
+                  <label className="inq-label" htmlFor="inq-phone">Phone / WhatsApp *</label>
+                  <input className="inq-input" id="inq-phone" type="tel" name="phone" placeholder="024 XXX XXXX" required autoComplete="tel" inputMode="tel" />
+                </div>
+                <div className="inq-group">
+                  <label className="inq-label" htmlFor="inq-email">Email</label>
+                  <input className="inq-input" id="inq-email" type="email" name="email" placeholder="your@email.com" autoComplete="email" inputMode="email" />
+                </div>
+              </div>
+              <div className="inq-group">
+                <label className="inq-label" htmlFor="inq-message">Special Requests</label>
+                <textarea className="inq-input" id="inq-message" name="message" placeholder="Airport pickup, arrival time, dietary needs…" rows={3} />
+              </div>
+              {error && <p className="inq-error" role="alert">{error}</p>}
+              <button type="submit" className="inq-submit" disabled={loading}>
                 {loading ? 'Sending…' : 'Send Inquiry →'}
               </button>
-              <p style={{ fontSize: 12, color: 'rgba(7,3,3,0.6)', lineHeight: 1.6, marginTop: 12 }}>
-                We use these details only to respond to your stay enquiry. See our <a href="/privacy" style={{ color: WF.black, textDecoration: 'underline' }}>Privacy Policy</a>.
+              <p className="inq-privacy">
+                We use these details only to respond to your stay enquiry. See our <a href="/privacy">Privacy Policy</a>.
               </p>
             </form>
           </>
         ) : (
-          <div style={{ padding: '60px 32px', textAlign: 'center' }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
-            <h2 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 600, color: WF.black, marginBottom: 8 }}>Inquiry Sent!</h2>
-            <p style={{ color: 'rgba(7,3,3,0.55)', marginBottom: 24 }}>Our team will get back to you within 2 business hours.</p>
-            <button onClick={onClose} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '12px 24px', background: WF.black, color: WF.cream, border: 'none', borderRadius: 4, cursor: 'pointer' }}>Close</button>
+          <div className="inq-success" role="status">
+            <div className="inq-success-icon" aria-hidden="true">✓</div>
+            <h2 className="inq-title" id="inq-title">Inquiry Sent</h2>
+            <p>Our team will get back to you within 2 business hours.</p>
+            <div className="inq-success-btns">
+              <button type="button" className="inq-btn inq-btn-primary" onClick={onClose}>Close</button>
+              <a
+                className="inq-btn inq-btn-ghost"
+                href="https://wa.me/233244783099?text=Hi%2C%20I%20just%20sent%20a%20stay%20enquiry%20for%20Christie%27s%20Homestay."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Us
+              </a>
+              <a href="tel:0244783099" className="inq-btn inq-btn-ghost">
+                Call Us
+              </a>
+            </div>
           </div>
         )}
       </div>

@@ -10,6 +10,7 @@ export default function BrandingWorksPage() {
       heroEm="Works"
       heroDesc="From concept to execution — we craft brand identities that are bold, memorable, and built to win in the Ghanaian market."
       heroImg="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777199309/VCC_dl6ehf.jpg"
+      heroBgImage="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778496968/xcz_o35zcw.jpg"
       overview="Great branding is not just a logo — it is the total experience your customers have with your business. At SMIC360, our branding team digs deep into your business goals, target audience, and competitive landscape to craft identities that are authentic, distinctive, and commercially powerful. Whether you are launching a new brand or refreshing a legacy one, we deliver creative work that commands attention and builds lasting equity."
       services={[
         {
