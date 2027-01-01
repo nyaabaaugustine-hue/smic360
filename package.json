@@ -40,7 +40,7 @@
   },
   "scripts": {
     "dev": "next dev -p 4028",
-    "build": "next build && node -e \"require('fs').copyFileSync('.htaccess', 'out/.htaccess'); require('fs').copyFileSync('chat-api.php', 'out/chat-api.php')\"",
+    "build": "next build",
     "start": "next dev -p 4028",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
@@ -53,11 +53,12 @@
     "@heroicons/react": "^2.2.0",
     "@tailwindcss/forms": "^0.5.10",
     "@tailwindcss/typography": "^0.5.16",
+    "deepl-node": "^2.2.0",
+    "lucide-react": "^1.7.0",
     "next": "15.1.11",
     "react": "19.0.3",
     "react-dom": "19.0.3",
-    "recharts": "^2.15.2",
-    "lucide-react": "^1.7.0"
+    "recharts": "^2.15.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

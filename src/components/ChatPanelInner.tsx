@@ -120,9 +120,7 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
         role: m.type === 'bot' ? 'assistant' : 'user',
         content: m.text,
       }));
-      const isLocalhost = typeof window !== 'undefined' && window.location.hostname === 'localhost';
-      const apiUrl = isLocalhost ? '/api/chat' : '/chat-api.php';
-      const res = await fetch(apiUrl, {
+      const res = await fetch('/api/chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: [...history, { role: 'user', content: trimmed }] }),
@@ -347,7 +345,7 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
           z-index: 9996;
         }
         #s360-chat {
-          position: fixed; right: 22px; bottom: 94px; z-index: 9997;
+          position: fixed; right: 22px; bottom: 94px; z-index: 10000;
           width: min(380px, calc(100vw - 44px));
           max-height: calc(100dvh - 140px);
           background: #fdfaf8; border-radius: 16px;
@@ -620,7 +618,7 @@ export default function ChatPanel({ hideFloatingButtons = false }: ChatPanelProp
               />
             </div>
             <div className="cp-info">
-              <h4>Abena · SMIC360 Receptionist</h4>
+              <h4>Abena · Receptionist</h4>
               <p>AI-powered · Replies instantly</p>
             </div>
             <span className="cp-dot" />
