@@ -1,7 +1,8 @@
 'use client';
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
-type Language = 'en' | 'fr' | 'es' | 'de';
+export type Language = 'en' | 'fr' | 'es' | 'de';
 
 interface Translations {
   [key: string]: string;
@@ -162,6 +163,150 @@ const translations: Record<Language, Translations> = {
   },
 };
 
+type Dictionary = Record<string, string>;
+type LoadedDictionary = { lang: Language; data: Dictionary };
+
+const dictionaryCache: Partial<Record<Language, Dictionary>> = {};
+const textState = new WeakMap<Text, { source: string; rendered: string; lead: string; trail: string }>();
+const attrState = new WeakMap<Element, Map<string, { source: string; rendered: string }>>();
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'SVG']);
+const TRANSLATE_ATTRS = ['placeholder', 'aria-label', 'title'];
+
+function normalizeText(value: string) {
+  return value.replace(/\s+/g, ' ').trim();
+}
+
+function isSkippedNode(node: Node) {
+  const el = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+  if (!el) return true;
+  if (SKIP_TAGS.has(el.tagName)) return true;
+  if (el.closest('[data-no-translate]')) return true;
+  return false;
+}
+
+function translateTextNode(node: Text, dict: Dictionary) {
+  const raw = node.nodeValue || '';
+  const trimmed = normalizeText(raw);
+  if (!trimmed) return;
+  const lead = raw.match(/^\s*/)?.[0] ?? '';
+  const trail = raw.match(/\s*$/)?.[0] ?? '';
+  let state = textState.get(node);
+  if (!state || raw !== state.rendered) {
+    state = { source: trimmed, rendered: raw, lead, trail };
+    textState.set(node, state);
+  }
+  const translated = dict[state.source];
+  const next = `${lead}${translated ?? state.source}${trail}`;
+  if (node.nodeValue !== next) node.nodeValue = next;
+  state.rendered = next;
+  state.lead = lead;
+  state.trail = trail;
+}
+
+function translateElementAttrs(el: Element, dict: Dictionary) {
+  let states = attrState.get(el);
+  for (const attr of TRANSLATE_ATTRS) {
+    const raw = el.getAttribute(attr);
+    if (!raw) continue;
+    const source = normalizeText(raw);
+    if (!source) continue;
+    if (!states) {
+      states = new Map();
+      attrState.set(el, states);
+    }
+    let state = states.get(attr);
+    if (!state || raw !== state.rendered) {
+      state = { source, rendered: raw };
+      states.set(attr, state);
+    }
+    const next = dict[state.source] ?? state.source;
+    if (raw !== next) el.setAttribute(attr, next);
+    state.rendered = next;
+  }
+}
+
+function translateRoot(root: Node, dict: Dictionary) {
+  if (root.nodeType === Node.TEXT_NODE) {
+    if (!isSkippedNode(root)) translateTextNode(root as Text, dict);
+    return;
+  }
+  if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return isSkippedNode(node) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+      if (isSkippedNode(node)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  let current = walker.currentNode;
+  while (current) {
+    if (current.nodeType === Node.TEXT_NODE) translateTextNode(current as Text, dict);
+    else if (current.nodeType === Node.ELEMENT_NODE) translateElementAttrs(current as Element, dict);
+    current = walker.nextNode();
+  }
+}
+
+function restoreAllTranslations() {
+  if (typeof document === 'undefined' || !document.body) return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let current = walker.nextNode();
+  while (current) {
+    if (current.nodeType === Node.TEXT_NODE) {
+      const node = current as Text;
+      const state = textState.get(node);
+      if (state && node.nodeValue === state.rendered) {
+        node.nodeValue = `${state.lead}${state.source}${state.trail}`;
+      }
+    } else if (current.nodeType === Node.ELEMENT_NODE) {
+      const el = current as Element;
+      const states = attrState.get(el);
+      if (states) {
+        for (const [attr, state] of states) {
+          if (el.getAttribute(attr) === state.rendered) el.setAttribute(attr, state.source);
+        }
+      }
+    }
+    current = walker.nextNode();
+  }
+}
+
+function DomTranslator({ language, dictionary }: { language: Language; dictionary: LoadedDictionary | null }) {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (language === 'en' || !dictionary || dictionary.lang !== language) return;
+    const dict = dictionary.data;
+    translateRoot(document.body, dict);
+
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        if (mutation.type === 'characterData') {
+          const node = mutation.target;
+          if (node.nodeType === Node.TEXT_NODE && !isSkippedNode(node)) {
+            translateTextNode(node as Text, dict);
+          }
+        } else if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE || node.nodeType === Node.ELEMENT_NODE) {
+              translateRoot(node, dict);
+            }
+          });
+        }
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    return () => {
+      observer.disconnect();
+      restoreAllTranslations();
+    };
+  }, [language, dictionary, pathname]);
+
+  return null;
+}
+
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
@@ -172,13 +317,42 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>('en');
+  const [dictionary, setDictionary] = useState<LoadedDictionary | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem('smic-language') as Language;
     if (saved && translations[saved]) {
       setLanguage(saved);
+      document.documentElement.lang = saved;
     }
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (language === 'en') {
+      setDictionary(null);
+      return;
+    }
+    const cached = dictionaryCache[language];
+    if (cached) {
+      setDictionary({ lang: language, data: cached });
+      return;
+    }
+    setDictionary(null);
+    fetch(`/locales/${language}.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Dictionary | null) => {
+        if (!data || typeof data !== 'object') return;
+        dictionaryCache[language] = data;
+        if (!cancelled) setDictionary({ lang: language, data });
+      })
+      .catch(() => {
+        /* translation file unavailable; keep English */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);
@@ -192,6 +366,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>
+      <DomTranslator language={language} dictionary={dictionary} />
       {children}
     </LanguageContext.Provider>
   );
