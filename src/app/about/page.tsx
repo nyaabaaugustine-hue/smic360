@@ -438,8 +438,9 @@ export default function AboutPage() {
         </section>
 
         {/* Vision & Mission */}
-        <section className="wf-section" style={{ background: WF.sand }}>
-          <div className="wf-container">
+        <section className="wf-section" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1798777083/strategy-vision-planning-process-tactic-concept_53876-120126_oaqx9m.jpg', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
+          <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
               <span className="wf-label" style={{ color: WF.green }}>Our foundation</span>
               <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem' }}>
