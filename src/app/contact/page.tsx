@@ -182,16 +182,16 @@ export default function ContactPage() {
         .ct-hero-meta span { display:inline-flex; align-items:center; gap:.5rem; }
         .ct-hero-meta i { width:6px; height:6px; border-radius:50%; background:${WF.green}; flex-shrink:0; }
         /* Hero text entrance */
-        .ct-anim-label { animation: ctLabelIn .8s cubic-bezier(0.22,1,0.36,1) .35s both; }
+        .hero-anim-label { animation: heroLabelIn .8s cubic-bezier(0.22,1,0.36,1) .35s both; }
         .ct-line { display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
-        .ct-line-in { display:inline-block; animation: ctLineUp 1s cubic-bezier(0.22,1,0.36,1) both; }
-        .ct-line:nth-child(1) .ct-line-in { animation-delay:.45s; }
-        .ct-line:nth-child(2) .ct-line-in { animation-delay:.57s; }
-        .hero-fade { animation: ctFadeUp .8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, .7s); }
-        @keyframes ctLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
-        @keyframes ctLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
-        @keyframes ctFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
-        @media (prefers-reduced-motion: reduce) { .ct-anim-label, .ct-line-in, .hero-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
+        .hero-line-in { display:inline-block; animation: heroLineUp 1s cubic-bezier(0.22,1,0.36,1) both; }
+        .ct-line:nth-child(1) .hero-line-in { animation-delay:.45s; }
+        .ct-line:nth-child(2) .hero-line-in { animation-delay:.57s; }
+        .hero-fade { animation: heroFadeUp .8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, .7s); }
+        @keyframes heroLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
+        @keyframes heroLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
+        @keyframes heroFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .hero-anim-label, .hero-line-in, .hero-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
 
         /* ── Buttons ── */
         .ct-btn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:14px 26px; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.4px; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
