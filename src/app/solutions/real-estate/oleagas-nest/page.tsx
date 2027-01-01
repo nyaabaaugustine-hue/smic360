@@ -104,7 +104,7 @@ export default function OleagasNestPage() {
           <p style={{ color: 'rgba(226,220,207,0.55)', fontSize: 15, marginBottom: 28, lineHeight: 1.7 }}>Contact our team for availability, rates, and booking details.</p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={() => setBookOpen(true)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: WF.cream, color: WF.black, border: 'none', borderRadius: 4, cursor: 'pointer' }}>Book a Stay</button>
-            <a href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire%20about%20Oleaga%27s%20Nest." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp Us</a>
+            <a href="https://wa.me/233244783099?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire%20about%20Oleaga%27s%20Nest." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp Us</a>
           </div>
         </div>
       </section>

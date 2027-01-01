@@ -122,7 +122,7 @@ export default function PhoenixEnclavePage() {
           </p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <button onClick={() => setBookOpen(true)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: WF.cream, color: WF.black, border: 'none', borderRadius: 4, cursor: 'pointer' }}>Book a Site Visit</button>
-            <a href="tel:+233203361155" style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>+233 20 336 1155</a>
+            <a href="tel:+233244783099" style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>024 478 3099</a>
           </div>
         </div>
       </section>
@@ -158,7 +158,7 @@ export default function PhoenixEnclavePage() {
         <div className="wf-container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 20, textAlign: 'center' }}>
             {[
-              { num: '30', suf: '', label: 'Gallery Photos', sub: 'Curated collection' },
+              { num: String(galleryImages.length), suf: '', label: 'Gallery Photos', sub: 'Curated collection' },
               { num: '24', suf: '', label: 'Phase I Units', sub: 'Now complete' },
               { num: '24/7', suf: '', label: 'Gated Security', sub: 'Round the clock' },
               { num: 'Accra', suf: '', label: 'Prime Location', sub: 'Spintex Road' },
@@ -229,11 +229,11 @@ export default function PhoenixEnclavePage() {
             Seen enough? Let's get you <em style={{ fontStyle: 'italic', color: WF.green }}>a unit</em>
           </h2>
           <p style={{ color: 'rgba(226,220,207,0.55)', fontSize: 15, marginBottom: 28, lineHeight: 1.7 }}>
-            Limited units available in Phase 2. Book a private site visit or call our team today.
+            Limited units available in Phase II. Book a private site visit or call our team today.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={() => setBookOpen(true)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: WF.cream, color: WF.black, border: 'none', borderRadius: 4, cursor: 'pointer' }}>Book A Site Visit</button>
-            <a href="tel:+233203361155" style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>+233 20 336 1155</a>
+            <a href="tel:+233244783099" style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>024 478 3099</a>
           </div>
         </div>
       </section>

@@ -301,8 +301,7 @@ export default function FAQPage() {
                   </button>
                   <div className="fq-help-links">
                     <a href="mailto:christie@smic360.com">christie@smic360.com</a>
-                    <a href="tel:+233203361155">020 336 1155</a>
-                    <a href="tel:+233541665108">054 166 5108</a>
+                    <a href="tel:+233244783099">024 478 3099</a>
                     <span>Verostina House, Community 18, Spintex Road, Accra</span>
                   </div>
                 </div>

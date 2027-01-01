@@ -38,6 +38,7 @@ export default function SolutionsPage() {
         { title: 'Media & Production', desc: 'We maximize your reach through expert media buying, out-of-home (OOH) execution, and high-quality print management.' },
       ],
       img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif',
+      href: '/solutions/marketing',
       cta: { label: 'Book A Consultation →', href: null },
     },
     {
@@ -53,7 +54,8 @@ export default function SolutionsPage() {
         { title: 'Hospitality Services', desc: 'We provide concierge-level support for short-term rentals and guest services.' },
       ],
       img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg',
-      cta: { label: '🏡 The Phoenix Enclave →', href: '/christies-homestay' },
+      href: '/solutions/real-estate',
+      cta: { label: '🏡 The Phoenix Enclave →', href: '/the-phoenix-enclave' },
     },
     {
       num: 'III',
@@ -67,6 +69,7 @@ export default function SolutionsPage() {
         { title: 'Diverse Sourcing Capabilities', desc: 'Industrial & Commercial (machinery, tools, PPE); Construction Materials (cement, steel, roofing, electrical); Bulk Commodities (industrial and edible salt); Household & Specialized Items (appliances, custom-order products).' },
       ],
       img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777655037/360sm_mqzf0p.png',
+      href: '/solutions/procurement',
       cta: { label: 'Request a Quote →', href: null },
     },
   ];
@@ -152,7 +155,7 @@ export default function SolutionsPage() {
                 </div>
                 <div style={{ order: i % 2 === 1 ? 1 : 2 }}>
                   <div className="sub">Division {p.num} · {p.tag}</div>
-                  <h3>{p.title}</h3>
+                  <h3><Link href={p.href} style={{ color: 'inherit', textDecoration: 'none' }}>{p.title} →</Link></h3>
                   <p style={{ fontStyle: 'italic', color: WF.green, fontWeight: 500 }}>{p.sub}</p>
                   <p>{p.desc}</p>
                   <ul>

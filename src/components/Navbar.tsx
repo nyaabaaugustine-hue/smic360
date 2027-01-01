@@ -384,9 +384,9 @@ export default function Navbar({ onBookClick }: NavbarProps) {
           </ul>
 
           <ul className="fs-meta">
-            <li><a href="tel:+233203361155">+233 20 336 1155</a></li>
+            <li><a href="tel:+233244783099">024 478 3099</a></li>
             <li><a href="mailto:info@smic360.com">info@smic360.com</a></li>
-            <li><a href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire.">WhatsApp</a></li>
+            <li><a href="https://wa.me/233244783099?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire.">WhatsApp</a></li>
             <li><button onClick={() => { onBookClick(); setMobileOpen(false); }} style={{ background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>Book a call</button></li>
           </ul>
         </nav>

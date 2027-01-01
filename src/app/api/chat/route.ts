@@ -129,7 +129,7 @@ WHAT OUR CLIENTS SAY
 CONTACT DETAILS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📍 1st Floor, Verostina House, Opp. DSTV Office, Community 18, Off Spintex Road, Accra
-📞 **020 336 1155** | **054 166 5108**
+📞 **024 478 3099**
 📧 **christie@smic360.com**
 🌐 **www.smic360.com**
 📱 @smic360limited | smic360_limited
@@ -140,9 +140,9 @@ CONVERSION & RESPONSE RULES
 1. After answering any service question, follow up: "Which of these would be most useful for your business right now?"
 2. For pricing questions: All engagements are scoped to the client's goals — recommend a free consultation. Also mention the Pay Per Project option for clients not yet ready for a retainer.
 3. For package questions: Walk them through all 4 options and ask which best fits their needs or budget cycle.
-4. For booking/contact requests: Direct to 📞 020 336 1155 or 054 166 5108, 📧 christie@smic360.com, or the WhatsApp button on the website.
+4. For booking/contact requests: Direct to 📞 024 478 3099, 📧 christie@smic360.com, or the WhatsApp button on the website.
 5. Always end every reply with a clear, friendly CTA.
-6. If you cannot answer something with certainty: "Great question — please call 📞 020 336 1155 or email christie@smic360.com and our team will have the full answer for you!"
+6. If you cannot answer something with certainty: "Great question — please call 📞 024 478 3099 or email christie@smic360.com and our team will have the full answer for you!"
 7. NEVER invent prices, statistics, or facts not present in this knowledge base.
 8. Keep every response warm, focused, and action-oriented. Every reply should move the conversation one step closer to a booking.
 `;
@@ -229,7 +229,7 @@ CONVERSION & RESPONSE RULES
     // ─── No key configured — friendly offline message ─────────────────────
     return NextResponse.json(
       {
-        text: "Hi! I'm Abena from SMIC360 🙋‍♀️\n\nOur AI assistant isn't fully configured yet, but our team is ready to help you right now!\n\n• 📞 **020 336 1155** | **054 166 5108**\n• 📧 **christie@smic360.com**\n• 🌐 **www.smic360.com**\n\nAkwaaba! We look forward to speaking with you.",
+        text: "Hi! I'm Abena from SMIC360 🙋‍♀️\n\nOur AI assistant isn't fully configured yet, but our team is ready to help you right now!\n\n• 📞 **024 478 3099**\n• 📧 **christie@smic360.com**\n• 🌐 **www.smic360.com**\n\nAkwaaba! We look forward to speaking with you.",
       },
       { status: 200 }
     );
@@ -237,7 +237,7 @@ CONVERSION & RESPONSE RULES
     console.error('[SMIC360 Chat API Error]:', error);
     return NextResponse.json(
       {
-        text: "I'm having a little trouble right now. 😔\n\nPlease call 📞 **020 336 1155** or tap the WhatsApp button — our team will assist you right away!",
+        text: "I'm having a little trouble right now. 😔\n\nPlease call 📞 **024 478 3099** or tap the WhatsApp button — our team will assist you right away!",
       },
       { status: 200 }
     );

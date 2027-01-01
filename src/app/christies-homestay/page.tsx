@@ -445,7 +445,7 @@ export default function ChristiesHomestayPage() {
           </div>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <button onClick={() => setInquiryOpen(true)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: WF.cream, color: WF.black, border: 'none', borderRadius: 4, cursor: 'pointer' }}>Book Your Stay</button>
-            <a href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp Us</a>
+            <a href="https://wa.me/233244783099?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 28px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp Us</a>
           </div>
         </div>
       </section>
@@ -464,7 +464,7 @@ export default function ChristiesHomestayPage() {
                 All units are fully air-conditioned, equipped with a complete kitchen, high-speed Wi-Fi, and smart TV. Housekeeping is available on request, and our team is available 24/7 to ensure your stay is seamless.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
-                {[{ label: 'Location', val: 'Spintex Road, Accra' }, { label: 'Bedrooms', val: '3' }, { label: 'Guests', val: 'Up to 6' }, { label: 'Bathrooms', val: '3' }, { label: 'Rating', val: '5-Star' }, { label: 'Airport', val: '25 min' }].map((m) => (
+                {[{ label: 'Location', val: 'Spintex Road, Accra' }, { label: 'Bedrooms', val: '3' }, { label: 'Guests', val: 'Up to 6' }, { label: 'Bathrooms', val: '3' }, { label: 'Airport', val: '25 min' }].map((m) => (
                   <div key={m.label} style={{ padding: 12, background: WF.white, borderRadius: 8, border: '1px solid rgba(7,3,3,0.08)', textAlign: 'center' }}>
                     <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: 'rgba(7,3,3,0.45)', marginBottom: 4 }}>{m.label}</div>
                     <div style={{ fontSize: 14, fontWeight: 700, color: WF.black }}>{m.val}</div>
@@ -493,7 +493,6 @@ export default function ChristiesHomestayPage() {
               { label: 'Guests', val: 'Up to 6' },
               { label: 'Bedrooms', val: '3' },
               { label: 'Bathrooms', val: '3' },
-              { label: 'Rating', val: '5-Star Experience' },
             ].map((m) => (
               <div key={m.label} style={{ padding: 20, background: WF.paper, borderRadius: 8, border: '1px solid rgba(7,3,3,0.08)', textAlign: 'center' }}>
                 <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: 'rgba(7,3,3,0.45)', marginBottom: 6 }}>{m.label}</div>
@@ -503,7 +502,7 @@ export default function ChristiesHomestayPage() {
           </div>
           <div style={{ textAlign: 'center' }}>
             <button onClick={() => setInquiryOpen(true)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: WF.black, color: WF.cream, border: 'none', borderRadius: 4, cursor: 'pointer', marginRight: 14 }}>Check Availability</button>
-            <a href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.black, border: `1px solid ${WF.black}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp for Instant Reply</a>
+            <a href="https://wa.me/233244783099?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.black, border: `1px solid ${WF.black}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp for Instant Reply</a>
           </div>
         </div>
       </section>
@@ -617,7 +616,7 @@ export default function ChristiesHomestayPage() {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button onClick={() => setInquiryOpen(true)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: WF.cream, color: WF.black, border: 'none', borderRadius: 4, cursor: 'pointer' }}>Book Your Stay</button>
-            <a href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp for Availability</a>
+            <a href="https://wa.me/233244783099?text=Hi%20SMIC360%2C%20I%20would%20like%20to%20enquire." style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: '0.4px', padding: '13px 30px', background: 'transparent', color: WF.cream, border: `1px solid ${WF.cream}`, borderRadius: 4, textDecoration: 'none', cursor: 'pointer' }}>WhatsApp for Availability</a>
           </div>
           <p style={{ marginTop: 16, fontSize: 12, color: 'rgba(226,220,207,0.35)' }}>Or call: 024 478 3099 · +233 30 292 5478</p>
         </div>

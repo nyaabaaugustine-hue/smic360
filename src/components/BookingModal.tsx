@@ -577,7 +577,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 Close
               </button>
               <a
-                href="https://wa.me/233203361155?text=Hi%20SMIC360%2C%20I%20just%20submitted%20an%20enquiry%20via%20your%20website."
+                href="https://wa.me/233244783099?text=Hi%20SMIC360%2C%20I%20just%20submitted%20an%20enquiry%20via%20your%20website."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bkm-btn bkm-btn-ghost"

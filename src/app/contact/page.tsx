@@ -97,7 +97,7 @@ const socials = [
   { name: 'Facebook', href: 'https://web.facebook.com/smic360limited', icon: <IconFacebook /> },
   { name: 'Instagram', href: 'https://www.instagram.com/explore/locations/1015916517/smic360-limited/', icon: <IconInstagram /> },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/smic360-limited/posts/?feedView=all', icon: <IconLinkedIn /> },
-  { name: 'WhatsApp', href: 'https://wa.me/233203361155', icon: <IconWhatsApp /> },
+  { name: 'WhatsApp', href: 'https://wa.me/233244783099', icon: <IconWhatsApp /> },
 ];
 
 export default function ContactPage() {
@@ -144,7 +144,7 @@ export default function ContactPage() {
       icon: <IconPhone />,
       title: 'Contact Numbers',
       content: null,
-      links: ['tel:+233244783099|024 478 3099', 'tel:+233208812164|020 881 2164', 'tel:+233203361155|020 336 1155'],
+      links: ['tel:+233244783099|024 478 3099', 'tel:+233208812164|020 881 2164', 'tel:+233302925478|+233 30 292 5478'],
     },
     {
       icon: <IconMail />,
