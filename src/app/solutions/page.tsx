@@ -123,11 +123,11 @@ export default function SolutionsPage() {
         <section className="wf-hero" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778496968/xcz_o35zcw.jpg', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
           <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
-            <span className="wf-label sol-anim-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
+            <span className="wf-label hero-anim-label" style={{ color: WF.green, display: 'block', marginBottom: '1.5rem' }}>
               Our Expertise
             </span>
             <h1>
-              <span className="sol-line"><span className="sol-line-in">Our Core Solutions: A Fully Integrated 360°{' '}<em style={{ fontStyle: 'italic', color: WF.cream }}>Approach</em></span></span>
+              <span className="hero-line"><span className="hero-line-in">Our Core Solutions: A Fully Integrated 360°{' '}<em style={{ fontStyle: 'italic', color: WF.cream }}>Approach</em></span></span>
             </h1>
             <p className="sol-fade" style={{ '--d': '0.68s' } as React.CSSProperties}>
               At SMIC360, we drive growth by aligning strategy with execution across three critical

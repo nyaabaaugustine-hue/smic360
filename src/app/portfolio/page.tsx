@@ -209,14 +209,14 @@ export default function PortfolioPage() {
         .pf-hero p { color: rgba(226,220,207,0.72); font-size: 1.125rem; line-height: 1.75; max-width: 38rem; margin-top: 1.5rem; }
         @media (max-width: 768px) { .pf-hero { padding: 8.5rem 0 4rem; } .pf-hero p { font-size: 1rem; } .pf-hero-shade { background: linear-gradient(180deg, rgba(7,3,3,0.9) 0%, rgba(7,3,3,0.78) 55%, rgba(7,3,3,0.62) 100%); } }
         /* Hero text entrance */
-        .pf-anim-label { animation: pfLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
+        .hero-anim-label { animation: heroLabelIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s both; }
         .pf-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
-        .pf-line-in { display: inline-block; animation: pfLineUp 1s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
-        .pf-fade { animation: pfFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0.66s); }
-        @keyframes pfLabelIn { from { opacity: 0; letter-spacing: 3.4px; transform: translateY(6px); } to { opacity: 1; letter-spacing: 1.6px; transform: none; } }
-        @keyframes pfLineUp { from { opacity: 0; transform: translateY(115%); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes pfFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-        @media (prefers-reduced-motion: reduce) { .pf-anim-label, .pf-line-in, .pf-fade { animation: none !important; opacity: 1 !important; transform: none !important; } }
+        .hero-line-in { display: inline-block; animation: heroLineUp 1s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
+        .hero-fade { animation: heroFadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, 0.66s); }
+        @keyframes heroLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
+        @keyframes heroLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
+        @keyframes heroFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce) { .hero-anim-label, .hero-line-in, .hero-fade { animation: none !important; opacity: 1 !important; transform: none !important; } }
 
         /* ── Stats ── */
         .pf-stats { background: ${WF.dark}; padding: 4.25rem 0 4.5rem; border-top: 1px solid rgba(226,220,207,0.07); }
@@ -340,11 +340,11 @@ export default function PortfolioPage() {
         />
         <div className="pf-hero-shade" />
         <div className="pf-container pf-hero-inner">
-          <span className="pf-label pf-anim-label" style={{ color: WF.green }}>Our Work</span>
+          <span className="wf-label hero-anim-label" style={{ color: WF.green }}>Our Work</span>
           <h1>
-            <span className="pf-line"><span className="pf-line-in">Proven <em>Excellence</em></span></span>
+            <span className="hero-line"><span className="hero-line-in">Proven <em>Excellence</em></span></span>
           </h1>
-          <p className="pf-fade" style={{ '--d': '0.66s' } as React.CSSProperties}>A showcase of integrated results across marketing, real estate, and procurement.</p>
+          <p className="hero-fade" style={{ '--d': '0.66s' } as React.CSSProperties}>A showcase of integrated results across marketing, real estate, and procurement.</p>
         </div>
       </section>
 

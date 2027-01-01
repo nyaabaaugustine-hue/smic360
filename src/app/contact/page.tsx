@@ -187,11 +187,11 @@ export default function ContactPage() {
         .ct-line-in { display:inline-block; animation: ctLineUp 1s cubic-bezier(0.22,1,0.36,1) both; }
         .ct-line:nth-child(1) .ct-line-in { animation-delay:.45s; }
         .ct-line:nth-child(2) .ct-line-in { animation-delay:.57s; }
-        .ct-fade { animation: ctFadeUp .8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, .7s); }
+        .hero-fade { animation: ctFadeUp .8s cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--d, .7s); }
         @keyframes ctLabelIn { from { opacity:0; letter-spacing:3.4px; transform:translateY(6px); } to { opacity:1; letter-spacing:1.6px; transform:none; } }
         @keyframes ctLineUp { from { opacity:0; transform:translateY(115%); } to { opacity:1; transform:translateY(0); } }
         @keyframes ctFadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
-        @media (prefers-reduced-motion: reduce) { .ct-anim-label, .ct-line-in, .ct-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
+        @media (prefers-reduced-motion: reduce) { .ct-anim-label, .ct-line-in, .hero-fade { animation:none !important; opacity:1 !important; transform:none !important; } }
 
         /* ── Buttons ── */
         .ct-btn { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; padding:14px 26px; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; letter-spacing:.4px; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease; }
@@ -299,13 +299,13 @@ export default function ContactPage() {
             style={{ backgroundImage: 'url(https://res.cloudinary.com/dwsl2ktt2/image/upload/f_auto,q_auto,w_1600/v1777872031/PROCURE_cmjr84.jpg)' }}
           />
           <div className="wf-container ct-hero-inner">
-            <span className="wf-label ct-anim-label" style={{ color: WF.green, display: 'block' }}>Get In Touch</span>
+            <span className="wf-label hero-anim-label" style={{ color: WF.green, display: 'block' }}>Get In Touch</span>
             <h1>
-              <span className="ct-line"><span className="ct-line-in">We&apos;d Love To</span></span>
-              <span className="ct-line"><span className="ct-line-in"><em>Hear From You</em></span></span>
+              <span className="hero-line"><span className="hero-line-in">We&apos;d Love To</span></span>
+              <span className="hero-line"><span className="hero-line-in"><em>Hear From You</em></span></span>
             </h1>
-            <p className="ct-fade" style={{ '--d': '0.7s' } as React.CSSProperties}>Do you have a project in mind? We are just a call away and ready to help your business scale.</p>
-            <div className="ct-hero-actions ct-fade" style={{ '--d': '0.82s' } as React.CSSProperties}>
+            <p className="hero-fade" style={{ '--d': '0.7s' } as React.CSSProperties}>Do you have a project in mind? We are just a call away and ready to help your business scale.</p>
+            <div className="ct-hero-actions hero-fade" style={{ '--d': '0.82s' } as React.CSSProperties}>
               <button type="button" onClick={openBook} className="ct-btn ct-btn-light">
                 Book a consultation <IconArrow />
               </button>
@@ -313,7 +313,7 @@ export default function ContactPage() {
                 Send a message <IconArrow />
               </a>
             </div>
-            <div className="ct-hero-meta ct-fade" style={{ '--d': '0.94s' } as React.CSSProperties}>
+            <div className="ct-hero-meta hero-fade" style={{ '--d': '0.94s' } as React.CSSProperties}>
               <span><i />Spintex Road, Accra</span>
               <span><i />Mon – Fri, 8:00 AM – 4:00 PM</span>
               <span><i />Reply within 2 business hours</span>

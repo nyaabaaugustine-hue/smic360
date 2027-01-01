@@ -65,12 +65,15 @@ export default function MarketingSubPage({
         .wf-svc-card .icon { font-size:1.75rem; margin-bottom:.75rem; }
         .wf-svc-card h3 { font-size:1.25rem; margin-bottom:.5rem; }
         .wf-svc-card p { color:#5a5a5a; line-height:1.6; font-size:0.9rem; }
-        .wf-process { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:2.5rem; }
+        .wf-process { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:2.5rem; position:relative; }
         @media (max-width:900px){ .wf-process{grid-template-columns:1fr;} }
-        .wf-step { background:${WF.white}; border:1px solid rgba(7,3,3,0.08); border-radius:4px; padding:1.5rem; }
+        .wf-step { background:${WF.white}; border:1px solid rgba(7,3,3,0.08); border-radius:4px; padding:1.5rem; position:relative; }
         .wf-step .num { font-family:'IBM Plex Mono',sans-serif; font-size:12px; color:${WF.green}; letter-spacing:1px; margin-bottom:.5rem; }
         .wf-step h4 { font-size:1.1rem; margin-bottom:.5rem; }
         .wf-step p { color:#5a5a5a; line-height:1.6; font-size:0.9rem; }
+        .wf-step::before { content: ''; position: absolute; top: 50%; left: 100%; width: 30px; height: 30px; border-right: 2px solid rgba(7,3,3,0.3); border-bottom: 2px solid rgba(7,3,3,0.3); transform: rotate(45deg); animation: arrowIn 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+        .wf-step:first-child::before { display: none; }
+        @keyframes arrowIn { from { opacity: 0; transform: rotate(45deg) translateX(-20px); } to { opacity: 1; transform: rotate(45deg) translateX(0); } }
         .wf-related { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
         .wf-related a { padding:.6rem 1.25rem; border:1px solid rgba(7,3,3,0.15); border-radius:4px; text-decoration:none; color:${WF.black}; font-family:'IBM Plex Mono',sans-serif; font-size:12px; font-weight:600; transition:background .2s, border-color .2s; }
         .wf-related a:hover { background:${WF.black}; color:${WF.cream}; border-color:${WF.black}; }
