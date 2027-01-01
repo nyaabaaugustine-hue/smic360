@@ -18,6 +18,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/chat-api.php', destination: '/api/chat/' },
+      { source: '/forms.php', destination: '/contact/' },
     ];
   },
   webpack(config, { dev: dev }) {
