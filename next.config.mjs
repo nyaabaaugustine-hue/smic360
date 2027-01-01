@@ -15,6 +15,11 @@ const nextConfig = {
     minimumCacheTTL: 60,
     unoptimized: true,
   },
+  async rewrites() {
+    return [
+      { source: '/chat-api.php', destination: '/api/chat/' },
+    ];
+  },
   webpack(config, { dev: dev }) {
     if (dev) {
       const ignoredPaths = (process.env.WATCH_IGNORED_PATHS || '')
