@@ -98,7 +98,7 @@ const allProjects: Project[] = [
     ],
   },
   {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif',
+    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778067563/download_1_du3rfn.jpg',
     alt: 'Media Buying Campaign',
     category: 'Marketing',
     badge: 'Media Buying',
