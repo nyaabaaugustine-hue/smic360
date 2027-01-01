@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | SMIC360 Limited',
   },
   description:
-    'SMIC360 Limited: A world-class multi-sector company delivering Strategic Marketing & Advertising, Real Estate Development (Phoenix Enclave), and Precision Procurement. Headquartered in Accra, Ghana — serving businesses globally.',
+    'SMIC360 Limited is a multi-sector company in Accra, Ghana. We deliver strategic marketing, real estate development and procurement services.',
   keywords: [
     'SMIC360',
     'marketing agency',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   creator: 'SMIC360 Limited',
   publisher: 'SMIC360 Limited',
   metadataBase: new URL('https://www.smic360.com'),
-  robots: { index: true, follow: true },
+  alternates: { canonical: '/' },
   icons: {
     icon: [
       {

@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Privacy Policy',
   description: 'SMIC360 privacy policy. How we collect, use, and protect your personal data.',
-  openGraph: {
-    title: 'Privacy Policy | SMIC360 Limited',
-    description: 'SMIC360 privacy policy. How we collect, use, and protect your personal data.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'SMIC360 Limited',
-      },
-    ],
-    siteName: 'SMIC360 Limited',
-    type: 'website',
-  },
-};
+  path: '/privacy/',
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

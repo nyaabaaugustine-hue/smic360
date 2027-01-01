@@ -5,6 +5,8 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { clImg } from '@/components/ui/cloudinary';
+import { submitForm } from '@/lib/forms';
+import { trackLead } from '@/lib/analytics';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -83,9 +85,9 @@ function Lightbox({ imgs, index, onClose }: { imgs: typeof images; index: number
 
   return createPortal(
     <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(7,3,3,0.97)', zIndex: 999999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      <button onClick={onClose} type="button" style={{ position: 'absolute', top: 18, right: 18, background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 40, height: 40, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, zIndex: 2 }}>✕</button>
-      <button onClick={(e) => { e.stopPropagation(); setCur((c) => (c - 1 + imgs.length) % imgs.length); }} type="button" style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 44, height: 44, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, zIndex: 2 }}>‹</button>
-      <button onClick={(e) => { e.stopPropagation(); setCur((c) => (c + 1) % imgs.length); }} type="button" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 44, height: 44, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, zIndex: 2 }}>›</button>
+      <button onClick={onClose} type="button" aria-label="Close gallery" style={{ position: 'absolute', top: 18, right: 18, background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 40, height: 40, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, zIndex: 2 }}>✕</button>
+      <button onClick={(e) => { e.stopPropagation(); setCur((c) => (c - 1 + imgs.length) % imgs.length); }} type="button" aria-label="Previous image" style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 44, height: 44, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, zIndex: 2 }}>‹</button>
+      <button onClick={(e) => { e.stopPropagation(); setCur((c) => (c + 1) % imgs.length); }} type="button" aria-label="Next image" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(226,220,207,0.1)', border: '1px solid rgba(226,220,207,0.2)', color: WF.cream, width: 44, height: 44, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, zIndex: 2 }}>›</button>
       <Image width={1200} height={800} src={imgs[cur].src} alt={imgs[cur].alt} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '90vw', maxHeight: '85vh', objectFit: 'contain', borderRadius: 8, boxShadow: '0 32px 80px rgba(0,0,0,0.6)' }} />
       <div style={{ position: 'absolute', bottom: 24, left: '50%', transform: 'translateX(-50%)', background: 'rgba(226,220,207,0.1)', backdropFilter: 'blur(8px)', border: '1px solid rgba(226,220,207,0.15)', color: WF.cream, padding: '6px 18px', borderRadius: 20, fontSize: 13, fontWeight: 600 }}>{cur + 1} / {imgs.length}</div>
     </div>,
@@ -175,9 +177,10 @@ function InquiryModal({ onClose }: { onClose: () => void }) {
     }
     setLoading(true);
     try {
-      const res = await fetch('/forms.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
-      if (res.ok) {
+      const result = await submitForm('homestay', fd);
+      if (result.ok) {
         setDone(true);
+        trackLead('homestay_inquiry', { checkin, checkout });
       } else {
         setError('Could not send your inquiry. Please try again or WhatsApp us at 024 478 3099.');
       }

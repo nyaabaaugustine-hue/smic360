@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
@@ -344,7 +345,7 @@ export default function WebsiteDevelopmentPage() {
             </div>
             <div style={{ position: 'relative' }}>
               <Image
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777106950/Foxcooling-website-cover_p5grjz.jpg"
+                src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777106950/Foxcooling-website-cover_p5grjz.jpg', 900)}
                 alt="Website Development"
                 width={1200}
                 height={460}

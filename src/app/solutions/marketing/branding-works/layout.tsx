@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Brand Strategy & Advisory',
+export const metadata: Metadata = pageMeta({
+  title: 'Branding Works',
   description: 'Strategic brand positioning, advisory, and identity work for businesses in Ghana and West Africa.',
-  openGraph: {
-    title: 'Brand Strategy & Advisory | SMIC360 Limited',
-    description: 'Strategic brand positioning, advisory, and identity work for businesses in Ghana and West Africa.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'SMIC360 Limited',
-      },
-    ],
-    siteName: 'SMIC360 Limited',
-    type: 'website',
-  },
-};
+  path: '/solutions/marketing/branding-works/',
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

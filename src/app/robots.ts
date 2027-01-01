@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/business-login/'],
+        disallow: ['/api/', '/business-login/'],
       },
     ],
     sitemap: 'https://www.smic360.com/sitemap.xml',

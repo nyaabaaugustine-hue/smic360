@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import MarketingSubPage from '@/components/MarketingSubPage';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Procurement & Supply | SMIC360 Solutions' };
+export const metadata: Metadata = pageMeta({
+  title: 'Procurement & Supply',
+  description: 'End-to-end procurement and supply services in Ghana: supplier sourcing, bulk procurement, logistics, quality assurance, and cost optimisation.',
+  path: '/solutions/procurement/',
+});
 
 export default function ProcurementPage() {
   return (

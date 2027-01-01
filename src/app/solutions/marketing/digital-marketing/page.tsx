@@ -1,7 +1,5 @@
 import MarketingSubPage from '@/components/MarketingSubPage';
 
-export const metadata = { title: 'Digital Marketing | SMIC360 Marketing Solutions' };
-
 export default function DigitalMarketingPage() {
   return (
     <MarketingSubPage

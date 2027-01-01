@@ -44,7 +44,7 @@ export default function UnitsPage() {
         <div className="wf-container">
           <div style={{ display: 'flex', gap: 10, marginBottom: 32, flexWrap: 'wrap' }}>
             {['All', 'Available', 'Reserved', 'Sold'].map((f) => (
-              <button key={f} onClick={() => setFilter(f)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: '0.4px', padding: '8px 16px', borderRadius: 40, border: `2px solid ${filter === f ? 'transparent' : 'rgba(7,3,3,0.12)'}`, background: filter === f ? WF.black : 'transparent', color: filter === f ? WF.cream : WF.black, cursor: 'pointer' }}>
+              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} style={{ fontFamily: "'IBM Plex Mono', sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: '0.4px', padding: '8px 16px', borderRadius: 40, border: `2px solid ${filter === f ? 'transparent' : 'rgba(7,3,3,0.12)'}`, background: filter === f ? WF.black : 'transparent', color: filter === f ? WF.cream : WF.black, cursor: 'pointer' }}>
                 {f}
               </button>
             ))}

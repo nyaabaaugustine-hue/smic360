@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/about',
-    '/our-team',
     '/solutions',
     '/solutions/procurement',
     '/solutions/real-estate/oleagas-nest',
@@ -30,14 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/sdgs',
     '/christies-homestay',
     '/the-phoenix-enclave',
-    '/phoenix-enclave',
     '/phoenix-enclave/units',
-    '/coming-soon',
     ...posts.map((p) => `/blog/${slugify(p.title)}`),
   ];
 
   return routes.map((path) => ({
-    url: `${base}${path}`,
+    url: `${base}${path === '' ? '/' : `${path}/`}`,
     lastModified: new Date(),
     changeFrequency: path === '' ? 'weekly' : 'monthly',
     priority: path === '' ? 1 : 0.7,

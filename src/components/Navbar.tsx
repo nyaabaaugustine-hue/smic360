@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/context/LanguageContext';
 import NavDropdown from './NavDropdown';
@@ -198,7 +199,7 @@ export default function Navbar({ onBookClick }: NavbarProps) {
         >
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginRight: 'auto', textDecoration: 'none' }}>
             <Image
-              src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
+              src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg', 96)}
               alt="SMIC360 Limited"
               width={40}
               height={40}

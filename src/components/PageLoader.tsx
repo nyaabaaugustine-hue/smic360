@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { clImg } from '@/components/ui/cloudinary';
 
 /* ─────────────────────────────────────────────────────────────────
    SMIC360 PAGE LOADER
@@ -17,14 +18,14 @@ export default function PageLoader() {
 
   useEffect(() => {
     // Do not wait for images or fonts. Exit after a short fixed beat.
-    const timer = setTimeout(() => setPhase('done'), 420);
+    const timer = setTimeout(() => setPhase('done'), 160);
     return () => clearTimeout(timer);
   }, []);
 
   // After exit animation, fully unmount from DOM
   useEffect(() => {
     if (phase === 'done') {
-      const t = setTimeout(() => setPhase('gone'), 520);
+      const t = setTimeout(() => setPhase('gone'), 360);
       return () => clearTimeout(t);
     }
   }, [phase]);
@@ -44,7 +45,7 @@ export default function PageLoader() {
           background: #070303;
           overflow: hidden;
           pointer-events: all;
-          transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         #smic-loader.done {
           opacity: 0;
@@ -195,7 +196,7 @@ export default function PageLoader() {
             <div className="sml-ring" aria-hidden="true" />
             <Image
               className="sml-logo"
-              src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
+              src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg', 176)}
               alt="SMIC360"
               width={88}
               height={88}

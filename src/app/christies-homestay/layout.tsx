@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Christie's Homestay",
   description: 'Luxury furnished apartments on Spintex Road, Accra. 3 bedrooms, up to 6 guests, from $120 per night.',
-  openGraph: {
-    title: "Christie's Homestay | SMIC360 Limited",
-    description: 'Luxury furnished apartments on Spintex Road, Accra. 3 bedrooms, up to 6 guests, from $120 per night.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'SMIC360 Limited',
-      },
-    ],
-    siteName: 'SMIC360 Limited',
-    type: 'website',
-  },
-};
+  path: '/christies-homestay/',
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

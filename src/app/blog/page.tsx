@@ -1,6 +1,7 @@
 'use client';
 import { posts, slugify } from '@/content/blog';
 import { trackLead } from '@/lib/analytics';
+import { submitForm } from '@/lib/forms';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -521,12 +522,8 @@ export default function BlogPage() {
                   return;
                 }
                 try {
-                  const res = await fetch('/forms.php', {
-                    method: 'POST',
-                    body: formData,
-                    headers: { Accept: 'application/json' },
-                  });
-                  if (res.ok) {
+                  const result = await submitForm('newsletter_blog', formData);
+                  if (result.ok) {
                     trackLead('blog_newsletter');
                     setNewsletterDone(true);
                     setNewsletterEmail('');

@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Campaign Execution',
+export const metadata: Metadata = pageMeta({
+  title: 'Digital Work',
   description: 'End-to-end campaign execution and digital production by SMIC360.',
-  openGraph: {
-    title: 'Campaign Execution | SMIC360 Limited',
-    description: 'End-to-end campaign execution and digital production by SMIC360.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'SMIC360 Limited',
-      },
-    ],
-    siteName: 'SMIC360 Limited',
-    type: 'website',
-  },
-};
+  path: '/solutions/marketing/digital-work/',
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

@@ -8,6 +8,7 @@ import BookingModal from '@/components/BookingModal';
 import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
 import { trackLead } from '@/lib/analytics';
+import { submitForm } from '@/lib/forms';
 
 const WF = {
   black: '#070303',
@@ -105,12 +106,14 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showMap, setShowMap] = useState(false);
+  const [error, setError] = useState('');
 
   const openBook = () => setBookOpen(true);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
     const form = e.currentTarget;
     const formData = new FormData(form);
     if (String(formData.get('_gotcha') || '').trim()) {
@@ -119,17 +122,15 @@ export default function ContactPage() {
       return;
     }
     try {
-      const response = await fetch('/forms.php', {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
-      });
-      if (response.ok) {
+      const result = await submitForm('contact', formData);
+      if (result.ok) {
         setSubmitted(true);
         trackLead('contact_form', { service: String(formData.get('service') || '') });
+      } else {
+        setError('Could not send your message. Please try again or call 024 478 3099.');
       }
-    } catch (error) {
-      console.error('Formspree error:', error);
+    } catch {
+      setError('Could not send your message. Check your connection and try again.');
     }
     setLoading(false);
   };
@@ -415,6 +416,11 @@ export default function ContactPage() {
                         <label htmlFor="message">Your Message</label>
                         <textarea id="message" name="message" placeholder="Tell us about your project or need..." />
                       </div>
+                      {error && (
+                        <p role="alert" style={{ color: '#912018', background: '#fef0ee', border: '1px solid #f7c7c0', borderRadius: 9, padding: '10px 13px', fontSize: 13, marginBottom: '1rem', lineHeight: 1.5 }}>
+                          {error}
+                        </p>
+                      )}
                       <button type="submit" className="ct-btn ct-btn-dark ct-submit" disabled={loading}>
                         {loading ? 'Sending...' : 'Send Message'} {!loading && <IconArrow />}
                       </button>

@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { submitForm } from '@/lib/forms';
+import { trackLead } from '@/lib/analytics';
 
 const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 
@@ -26,6 +28,26 @@ function pad(n: number) {
 export default function ComingSoonPage() {
   const [target, setTarget] = useState<number | null>(null);
   const [now, setNow] = useState<number>(Date.now());
+  const [notifyEmail, setNotifyEmail] = useState('');
+  const [notifyLoading, setNotifyLoading] = useState(false);
+  const [notifyDone, setNotifyDone] = useState(false);
+  const [notifyError, setNotifyError] = useState('');
+
+  const handleNotify = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setNotifyLoading(true);
+    setNotifyError('');
+    const fd = new FormData(e.currentTarget);
+    const result = await submitForm('notify', fd);
+    if (result.ok) {
+      setNotifyDone(true);
+      setNotifyEmail('');
+      trackLead('coming_soon_notify');
+    } else {
+      setNotifyError('Could not sign you up. Please try again.');
+    }
+    setNotifyLoading(false);
+  };
 
   useEffect(() => {
     setTarget(getTargetTime());
@@ -233,27 +255,32 @@ export default function ComingSoonPage() {
               </div>
             </div>
 
-            <form
-              className="cs-form"
-              action="/forms.php"
-              method="POST"
-            >
-              <input type="hidden" name="_form" value="notify" />
-              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
-              <input
-                type="email"
-                name="email"
-                className="cs-input"
-                aria-label="Email address for launch notification"
-                placeholder="Get notified when we launch"
-                required
-                autoComplete="email"
-                inputMode="email"
-              />
-              <button type="submit" className="cs-btn">
-                Notify Me
-              </button>
-            </form>
+            {!notifyDone ? (
+              <form className="cs-form" onSubmit={handleNotify}>
+                <input type="hidden" name="_form" value="notify" />
+                <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+                <input
+                  type="email"
+                  name="email"
+                  className="cs-input"
+                  aria-label="Email address for launch notification"
+                  placeholder="Get notified when we launch"
+                  required
+                  autoComplete="email"
+                  inputMode="email"
+                  value={notifyEmail}
+                  onChange={(e) => setNotifyEmail(e.target.value)}
+                />
+                <button type="submit" className="cs-btn" disabled={notifyLoading}>
+                  {notifyLoading ? 'Sending…' : 'Notify Me'}
+                </button>
+              </form>
+            ) : (
+              <p className="cs-sub" role="status">✔ You are on the list. We will email you when we launch.</p>
+            )}
+            {notifyError && (
+              <p className="cs-note" role="alert" style={{ color: '#ff9b8f' }}>{notifyError}</p>
+            )}
             <p className="cs-note">
               No spam. Only one launch email. We use your email only for this notice. See our <Link href="/privacy" style={{ textDecoration: 'underline' }}>Privacy Policy</Link>.
             </p>

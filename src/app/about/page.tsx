@@ -503,9 +503,10 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section className="wf-cta" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg', 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 0 }} />
-          <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
+        <section className="wf-cta" style={{ position: 'relative', overflow: 'hidden' }}>
+          <Image src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg', 1200)} alt="" fill sizes="100vw" loading="lazy" style={{ objectFit: 'cover', zIndex: 0 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 1 }} />
+          <div className="wf-container" style={{ position: 'relative', zIndex: 2 }}>
             <h2>Ready to get started?</h2>
             <p>Talk it through with the partner who would lead the work. You get a straight answer on what to fix first.</p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>

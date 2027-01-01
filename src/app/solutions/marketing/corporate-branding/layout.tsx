@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Corporate Branding',
   description: 'Corporate identity, visual systems, and brand guidelines for Ghanaian businesses.',
-  openGraph: {
-    title: 'Corporate Branding | SMIC360 Limited',
-    description: 'Corporate identity, visual systems, and brand guidelines for Ghanaian businesses.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'SMIC360 Limited',
-      },
-    ],
-    siteName: 'SMIC360 Limited',
-    type: 'website',
-  },
-};
+  path: '/solutions/marketing/corporate-branding/',
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

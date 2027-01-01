@@ -1,6 +1,7 @@
 import { posts, slugify, getPostBySlug } from '@/content/blog';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import BlogArticle from './BlogArticle';
 
 export function generateStaticParams() {
@@ -14,17 +15,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: 'Article Not Found | SMIC360 Limited' };
-  return {
-    title: `${post.title} | SMIC360 Limited`,
+  if (!post) {
+    return {
+      title: { absolute: 'Article Not Found | SMIC360 Limited' },
+      robots: { index: false, follow: true },
+    };
+  }
+  return pageMeta({
+    title: post.title,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [{ url: post.img }],
-      type: 'article',
-    },
-  };
+    path: `/blog/${slug}/`,
+    image: { url: post.img, alt: post.title },
+    type: 'article',
+  });
 }
 
 export default async function BlogArticlePage({

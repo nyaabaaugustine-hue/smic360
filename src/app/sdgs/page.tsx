@@ -157,7 +157,9 @@ export default function SDGsPage() {
 
       {/* Intro */}
       <section className="wf-section" style={{ background: WF.paper, borderBottom: '1px solid rgba(7,3,3,0.06)', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.025, backgroundImage: `url(${clImg(g.img, 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.025 }}>
+          <Image src={clImg(g.img, 1200)} alt="" fill sizes="100vw" loading="lazy" style={{ objectFit: 'cover' }} />
+        </div>
         <div className="wf-container" style={{ maxWidth: '48rem', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <h2 style={{ fontFamily: "'Lora', serif", fontSize: 'clamp(1.5rem,3vw,2rem)', fontWeight: 600, color: WF.black, lineHeight: 1.3, marginBottom: '1rem' }}>
             We Are <em style={{ fontStyle: 'normal', color: WF.green }}>Leaving No One Behind</em>

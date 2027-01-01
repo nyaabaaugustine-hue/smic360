@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { trackLead } from '@/lib/analytics';
+import { submitForm } from '@/lib/forms';
+import { clImg } from '@/components/ui/cloudinary';
 
 interface FooterProps {
   onBookClick?: () => void;
@@ -14,23 +16,19 @@ export default function Footer({ onBookClick }: FooterProps) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [error, setError] = useState('');
 
   const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    try {
-      const res = await fetch('/forms.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _form: 'newsletter_footer', email, _subject: 'Newsletter subscription (Footer)' }),
-      });
-      if (res.ok) {
-        setDone(true);
-        setEmail('');
-        trackLead('footer_newsletter');
-      }
-    } catch (err) {
-      console.error(err);
+    setError('');
+    const result = await submitForm('newsletter_footer', { email });
+    if (result.ok) {
+      setDone(true);
+      setEmail('');
+      trackLead('footer_newsletter');
+    } else {
+      setError('Could not subscribe. Please try again.');
     }
     setLoading(false);
   };
@@ -96,7 +94,7 @@ export default function Footer({ onBookClick }: FooterProps) {
             <div>
               <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}>
                 <Image
-                  src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
+                  src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg', 96)}
                   alt="SMIC360"
                   width={40}
                   height={40}
@@ -216,7 +214,11 @@ export default function Footer({ onBookClick }: FooterProps) {
                     {loading ? '…' : 'Join →'}
                   </button>
                 </form>
-              ) : (
+              ) : null}
+              {error && (
+                <p role="alert" style={{ color: '#ff9b8f', fontSize: '0.8rem', marginTop: '0.5rem' }}>{error}</p>
+              )}
+              {done && (
                 <p style={{ color: WF.green, fontSize: '0.9rem', marginTop: '0.75rem', fontWeight: 600 }}>✔ You&apos;re subscribed!</p>
               )}
               <p style={{ color: 'rgba(226,220,207,0.6)', fontSize: '0.75rem', lineHeight: 1.6, marginTop: '0.6rem' }}>

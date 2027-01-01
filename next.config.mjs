@@ -4,7 +4,6 @@ import { imageHosts } from './image-hosts.config.mjs';
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
-  productionBrowserSourceMaps: true,
   distDir: process.env.DIST_DIR || '.next',
   typescript: {
     ignoreBuildErrors: true,
@@ -17,19 +16,7 @@ const nextConfig = {
     minimumCacheTTL: 60,
     unoptimized: true,
   },
-  webpack(
-    config,
-    {
-      dev: dev
-    }
-  ) {
-    config.module.rules.push({
-      test: /\.(jsx|tsx)$/,
-      exclude: [/node_modules/],
-      use: [{
-        loader: '@dhiwise/component-tagger/nextLoader',
-      }],
-    });
+  webpack(config, { dev: dev }) {
     if (dev) {
       const ignoredPaths = (process.env.WATCH_IGNORED_PATHS || '')
         .split(',')

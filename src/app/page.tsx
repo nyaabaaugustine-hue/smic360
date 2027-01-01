@@ -11,6 +11,8 @@ import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
 import { testimonials } from '@/content/testimonials';
 import { clImg } from '@/components/ui/cloudinary';
+import { submitForm } from '@/lib/forms';
+import { trackLead } from '@/lib/analytics';
 
 // Wayforth design tokens (scoped to this page)
 const WF = {
@@ -352,14 +354,11 @@ export default function HomePage() {
     e.preventDefault();
     setConsultLoading(true);
     try {
-      const response = await fetch('/forms.php', {
-        method: 'POST',
-        body: new FormData(e.currentTarget as HTMLFormElement),
-        headers: { Accept: 'application/json' },
-      });
-      if (response.ok) {
+      const result = await submitForm('consultation', new FormData(e.currentTarget as HTMLFormElement));
+      if (result.ok) {
         setConsultDone(true);
         setConsultEmail('');
+        trackLead('home_consultation');
       }
     } catch {
       /* silent */
@@ -604,7 +603,7 @@ export default function HomePage() {
         .cs-card:hover span { transform:translateY(-4px); background:rgba(255,255,255,1); box-shadow:0 8px 20px rgba(0,0,0,0.18); }
         @media (max-width:768px){ .cs-container{padding:0 18px;} .cs-grid{grid-template-columns:repeat(2, 1fr); grid-template-rows:none; grid-auto-rows:145px; gap:10px;} }
         @media (max-width:420px){ .cs-grid{grid-auto-rows:120px; gap:8px;} .cs-card{border-radius:12px;} .cs-card span{bottom:8px; left:8px; max-width:calc(100% - 16px); font-size:11px; padding:5px 10px;} }
-        @media (prefers-reduced-motion: reduce){ .cs-card, .cs-card img, .cs-card::before, .cs-card span { animation:none !important; transition:none !important; } .cs-card { opacity:1; transform:none; } }
+        @media (prefers-reduced-motion: reduce){ .cs-card, .cs-card img, .cs-card::before, .cs-card span { animation:none !important; transition:none !important; } .cs-card { opacity:1; transform:none; } .wf-marquee { animation:none !important; } }
       `}</style>
 
       <div className="wf-page">
@@ -654,6 +653,7 @@ export default function HomePage() {
             <style>{`
               .partner-track { display: flex; align-items: center; gap: 4rem; width: max-content; animation: partnerScroll 40s linear infinite; }
               .partner-track:hover { animation-play-state: paused; }
+              @media (prefers-reduced-motion: reduce) { .partner-track { animation: none !important; } }
               @keyframes partnerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
               .partner-item { height: 36px; display: flex; align-items: center; flex-shrink: 0; }
               .partner-item img { height: 36px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(100%) opacity(0.7); transition: filter 0.2s; }
@@ -850,7 +850,16 @@ export default function HomePage() {
               <div
                 key={i}
                 className="wf-step"
+                role="button"
+                tabIndex={0}
+                aria-pressed={activeProcess === i}
                 onClick={() => setActiveProcess(i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveProcess(i);
+                  }
+                }}
                 style={{ opacity: activeProcess === i ? 1 : 0.6 }}
               >
                 <div className="wf-step-num">{s.subtitle}</div>
@@ -912,21 +921,29 @@ export default function HomePage() {
               The questions we are asked first
             </h2>
             {faqs.map((f, i) => (
-              <div key={i} className="wf-faq-item" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-                <div className="wf-faq-q">
+              <div key={i} className="wf-faq-item">
+                <button
+                  type="button"
+                  className="wf-faq-q"
+                  aria-expanded={openFaq === i}
+                  aria-controls={`faq-a-${i}`}
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  style={{ width: '100%', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', color: 'inherit' }}
+                >
                   <span>{f.q}</span>
-                  <span style={{ color: WF.green }}>{openFaq === i ? '−' : '+'}</span>
-                </div>
-                {openFaq === i && <div className="wf-faq-a">{f.a}</div>}
+                  <span style={{ color: WF.green }} aria-hidden="true">{openFaq === i ? '−' : '+'}</span>
+                </button>
+                {openFaq === i && <div className="wf-faq-a" id={`faq-a-${i}`}>{f.a}</div>}
               </div>
             ))}
           </div>
         </section>
 
         {/* CTA */}
-        <section className="wf-cta" style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg', 1200)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', position: 'relative' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 0 }} />
-          <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
+        <section className="wf-cta" style={{ position: 'relative', overflow: 'hidden' }}>
+          <Image src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg', 1200)} alt="" fill sizes="100vw" loading="lazy" style={{ objectFit: 'cover', zIndex: 0 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.78), rgba(7,3,3,0.92))', zIndex: 1 }} />
+          <div className="wf-container" style={{ position: 'relative', zIndex: 2 }}>
             <h2>Ready to get started?</h2>
             <p>Talk it through with the partner who would lead the work. You get a straight answer on what to fix first.</p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = { title: 'Redirecting | SMIC360 Limited', robots: { index: false, follow: true } };
+export const metadata = { title: { absolute: 'Redirecting | SMIC360 Limited' }, robots: { index: false, follow: true }, alternates: { canonical: '/the-phoenix-enclave/' } };
 
 export default function PhoenixRedirect() {
   return (

@@ -1,23 +1,11 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Terms of Service',
   description: 'SMIC360 terms of service for the use of our website and services.',
-  openGraph: {
-    title: 'Terms of Service | SMIC360 Limited',
-    description: 'SMIC360 terms of service for the use of our website and services.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'SMIC360 Limited',
-      },
-    ],
-    siteName: 'SMIC360 Limited',
-    type: 'website',
-  },
-};
+  path: '/terms/',
+});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

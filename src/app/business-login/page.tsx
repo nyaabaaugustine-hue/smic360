@@ -2,6 +2,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { submitForm } from '@/lib/forms';
+import { trackLead } from '@/lib/analytics';
+import { clImg } from '@/components/ui/cloudinary';
 
 type AuthMode = 'login' | 'register' | 'forgot';
 
@@ -96,24 +99,18 @@ export default function BusinessLoginPage() {
     }
     setLoading(true);
     setError('');
-    const fd = new FormData();
-    fd.append('name', regName);
-    fd.append('company', regCompany);
-    fd.append('email', regEmail);
-    fd.append('phone', regPhone);
-    fd.append('service', regService);
-    fd.append('_form', 'business_register');
-    fd.append('_subject', 'New Business Portal Registration Request');
-    try {
-      const res = await fetch('/forms.php', {
-        method: 'POST',
-        body: fd,
-        headers: { Accept: 'application/json' },
-      });
-      if (res.ok) setDone(true);
-      else setError('Registration failed. Please try again or contact us directly.');
-    } catch {
-      setError('Connection error. Please try again.');
+    const result = await submitForm('business_register', {
+      name: regName,
+      company: regCompany,
+      email: regEmail,
+      phone: regPhone,
+      service: regService,
+    });
+    if (result.ok) {
+      setDone(true);
+      trackLead('business_register');
+    } else {
+      setError('Registration failed. Please try again or contact us directly.');
     }
     setLoading(false);
   };
@@ -126,20 +123,12 @@ export default function BusinessLoginPage() {
     }
     setLoading(true);
     setError('');
-    const fd = new FormData();
-    fd.append('email', forgotEmail);
-    fd.append('_form', 'business_forgot');
-    fd.append('_subject', 'Business Portal Password Reset Request');
-    try {
-      const res = await fetch('/forms.php', {
-        method: 'POST',
-        body: fd,
-        headers: { Accept: 'application/json' },
-      });
-      if (res.ok) setDone(true);
-      else setError('Failed to send reset request. Please contact info@smic360.com.');
-    } catch {
-      setError('Connection error. Please try again.');
+    const result = await submitForm('business_forgot', { email: forgotEmail });
+    if (result.ok) {
+      setDone(true);
+      trackLead('business_forgot');
+    } else {
+      setError('Failed to send reset request. Please contact info@smic360.com.');
     }
     setLoading(false);
   };
@@ -672,7 +661,7 @@ export default function BusinessLoginPage() {
         <header className="blp-bar">
           <Link href="/" className="blp-logo" aria-label="SMIC360 home">
             <Image
-              src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg"
+              src={clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777107241/cropped-SMIC-01-180x180_pffxe7.jpg', 96)}
               alt=""
               width={180}
               height={180}
