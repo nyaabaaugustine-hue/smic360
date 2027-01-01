@@ -9,7 +9,7 @@ import ChatPanel from '@/components/ChatPanel';
 import ScrollReveal from '@/components/ScrollReveal';
 import { trackLead } from '@/lib/analytics';
 import { submitForm } from '@/lib/forms';
-
+import { clImg } from '@/components/ui/cloudinary';
 const WF = {
   black: '#070303',
   dark: '#0e0b0a',
@@ -445,7 +445,9 @@ export default function ContactPage() {
         </section>
 
         {/* Map */}
-        <section className="ct-map">
+        <section className="ct-map"
+        style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1798777523/SMIC_360_Limited_Gold_Logo_Wallpaper_ii2gks.png', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
           <div className="wf-container">
             <div className="ct-map-grid">
               <div className="ct-map-copy">

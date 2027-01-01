@@ -463,8 +463,10 @@ export default function AboutPage() {
         </section>
 
         {/* Team */}
-        <section id="team" className="wf-section wf-team">
-          <div className="wf-container">
+        <section id="team" className="wf-section wf-team"
+        style={{ backgroundImage: `url(${clImg('https://res.cloudinary.com/dwsl2ktt2/image/upload/v1798777523/SMIC_360_Limited_Gold_Logo_Wallpaper_ii2gks.png', 1600)})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,3,3,0.72), rgba(7,3,3,0.88))', zIndex: 0 }} />
+          <div className="wf-container" style={{ position: 'relative', zIndex: 1 }}>
             <span className="wf-label" style={{ color: WF.green }}>The people</span>
             <h2 style={{ fontSize: 'clamp(1.875rem,3.5vw,2.625rem)', marginTop: '0.75rem', marginBottom: '1rem' }}>
               Meet <em style={{ fontStyle: 'italic' }}>the experts</em>
