@@ -116,8 +116,8 @@ const allProjects: Project[] = [
       'A comprehensive media buying and planning engagement for a major financial institution. We negotiated rates across TV, radio, digital, and outdoor, achieving 2.1M impressions within budget while reducing cost-per-thousand by 23% versus the client\'s previous agency.',
   },
   {
-    img: 'https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777196963/1_j6fe4u.jpg',
-    alt: 'Cummins Ghana Market Entry',
+    img: 'https://www.codebuff.com/api/v1/generate-image/d5646653-48f5-4085-9f15-3b65c13ff78c.jpg',
+    alt: 'Cummins Ghana Power Solutions',
     category: 'Marketing',
     badge: 'Market Entry',
     title: 'Cummins Ghana — Market Entry & Brand Establishment',
